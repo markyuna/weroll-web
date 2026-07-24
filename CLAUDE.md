@@ -14,14 +14,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-- Next.js 16.2.10 App Router, React 19.2, TypeScript (strict), Tailwind CSS 4.
+- Next.js 16.2.11 App Router, React 19.2, TypeScript (strict), Tailwind CSS 4.
 - Single route currently exists: `app/layout.tsx` (root layout, Geist Sans/Mono fonts via `next/font/google`) and `app/page.tsx` (unmodified create-next-app landing page).
 - `@/*` resolves to the repo root (see `tsconfig.json` `paths`).
 - `@supabase/ssr` and `@supabase/supabase-js` are declared dependencies but not yet integrated — there is no Supabase client helper or auth code yet. `.env.local` defines `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (untracked, values not committed).
 
 ## Working in this Next.js version
 
-This project pins Next.js 16.2.10, which has real breaking changes relative to older Next.js versions (and likely relative to training data). Full docs are vendored at `node_modules/next/dist/docs/` — check there before assuming an API works as remembered. Notable differences from Next 15 and earlier:
+This project pins Next.js 16.2.11, which has real breaking changes relative to older Next.js versions (and likely relative to training data). Full docs are vendored at `node_modules/next/dist/docs/` — check there before assuming an API works as remembered. Notable differences from Next 15 and earlier:
 
 - **`middleware.ts` → `proxy.ts`**: the file convention and exported function are renamed to `proxy`. The `edge` runtime is not supported in `proxy` (it's `nodejs`-only); config flags like `skipMiddlewareUrlNormalize` are renamed too (`skipProxyUrlNormalize`).
 - **Turbopack is the default** bundler for both `next dev` and `next build`; the `--turbopack` flag is no longer needed. Top-level `turbopack` config replaces `experimental.turbopack`.
