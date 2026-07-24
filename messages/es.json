@@ -539,6 +539,7 @@
     "copyright": "© {year} WeRoll. Todos los derechos reservados.",
     "privacy": "Privacidad",
     "terms": "Términos",
+    "about": "Sobre nosotros",
     "contact": "Contacto"
   },
   "Contact": {
@@ -582,5 +583,32 @@
     "clip3Caption": "Se calienta antes de arrancar. Llega 15 minutos antes",
     "clip4Label": "Entre semana",
     "clip4Caption": "Los spots cubiertos aguantan la lluvia y el calor"
+  },
+  "About": {
+    "metaTitle": "Sobre nosotros — WeRoll",
+    "metaDescription": "Quiénes somos y por qué existe WeRoll: el proyecto detrás de la comunidad.",
+    "eyebrow": "Sobre nosotros",
+    "title": "Quiénes somos",
+    "introBody1": "WeRoll nace de una pregunta que se repite cada semana en todos los grupos de patinadores: \"¿alguien sale a rodar?\". La respuesta suele estar dispersa entre WhatsApp, Instagram y carteles que nadie ve a tiempo — y cuando por fin te enteras, no sabes si irán tres personas o treinta, ni si el ritmo será el tuyo.",
+    "introBody2": "WeRoll es un proyecto de dos hermanos: Yenifer Suarez, patinadora y alma del proyecto, y Marcos Suarez, que se encarga de construir la web. La idea salió de la pista, no de una oficina: hacía falta una herramienta que respondiera a lo único que de verdad importa, saber quién estará en tal sitio, tal día, a tal hora. Randonnées con lista visible, un mapa de spots que hace la propia comunidad y un grupo por ciudad donde no se pierde nada.",
+    "introBody3": "Inline o quad, principiante o veterano: si hay asfalto, se rueda.",
+    "processEyebrow": "Cómo funciona",
+    "processTitle": "De la idea a la randonnée",
+    "processIntro": "Tres pasos entre \"me apetece rodar\" y tener gente esperándote en el punto de salida. Cualquier miembro puede lanzar una ruta: la lista de quién rueda es el mejor filtro de calidad.",
+    "processStep1Title": "Alguien lanza la idea",
+    "processStep1Body": "Eliges el spot, el día, la hora y el ritmo. Sin permisos ni comités: si quieres rodar, creas la randonnée.",
+    "processStep2Title": "La ciudad se entera",
+    "processStep2Body": "Aparece en el mapa y en el feed de tu grupo, y quien esté por la zona recibe el aviso. Se apunta quien quiere.",
+    "processStep3Title": "Se rueda",
+    "processStep3Body": "Ves quién va, de qué nivel y con qué patines antes de salir de casa. Llegas al punto de encuentro sabiendo con quién vas a rodar.",
+    "bioEyebrow": "Quién hay detrás",
+    "bio1Name": "Yenifer Suarez",
+    "bio1Role": "Fundadora · patinadora",
+    "bio1Body": "Patina desde pequeña. Fue al llegar a Estados Unidos cuando esa afición se convirtió en algo más grande: descubrió lo que pasa cuando un grupo de amigos empieza a quedar para rodar de forma habitual, y lo rápido que eso se transforma en comunidad. WeRoll nace de ahí — de la idea de que juntar patinadores no debería depender de estar en el chat correcto en el momento correcto, y de las ganas de que esa comunidad siga creciendo ciudad a ciudad.",
+    "bio1Alt": "Yenifer Suarez, fundadora de WeRoll",
+    "bio2Name": "Marcos Suarez",
+    "bio2Role": "Desarrollo web",
+    "bio2Body": "Hermano de Yenifer y responsable de que WeRoll exista como web: diseño, código y todo lo que hace falta para que crear una randonnée sea cuestión de treinta segundos.",
+    "bio2Alt": "Marcos Suarez, desarrollador web de WeRoll"
   }
 }

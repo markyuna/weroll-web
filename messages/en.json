@@ -539,6 +539,7 @@
     "copyright": "© {year} WeRoll. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
+    "about": "About",
     "contact": "Contact"
   },
   "Contact": {
@@ -582,5 +583,32 @@
     "clip3Caption": "Warm up before rolling out. Show up 15 minutes early",
     "clip4Label": "Midweek",
     "clip4Caption": "Covered spots hold up through rain and heat"
+  },
+  "About": {
+    "metaTitle": "About us — WeRoll",
+    "metaDescription": "Who we are and why WeRoll exists: the project behind the community.",
+    "eyebrow": "About us",
+    "title": "Who we are",
+    "introBody1": "WeRoll started with a question that comes up every single week in every skating group: \"anyone rolling today?\". The answer is usually scattered across WhatsApp, Instagram and flyers nobody sees in time — and when you finally hear about it, you have no idea whether three people will show up or thirty, or whether the pace will be yours.",
+    "introBody2": "WeRoll is a project by two siblings: Yenifer Suarez, skater and the heart of the project, and Marcos Suarez, who builds the web side of it. The idea came from the pavement, not from an office: we needed a tool that answered the only thing that really matters — knowing who will be at a given place, on a given day, at a given time. Randonnées with a visible list, a spot map built by the community itself, and a city group where nothing gets lost.",
+    "introBody3": "Inline or quad, first-timer or veteran: if there's asphalt, we roll.",
+    "processEyebrow": "How it works",
+    "processTitle": "From idea to randonnée",
+    "processIntro": "Three steps between \"I feel like rolling\" and having people waiting for you at the meeting point. Any member can launch a route: the list of who's rolling is the best quality filter there is.",
+    "processStep1Title": "Someone launches the idea",
+    "processStep1Body": "Pick the spot, the day, the time and the pace. No permissions, no committees: if you want to roll, you create the randonnée.",
+    "processStep2Title": "The city hears about it",
+    "processStep2Body": "It shows up on the map and in your group's feed, and anyone nearby gets the heads-up. Whoever wants in, rolls in.",
+    "processStep3Title": "Time to roll",
+    "processStep3Body": "You see who's coming, what level they are and what skates they're on before you leave the house. You get to the meeting point already knowing who you'll be rolling with.",
+    "bioEyebrow": "Who's behind it",
+    "bio1Name": "Yenifer Suarez",
+    "bio1Role": "Founder · skater",
+    "bio1Body": "She's been skating since she was a kid. It was after moving to the United States that the hobby turned into something bigger: she saw what happens when a group of friends starts meeting up to roll regularly, and how fast that turns into a community. WeRoll grew out of that — out of the idea that bringing skaters together shouldn't depend on being in the right chat at the right moment, and out of the drive to keep that community growing city by city.",
+    "bio1Alt": "Yenifer Suarez, WeRoll founder",
+    "bio2Name": "Marcos Suarez",
+    "bio2Role": "Web development",
+    "bio2Body": "Yenifer's brother and the reason WeRoll exists as a website: design, code, and everything else that makes creating a randonnée a thirty-second job.",
+    "bio2Alt": "Marcos Suarez, WeRoll web developer"
   }
 }

@@ -104,6 +104,10 @@ export async function Footer() {
                 {t("terms")}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-400 group-hover:w-full transition-all duration-300" />
               </a>
+              <Link href="/about" className="group relative hover:text-amber-400 transition-colors duration-300">
+                {t("about")}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-400 group-hover:w-full transition-all duration-300" />
+              </Link>
               <Link href="/contacto" className="group relative hover:text-amber-400 transition-colors duration-300">
                 {t("contact")}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-400 group-hover:w-full transition-all duration-300" />
