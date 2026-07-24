@@ -12,6 +12,7 @@ import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/card";
 import { IconTile } from "@/components/icon-tile";
 import { RollingSkate } from "@/components/rolling-skate";
+import ClipStrip from "@/components/ClipStrip";
 
 const FEATURES = [
   { icon: "👥", href: "/grupos", key: 1 },
@@ -44,7 +45,7 @@ export default async function Home() {
   const marqueeItems = [1, 2, 3, 4, 5, 6].map((n) => t(`marquee${n}`));
 
   return (
-    <main className="bg-zinc-950 overflow-x-clip">
+    <main className="min-h-screen bg-zinc-950 overflow-x-clip">
       {showOnboardingBanner && (
         <div className="px-4 pt-6">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 rounded-card border border-amber-400/30 bg-amber-400/10 px-5 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
@@ -127,6 +128,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ===== Clips reales ===== */}
+      <ClipStrip />
 
       {/* ===== Marquee ===== */}
       <section className="relative border-y border-zinc-800/80 bg-zinc-900/40 py-4 overflow-hidden">

@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "WeRoll",
-    "description": "Trouve ta prochaine randonnée et des patineurs près de chez toi."
+    "description": "Trouve ta prochaine randonnée et des patineurs près de chez toi.",
+    "ogTitle": "WeRoll — on ne roule jamais seul",
+    "ogTagline": "Randonnées, spots et groupes de roller dans ta ville."
   },
   "Header": {
     "eventos": "Événements",
@@ -108,7 +110,8 @@
     "inviteBuddiesTitle": "Inviter des buddies",
     "attendeesTitle": "Participants confirmés ({count})",
     "unknownUser": "utilisateur",
-    "noAttendees": "Personne n'a encore confirmé. Sois le premier !"
+    "noAttendees": "Personne n'a encore confirmé. Sois le premier !",
+    "ogAttendeeSuffix": "roulent"
   },
   "Rsvp": {
     "asistire": "J'y serai",
@@ -566,5 +569,18 @@
     "confirmationIntro": "Salut {name}, nous avons reçu ton message sur WeRoll. On te répond dès que possible.",
     "labelSubject": "Sujet",
     "confirmationFooter": "Ceci est un email automatique, merci de ne pas y répondre."
+  },
+  "ClipStrip": {
+    "eyebrow": "Voilà une randonnée",
+    "titleLine1": "Ce n'est pas une appli d'itinéraires.",
+    "titleLine2": "C'est les gens.",
+    "clip1Label": "La pause",
+    "clip1Caption": "Une demi-heure de route et photo de groupe sous l'orbe",
+    "clip2Label": "En route",
+    "clip2Caption": "Rythme modéré, en file, personne n'est laissé derrière",
+    "clip3Label": "Le point de départ",
+    "clip3Caption": "On s'échauffe avant de partir. Arrive 15 minutes en avance",
+    "clip4Label": "En semaine",
+    "clip4Caption": "Les spots couverts tiennent bon sous la pluie et la chaleur"
   }
 }

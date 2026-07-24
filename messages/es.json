@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "WeRoll",
-    "description": "Encuentra tu próxima randonnée y patinadores cerca de ti."
+    "description": "Encuentra tu próxima randonnée y patinadores cerca de ti.",
+    "ogTitle": "WeRoll — nadie rueda solo",
+    "ogTagline": "Randonnées, spots y grupos de patinaje en tu ciudad."
   },
   "Header": {
     "eventos": "Eventos",
@@ -108,7 +110,8 @@
     "inviteBuddiesTitle": "Invitar buddies",
     "attendeesTitle": "Asistentes confirmados ({count})",
     "unknownUser": "usuario",
-    "noAttendees": "Aún nadie ha confirmado. ¡Sé el primero!"
+    "noAttendees": "Aún nadie ha confirmado. ¡Sé el primero!",
+    "ogAttendeeSuffix": "ruedan"
   },
   "Rsvp": {
     "asistire": "Asistiré",
@@ -566,5 +569,18 @@
     "confirmationIntro": "Hola {name}, hemos recibido tu mensaje en WeRoll. Te responderemos lo antes posible.",
     "labelSubject": "Asunto",
     "confirmationFooter": "Este es un email automático, no respondas a esta dirección."
+  },
+  "ClipStrip": {
+    "eyebrow": "Esto es una randonnée",
+    "titleLine1": "No es una app de rutas.",
+    "titleLine2": "Es la gente.",
+    "clip1Label": "La parada",
+    "clip1Caption": "Media hora de ruta y foto de grupo bajo el orbe",
+    "clip2Label": "En marcha",
+    "clip2Caption": "Ritmo medio, en fila, sin dejar a nadie atrás",
+    "clip3Label": "El punto de salida",
+    "clip3Caption": "Se calienta antes de arrancar. Llega 15 minutos antes",
+    "clip4Label": "Entre semana",
+    "clip4Caption": "Los spots cubiertos aguantan la lluvia y el calor"
   }
 }

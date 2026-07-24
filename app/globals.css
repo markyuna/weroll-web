@@ -68,6 +68,14 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Red de seguridad: la app es siempre oscura ("Nocturno Urbano"), no sigue
+   el color-scheme del SO. Si algún wrapper futuro se queda sin fondo propio,
+   que asome esto y no un blanco del body. */
+html,
+body {
+  background-color: #0a0b0f;
+}
+
 /* Selección y scrollbar en ámbar, a juego con la marca. */
 ::selection {
   background-color: #fbbf24;

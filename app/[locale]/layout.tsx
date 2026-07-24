@@ -30,6 +30,8 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
+
 export async function generateMetadata({
   params,
 }: {
@@ -38,8 +40,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
+    metadataBase: new URL(siteUrl),
     title: t("title"),
     description: t("description"),
+    openGraph: {
+      title: t("ogTitle"),
+      description: t("ogTagline"),
+      images: [{ url: "/img/og-default.jpg", width: 1200, height: 630 }],
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "WeRoll",
-    "description": "Find your next randonnée and skaters near you."
+    "description": "Find your next randonnée and skaters near you.",
+    "ogTitle": "WeRoll — nobody skates alone",
+    "ogTagline": "Randonnées, skate spots and groups in your city."
   },
   "Header": {
     "eventos": "Events",
@@ -108,7 +110,8 @@
     "inviteBuddiesTitle": "Invite buddies",
     "attendeesTitle": "Confirmed attendees ({count})",
     "unknownUser": "user",
-    "noAttendees": "No one has confirmed yet. Be the first!"
+    "noAttendees": "No one has confirmed yet. Be the first!",
+    "ogAttendeeSuffix": "rolling"
   },
   "Rsvp": {
     "asistire": "Going",
@@ -566,5 +569,18 @@
     "confirmationIntro": "Hi {name}, we've received your message on WeRoll. We'll get back to you as soon as possible.",
     "labelSubject": "Subject",
     "confirmationFooter": "This is an automated email, please don't reply to this address."
+  },
+  "ClipStrip": {
+    "eyebrow": "This is a randonnée",
+    "titleLine1": "It's not a routes app.",
+    "titleLine2": "It's the people.",
+    "clip1Label": "The stop",
+    "clip1Caption": "Half an hour in, group photo under the orb",
+    "clip2Label": "On the move",
+    "clip2Caption": "Steady pace, single file, nobody gets left behind",
+    "clip3Label": "The meeting point",
+    "clip3Caption": "Warm up before rolling out. Show up 15 minutes early",
+    "clip4Label": "Midweek",
+    "clip4Caption": "Covered spots hold up through rain and heat"
   }
 }

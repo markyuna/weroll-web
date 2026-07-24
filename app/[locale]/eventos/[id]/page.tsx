@@ -1,5 +1,6 @@
 // Archivo: app/[locale]/eventos/[id]/page.tsx
 // Server Component: detalle de un evento, asistentes confirmados y RSVP.
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
@@ -23,6 +24,59 @@ import { StoryComposer } from "@/components/story-composer";
 import { Avatar } from "@/components/avatar";
 import { Card } from "@/components/card";
 import { RsvpButtons } from "./rsvp-buttons";
+
+// OG con el contador de RSVP en el título ("Friday Night Skate — 12 ruedan"):
+// es el número el que hace que el enlace convierta al compartirlo.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { locale, id } = await params;
+  const t = await getTranslations({ locale, namespace: "EventoDetalle" });
+  const supabase = await createClient();
+
+  const { data: event } = await supabase
+    .from("events")
+    .select(
+      "title, starts_at, spots!spot_id ( name, city, photo_url ), attendee_count:event_attendees(count)"
+    )
+    .eq("id", id)
+    .eq("event_attendees.status", "asistire")
+    .maybeSingle()
+    .overrideTypes<
+      {
+        title: string;
+        starts_at: string;
+        spots: { name: string; city: string | null; photo_url: string | null } | null;
+        attendee_count: { count: number }[];
+      } | null,
+      { merge: false }
+    >();
+
+  if (!event) return {};
+
+  const count = event.attendee_count?.[0]?.count ?? 0;
+  const title = `${event.title} — ${count} ${t("ogAttendeeSuffix")}`;
+  const place = event.spots?.name
+    ? [event.spots.name, event.spots.city].filter(Boolean).join(", ")
+    : null;
+  const date = formatEventDateTime(event.starts_at, locale);
+  const description = place ? `${place} · ${date}` : date;
+  const image = event.spots?.photo_url || "/img/og-default.jpg";
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      images: [{ url: image, width: 1200, height: 630 }],
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export default async function EventoDetallePage({
   params,
