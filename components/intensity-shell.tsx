@@ -18,6 +18,7 @@ export type Intensity = "full" | "accent" | "zero";
 const ZERO_ROUTES = [
   "/eventos/nuevo",
   "/grupos/nuevo",
+  "/actividades/nueva",
   "/perfil",
   "/notificaciones",
   "/login",
@@ -30,6 +31,7 @@ const ACCENT_ROUTES = [
   "/eventos",
   "/grupos",
   "/spots",
+  "/actividades",
   "/u",
   "/about",
   "/retos",

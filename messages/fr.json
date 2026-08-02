@@ -15,6 +15,7 @@
     "myAccount": "Mon compte",
     "myProfile": "Mon profil",
     "myRides": "Mes randonnées",
+    "myActivities": "Mes activités",
     "signOut": "Déconnexion",
     "menuLabel": "Menu",
     "retos": "Défis"
@@ -300,7 +301,9 @@
   "PerfilPublico": {
     "back": "← Retour aux événements",
     "upcomingTitle": "Prochaines randonnées",
-    "noUpcoming": "Aucune randonnée à venir confirmée."
+    "noUpcoming": "Aucune randonnée à venir confirmée.",
+    "totalDistanceLabel": "Distance totale",
+    "avgPaceLabel": "Allure moyenne"
   },
   "SkateType": {
     "inline": "Rollers en ligne",
@@ -450,6 +453,52 @@
     "pause": "Pause",
     "end": "Arrivée",
     "moreAttendees": "{count, plural, one {# autre participant} other {# autres participants}}"
+  },
+  "Actividades": {
+    "title": "Mes <amber>activités</amber>",
+    "subtitle": "L'historique de tes sessions de patinage : distance, allure et records.",
+    "createCta": "+ Nouvelle activité",
+    "filterAll": "Toutes",
+    "loadError": "Impossible de charger tes activités. Réessaie plus tard.",
+    "empty": "Tu n'as encore enregistré aucune activité.",
+    "featuredLabel": "La plus récente",
+    "publicLabel": "Publique"
+  },
+  "ActivityTracker": {
+    "title": "Nouvelle <amber>activité</amber>",
+    "subtitle": "Suis ta distance et ta vitesse avec le GPS de ton navigateur.",
+    "skateTypeLabel": "Type de roller",
+    "visibilityLabel": "Visibilité",
+    "visibilityPrivate": "Privée",
+    "visibilityPublic": "Publique",
+    "spotLabel": "Spot de départ (facultatif)",
+    "spotNone": "Aucun spot",
+    "startButton": "Commencer à patiner",
+    "keepAwakeWarning": "Garde l'écran allumé et l'appli ouverte — le GPS peut se mettre en pause si tu verrouilles ton téléphone.",
+    "elapsedLabel": "Temps",
+    "distanceLabel": "Distance",
+    "stopButton": "Arrêter et enregistrer",
+    "waitingForGps": "En attente du signal GPS…",
+    "errorUnsupported": "Ton navigateur ne prend pas en charge la géolocalisation.",
+    "errorLocation": "Impossible d'obtenir ta position. Vérifie les autorisations du navigateur.",
+    "errorSkateTypeInvalid": "Choisis un type de roller valide.",
+    "errorNoPoints": "Pas assez de points GPS enregistrés. Réessaie en extérieur.",
+    "errorNoMovement": "Pas assez de déplacement détecté pour enregistrer l'activité.",
+    "errorSubmit": "Impossible d'enregistrer l'activité. Réessaie."
+  },
+  "ActivityDetail": {
+    "back": "← Retour aux activités",
+    "distanceLabel": "Distance",
+    "paceLabel": "Allure moyenne",
+    "durationLabel": "Durée",
+    "maxSpeedLabel": "Vitesse maximale",
+    "routeTitle": "Itinéraire",
+    "croppedNotice": "Pour ta vie privée, le début et la fin de l'itinéraire sont recadrés.",
+    "recordsTitle": "Tes records personnels",
+    "bestPaceLabel": "Meilleure allure",
+    "maxDistanceLabel": "Plus longue distance",
+    "thisMonthLabel": "Ce mois-ci",
+    "lastMonthLabel": "Mois dernier"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",

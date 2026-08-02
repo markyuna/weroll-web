@@ -15,6 +15,7 @@
     "myAccount": "My account",
     "myProfile": "My profile",
     "myRides": "My rides",
+    "myActivities": "My activities",
     "signOut": "Sign out",
     "menuLabel": "Menu",
     "retos": "Challenges"
@@ -300,7 +301,9 @@
   "PerfilPublico": {
     "back": "← Back to events",
     "upcomingTitle": "Upcoming rides",
-    "noUpcoming": "No confirmed upcoming rides."
+    "noUpcoming": "No confirmed upcoming rides.",
+    "totalDistanceLabel": "Total distance",
+    "avgPaceLabel": "Average pace"
   },
   "SkateType": {
     "inline": "Inline skates",
@@ -450,6 +453,52 @@
     "pause": "Pause",
     "end": "Finish",
     "moreAttendees": "{count, plural, one {# more attendee} other {# more attendees}}"
+  },
+  "Actividades": {
+    "title": "My <amber>activities</amber>",
+    "subtitle": "Your skating session history: distance, pace and records.",
+    "createCta": "+ New activity",
+    "filterAll": "All",
+    "loadError": "Couldn't load your activities. Please try again later.",
+    "empty": "You haven't logged any activities yet.",
+    "featuredLabel": "Most recent",
+    "publicLabel": "Public"
+  },
+  "ActivityTracker": {
+    "title": "New <amber>activity</amber>",
+    "subtitle": "Track distance and speed with your browser's GPS.",
+    "skateTypeLabel": "Skate type",
+    "visibilityLabel": "Visibility",
+    "visibilityPrivate": "Private",
+    "visibilityPublic": "Public",
+    "spotLabel": "Starting spot (optional)",
+    "spotNone": "No spot",
+    "startButton": "Start skating",
+    "keepAwakeWarning": "Keep your screen on and the app open — GPS can pause if you lock your phone.",
+    "elapsedLabel": "Time",
+    "distanceLabel": "Distance",
+    "stopButton": "Stop and save",
+    "waitingForGps": "Waiting for GPS signal…",
+    "errorUnsupported": "Your browser doesn't support geolocation.",
+    "errorLocation": "Couldn't get your location. Check your browser permissions.",
+    "errorSkateTypeInvalid": "Pick a valid skate type.",
+    "errorNoPoints": "Not enough GPS points were recorded. Try again outdoors.",
+    "errorNoMovement": "Not enough movement was detected to save the activity.",
+    "errorSubmit": "Couldn't save the activity. Please try again."
+  },
+  "ActivityDetail": {
+    "back": "← Back to activities",
+    "distanceLabel": "Distance",
+    "paceLabel": "Average pace",
+    "durationLabel": "Duration",
+    "maxSpeedLabel": "Max speed",
+    "routeTitle": "Route",
+    "croppedNotice": "For privacy, the start and end of the route are cropped.",
+    "recordsTitle": "Your personal records",
+    "bestPaceLabel": "Best pace",
+    "maxDistanceLabel": "Longest distance",
+    "thisMonthLabel": "This month",
+    "lastMonthLabel": "Last month"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",

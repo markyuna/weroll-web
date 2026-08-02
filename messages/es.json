@@ -15,6 +15,7 @@
     "myAccount": "Mi cuenta",
     "myProfile": "Mi perfil",
     "myRides": "Mis randonnées",
+    "myActivities": "Mis actividades",
     "signOut": "Cerrar sesión",
     "retos": "Retos",
     "menuLabel": "Menú"
@@ -300,7 +301,9 @@
   "PerfilPublico": {
     "back": "← Volver a eventos",
     "upcomingTitle": "Próximas randonnées",
-    "noUpcoming": "Sin randonnées próximas confirmadas."
+    "noUpcoming": "Sin randonnées próximas confirmadas.",
+    "totalDistanceLabel": "Distancia total",
+    "avgPaceLabel": "Ritmo medio"
   },
   "SkateType": {
     "inline": "Patines en línea",
@@ -450,6 +453,52 @@
     "pause": "Pausa",
     "end": "Llegada",
     "moreAttendees": "{count, plural, one {# asistente más} other {# asistentes más}}"
+  },
+  "Actividades": {
+    "title": "Mis <amber>actividades</amber>",
+    "subtitle": "Historial de tus sesiones de patinaje: distancia, ritmo y récords.",
+    "createCta": "+ Nueva actividad",
+    "filterAll": "Todas",
+    "loadError": "No se pudieron cargar tus actividades. Inténtalo de nuevo más tarde.",
+    "empty": "Todavía no registraste ninguna actividad.",
+    "featuredLabel": "Más reciente",
+    "publicLabel": "Pública"
+  },
+  "ActivityTracker": {
+    "title": "Nueva <amber>actividad</amber>",
+    "subtitle": "Trackea distancia y velocidad con el GPS de tu navegador.",
+    "skateTypeLabel": "Tipo de patín",
+    "visibilityLabel": "Visibilidad",
+    "visibilityPrivate": "Privada",
+    "visibilityPublic": "Pública",
+    "spotLabel": "Spot de salida (opcional)",
+    "spotNone": "Sin spot",
+    "startButton": "Empezar a patinar",
+    "keepAwakeWarning": "Mantén la pantalla encendida y la app abierta — el GPS se puede pausar si bloqueas el teléfono.",
+    "elapsedLabel": "Tiempo",
+    "distanceLabel": "Distancia",
+    "stopButton": "Parar y guardar",
+    "waitingForGps": "Esperando señal GPS…",
+    "errorUnsupported": "Tu navegador no soporta geolocalización.",
+    "errorLocation": "No se pudo obtener tu ubicación. Revisa los permisos del navegador.",
+    "errorSkateTypeInvalid": "Elegí un tipo de patín válido.",
+    "errorNoPoints": "No se registraron suficientes puntos GPS. Intenta de nuevo al aire libre.",
+    "errorNoMovement": "No se detectó desplazamiento suficiente para guardar la actividad.",
+    "errorSubmit": "No se pudo guardar la actividad. Inténtalo de nuevo."
+  },
+  "ActivityDetail": {
+    "back": "← Volver a actividades",
+    "distanceLabel": "Distancia",
+    "paceLabel": "Ritmo medio",
+    "durationLabel": "Duración",
+    "maxSpeedLabel": "Velocidad máxima",
+    "routeTitle": "Trazado",
+    "croppedNotice": "Por privacidad, el inicio y el final del trazado están recortados.",
+    "recordsTitle": "Tus récords personales",
+    "bestPaceLabel": "Mejor ritmo",
+    "maxDistanceLabel": "Mayor distancia",
+    "thisMonthLabel": "Este mes",
+    "lastMonthLabel": "Mes anterior"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distancia",

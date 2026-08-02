@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatEventDateTime } from "@/lib/events";
 import { getGamificationData } from "@/lib/gamification";
+import { formatDistance, formatPace, getProfileActivityStats } from "@/lib/activities";
 import { XpLevelCard } from "@/components/xp-level-card";
 import { BadgesGrid } from "@/components/badges-grid";
 import { Avatar } from "@/components/avatar";
@@ -61,7 +62,7 @@ export default async function PerfilPublicoPage({
   const relationship =
     user && user.id !== profile.id ? await getBuddyRelationship(supabase, user.id, profile.id) : null;
 
-  const [{ data: upcoming }, gamification] = await Promise.all([
+  const [{ data: upcoming }, gamification, activityStats] = await Promise.all([
     supabase
       .from("event_attendees")
       .select("events!inner ( id, title, starts_at )")
@@ -71,6 +72,7 @@ export default async function PerfilPublicoPage({
       .order("starts_at", { referencedTable: "events", ascending: true })
       .overrideTypes<{ events: { id: string; title: string; starts_at: string } }[], { merge: false }>(),
     getGamificationData(supabase, profile.id),
+    getProfileActivityStats(supabase, profile.id),
   ]);
 
   const location = [profile.city, profile.country].filter(Boolean).join(", ");
@@ -120,6 +122,19 @@ export default async function PerfilPublicoPage({
           <p className="text-zinc-400 mt-1">
             {[skateTypeLabel, skateStyleLabel, skillLevelLabel].filter(Boolean).join(" · ")}
           </p>
+        )}
+
+        {activityStats.totalDistanceKm > 0 && (
+          <div className="mt-4 flex gap-6">
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">{t("totalDistanceLabel")}</p>
+              <p className="text-lg font-display text-white">{formatDistance(activityStats.totalDistanceKm)}</p>
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">{t("avgPaceLabel")}</p>
+              <p className="text-lg font-display text-white">{formatPace(activityStats.avgPaceMinKm)}</p>
+            </div>
+          </div>
         )}
 
         {profile.instagram_handle && (

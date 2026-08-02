@@ -76,6 +76,14 @@ export function UserMenu({
           >
             {t("myRides")}
           </Link>
+          <Link
+            href="/actividades"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-amber-400 transition"
+          >
+            {t("myActivities")}
+          </Link>
           <div className="my-1 border-t border-zinc-800" />
           <form action={signOut}>
             <button
