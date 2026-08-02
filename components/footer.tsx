@@ -59,7 +59,12 @@ export async function Footer() {
             </h4>
             <ul className="space-y-1.5 md:space-y-3 text-sm">
               <li>
-                <a href="#" className="group relative text-zinc-400 hover:text-pink-400 transition-colors duration-300">
+                <a
+                  href="https://www.instagram.com/yeniferrr13/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative text-zinc-400 hover:text-pink-400 transition-colors duration-300"
+                >
                   {t("instagram")}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-pink-400 to-purple-500 group-hover:w-full transition-all duration-300" />
                 </a>
