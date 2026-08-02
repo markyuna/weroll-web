@@ -25,8 +25,10 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Grano de textura "asfalto de noche" sobre toda la app (Nocturno Urbano). */
-body::after {
+/* Grano de textura "asfalto de noche" (Nocturno Urbano) — solo en nivel
+   "full" (home). Ver components/intensity-shell.tsx para el mapeo de rutas
+   a data-intensity. */
+body[data-intensity="full"]::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -243,6 +245,32 @@ html {
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgb(251 191 36 / 0.07), transparent);
   animation: shimmer-sweep 1.8s var(--ease-out-expo) infinite;
+}
+
+/* ============================================================
+   Niveles de intensidad visual (full / accent / zero) por página.
+   Se apila encima de prefers-reduced-motion, no lo reemplaza.
+   ============================================================ */
+
+/* Loops decorativos (ticker del home, pulso del footer, mascota flotante):
+   fuera de "full" dejan de animar. animate-float también decora el hero
+   de home, pero ese solo existe cuando data-intensity="full", así que
+   esta regla nunca lo toca. */
+body[data-intensity="accent"] .animate-marquee,
+body[data-intensity="zero"] .animate-marquee,
+body[data-intensity="accent"] .animate-pulse,
+body[data-intensity="zero"] .animate-pulse,
+body[data-intensity="accent"] .animate-float,
+body[data-intensity="zero"] .animate-float {
+  animation: none;
+}
+
+/* Glow neón: sombra estática en "accent" (comportamiento ya existente,
+   shadow-glow* nunca fue animado), desaparece del todo en "zero". */
+body[data-intensity="zero"] {
+  --shadow-glow-soft: none;
+  --shadow-glow: none;
+  --shadow-glow-strong: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
