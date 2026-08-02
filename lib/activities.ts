@@ -63,20 +63,27 @@ export function computeActivityMetrics(points: TrackPoint[]): ComputedMetrics {
   let distanceKm = 0;
   let maxSpeedKmh = 0;
 
-  for (const point of sorted) {
-    const last = cleanPoints[cleanPoints.length - 1];
-    if (!last) {
+  for (let i = 0; i < sorted.length; i++) {
+    const point = sorted[i];
+    const prevRaw = sorted[i - 1];
+    if (!prevRaw) {
       cleanPoints.push(point);
       continue;
     }
 
-    const segmentKm = haversineDistanceKm([last.lat, last.lng], [point.lat, point.lng]);
-    const hours = (point.timestamp - last.timestamp) / 3_600_000;
+    // Comparar siempre contra el punto crudo anterior (no contra el último
+    // "válido" acumulado): si comparáramos contra el último punto limpio, un
+    // solo salto de GPS lo deja varado lejos de la posición real y CADA
+    // punto posterior también parece un salto contra esa referencia stale,
+    // descartando el resto entero del recorrido (visto en producción: una
+    // actividad real terminaba con distanceKm=0 y se rechazaba entera). Con
+    // el punto crudo anterior, un salto puntual solo invalida su propio
+    // segmento y el tracking se recupera en la siguiente muestra real.
+    const segmentKm = haversineDistanceKm([prevRaw.lat, prevRaw.lng], [point.lat, point.lng]);
+    const hours = (point.timestamp - prevRaw.timestamp) / 3_600_000;
     const speedKmh = hours > 0 ? segmentKm / hours : Infinity;
 
     if (speedKmh > MAX_PLAUSIBLE_SPEED_KMH) {
-      // Salto de GPS: se descarta el punto y se sigue comparando contra el
-      // último punto válido, no contra este.
       continue;
     }
 
