@@ -813,7 +813,7 @@
     "contactMarkHandled": "Mark handled",
     "contactMarkPending": "Back to pending",
     "replyByEmail": "Reply to {email}",
-    "noServiceRole": "SUPABASE_SERVICE_ROLE_KEY is missing on the server: reported content and contact messages can't be loaded.",
+    "noServiceRole": "The secret key (SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY) is missing on the server: reported content and contact messages can't be loaded.",
     "adminNote": "Only administrators (app_admins table) can see this page. To suspend an account, use Supabase Auth."
   }
 }

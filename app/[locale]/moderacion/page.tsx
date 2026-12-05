@@ -61,7 +61,7 @@ export default async function ModeracionPage({
   const tab: Tab = sp.tab === "contact" ? "contact" : "reports";
   const closed = sp.status === "closed" || sp.status === "handled";
 
-  // Sin SUPABASE_SERVICE_ROLE_KEY el panel sigue mostrando las denuncias
+  // Sin clave secreta (SUPABASE_SERVICE_ROLE_KEY o SUPABASE_SECRET_KEY) el panel sigue mostrando las denuncias
   // (RLS), pero no puede resolver objetivos ni leer el contacto.
   let admin: ReturnType<typeof createAdminClient> | null = null;
   try {

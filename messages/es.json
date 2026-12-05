@@ -813,7 +813,7 @@
     "contactMarkHandled": "Marcar atendido",
     "contactMarkPending": "Volver a pendiente",
     "replyByEmail": "Responder a {email}",
-    "noServiceRole": "Falta SUPABASE_SERVICE_ROLE_KEY en el servidor: no se puede ver el contenido denunciado ni el contacto.",
+    "noServiceRole": "Falta la clave secreta (SUPABASE_SERVICE_ROLE_KEY o SUPABASE_SECRET_KEY) en el servidor: no se puede ver el contenido denunciado ni el contacto.",
     "adminNote": "Solo los administradores (tabla app_admins) ven esta página. Para suspender una cuenta, hazlo desde Supabase Auth."
   }
 }

@@ -813,7 +813,7 @@
     "contactMarkHandled": "Marquer traité",
     "contactMarkPending": "Remettre en attente",
     "replyByEmail": "Répondre à {email}",
-    "noServiceRole": "SUPABASE_SERVICE_ROLE_KEY manque sur le serveur : impossible de charger le contenu signalé et les messages de contact.",
+    "noServiceRole": "La clé secrète (SUPABASE_SERVICE_ROLE_KEY ou SUPABASE_SECRET_KEY) manque sur le serveur : impossible de charger le contenu signalé et les messages de contact.",
     "adminNote": "Seuls les administrateurs (table app_admins) voient cette page. Pour suspendre un compte, passe par Supabase Auth."
   }
 }
