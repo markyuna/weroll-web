@@ -9,6 +9,7 @@ export const BADGE_IDS = [
   "constante",
   "rodador",
   "incansable",
+  "habitual",
 ] as const;
 export type BadgeId = (typeof BADGE_IDS)[number];
 
@@ -21,6 +22,7 @@ export const BADGE_ICONS: Record<string, string> = {
   constante: "🔥",
   rodador: "🛼",
   incansable: "🚀",
+  habitual: "📍",
 };
 
 // XP por km de actividades con GPS. Deben coincidir con
