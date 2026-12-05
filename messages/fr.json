@@ -406,6 +406,10 @@
     "incansable": {
       "name": "Infatigable",
       "description": "Tu as patiné 250 km enregistrés par GPS."
+    },
+    "habitual": {
+      "name": "Habitué",
+      "description": "Tu as fait le check-in QR à 5 randonnées."
     }
   },
   "Grupos": {
@@ -815,5 +819,50 @@
     "replyByEmail": "Répondre à {email}",
     "noServiceRole": "La clé secrète (SUPABASE_SERVICE_ROLE_KEY ou SUPABASE_SECRET_KEY) manque sur le serveur : impossible de charger le contenu signalé et les messages de contact.",
     "adminNote": "Seuls les administrateurs (table app_admins) voient cette page. Pour suspendre un compte, passe par Supabase Auth."
+  },
+  "Checkin": {
+    "pageKicker": "Check-in",
+    "checkinButton": "Faire le check-in",
+    "checkingIn": "Enregistrement…",
+    "successTitle": "C'est bon, tu es là !",
+    "successXp": "+{xp} XP pour ta présence",
+    "alreadyTitle": "Tu as déjà fait le check-in de cette randonnée",
+    "backToEvent": "← Retour à l'événement",
+    "loginNeeded": "Connecte-toi pour faire le check-in. Tu reviendras ici ensuite.",
+    "loginCta": "Se connecter",
+    "openQr": "Ouvrir le QR",
+    "noCode": "Le code manque. Scanne le QR affiché par l'organisateur.",
+    "windowUpcoming": "Le check-in ouvre {minutes} minutes avant le départ.",
+    "windowClosed": "Le check-in a fermé {hours} heures après le départ.",
+    "errors": {
+      "invalid_code": "Ce code a expiré ou n'est pas valide. Scanne à nouveau le QR affiché.",
+      "closed": "Le check-in de cet événement n'est pas ouvert en ce moment.",
+      "organizer": "Tu organises cet événement : montre le QR pour que les autres fassent le check-in.",
+      "not_found": "Cet événement n'existe plus.",
+      "not_authenticated": "Ta session a expiré. Reconnecte-toi.",
+      "already": "Tu as déjà fait le check-in.",
+      "ok": "",
+      "error": "Le check-in n'a pas pu être enregistré. Réessaie."
+    },
+    "qrAlt": "QR code de check-in",
+    "qrRotates": "Le QR change toutes les 2 minutes : une photo transférée ne marche pas.",
+    "qrInstructions": "Chaque participant le scanne avec l'appareil photo de son téléphone en arrivant.",
+    "checkedInCount": "{count, plural, =0 {Personne n'est encore arrivé} one {# présent} other {# présents}}",
+    "qrErrors": {
+      "forbidden": "Seul l'organisateur de l'événement peut afficher le QR.",
+      "closed": "Le check-in n'est pas ouvert en ce moment.",
+      "error": "Impossible de générer le QR. Recharge la page."
+    },
+    "attendeesTitle": "Participants · {present}/{total} présents",
+    "noAttendees": "Personne n'a encore confirmé.",
+    "manualHint": "Quelqu'un sans batterie ou sans appareil photo ? Marque-le présent à la main.",
+    "present": "Présent",
+    "markPresent": "Marquer présent",
+    "toggleError": "Échec de l'enregistrement",
+    "organizerCardTitle": "Check-in par QR",
+    "organizerCardHint": "Affiche le QR au départ pour enregistrer qui est venu.",
+    "youCheckedIn": "Check-in fait",
+    "scanHint": "En arrivant, scanne le QR de l'organisateur pour faire le check-in et gagner de l'XP.",
+    "presentCount": "{count, plural, one {# présent} other {# présents}}"
   }
 }

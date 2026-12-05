@@ -406,6 +406,10 @@
     "incansable": {
       "name": "Incansable",
       "description": "Patinaste 250 km registrados con GPS."
+    },
+    "habitual": {
+      "name": "Habitual",
+      "description": "Hiciste check-in con QR en 5 randonnées."
     }
   },
   "Grupos": {
@@ -815,5 +819,50 @@
     "replyByEmail": "Responder a {email}",
     "noServiceRole": "Falta la clave secreta (SUPABASE_SERVICE_ROLE_KEY o SUPABASE_SECRET_KEY) en el servidor: no se puede ver el contenido denunciado ni el contacto.",
     "adminNote": "Solo los administradores (tabla app_admins) ven esta página. Para suspender una cuenta, hazlo desde Supabase Auth."
+  },
+  "Checkin": {
+    "pageKicker": "Check-in",
+    "checkinButton": "Hacer check-in",
+    "checkingIn": "Registrando…",
+    "successTitle": "¡Estás dentro!",
+    "successXp": "+{xp} XP por presentarte",
+    "alreadyTitle": "Ya hiciste check-in en esta randonnée",
+    "backToEvent": "← Volver al evento",
+    "loginNeeded": "Inicia sesión para hacer check-in. Volverás aquí después.",
+    "loginCta": "Iniciar sesión",
+    "openQr": "Abrir el QR",
+    "noCode": "Falta el código. Escanea el QR que muestra la persona que organiza.",
+    "windowUpcoming": "El check-in abre {minutes} minutos antes de la salida.",
+    "windowClosed": "El check-in cerró {hours} horas después de la salida.",
+    "errors": {
+      "invalid_code": "Este código ya caducó o no es válido. Vuelve a escanear el QR que se muestra ahora.",
+      "closed": "El check-in de este evento no está abierto ahora.",
+      "organizer": "Organizas este evento: muestra el QR para que los demás hagan check-in.",
+      "not_found": "Este evento ya no existe.",
+      "not_authenticated": "Tu sesión caducó. Inicia sesión de nuevo.",
+      "already": "Ya hiciste check-in.",
+      "ok": "",
+      "error": "No se pudo registrar el check-in. Inténtalo de nuevo."
+    },
+    "qrAlt": "Código QR de check-in",
+    "qrRotates": "El QR cambia cada 2 minutos: una foto reenviada no sirve.",
+    "qrInstructions": "Que cada asistente lo escanee con la cámara del móvil al llegar.",
+    "checkedInCount": "{count, plural, =0 {Nadie ha llegado aún} one {# presente} other {# presentes}}",
+    "qrErrors": {
+      "forbidden": "Solo quien organiza el evento puede mostrar el QR.",
+      "closed": "El check-in no está abierto ahora mismo.",
+      "error": "No se pudo generar el QR. Recarga la página."
+    },
+    "attendeesTitle": "Asistentes · {present}/{total} presentes",
+    "noAttendees": "Todavía nadie confirmó asistencia.",
+    "manualHint": "¿Alguien sin batería o sin cámara? Márcalo como presente a mano.",
+    "present": "Presente",
+    "markPresent": "Marcar presente",
+    "toggleError": "No se pudo guardar",
+    "organizerCardTitle": "Check-in con QR",
+    "organizerCardHint": "Muestra el QR en la salida para registrar quién vino.",
+    "youCheckedIn": "Hiciste check-in",
+    "scanHint": "Al llegar, escanea el QR de quien organiza para hacer check-in y ganar XP.",
+    "presentCount": "{count, plural, one {# presente} other {# presentes}}"
   }
 }

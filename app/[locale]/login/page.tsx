@@ -34,7 +34,10 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/");
+    // ?next=/ruta (p. ej. el check-in de un QR): solo rutas internas.
+    const next = new URLSearchParams(window.location.search).get("next");
+    const safeNext = next && /^\/(?![/\\])/.test(next) ? next : "/";
+    router.push(safeNext);
     router.refresh();
   }
 

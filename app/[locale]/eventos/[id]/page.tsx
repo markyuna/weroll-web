@@ -24,6 +24,7 @@ import { StoryComposer } from "@/components/story-composer";
 import { Avatar } from "@/components/avatar";
 import { Card } from "@/components/card";
 import { ReportContentButton } from "@/components/report-content-button";
+import { canOrganizerEditCheckins, getCheckinWindowState } from "@/lib/checkin";
 import { RsvpButtons } from "./rsvp-buttons";
 
 // OG con el contador de RSVP en el título ("Friday Night Skate — 12 ruedan"):
@@ -92,6 +93,7 @@ export default async function EventoDetallePage({
   const tDifficulty = await getTranslations("Difficulty");
   const tEdit = await getTranslations("EventoEditar");
   const tRecurrence = await getTranslations("Recurrence");
+  const tCheckin = await getTranslations("Checkin");
   const locale = await getLocale();
   const supabase = await createClient();
 
@@ -174,6 +176,7 @@ export default async function EventoDetallePage({
   } = await supabase.auth.getUser();
 
   type AttendeeRow = {
+    checked_in: boolean;
     profiles: { username: string; display_name: string | null; avatar_url: string | null } | null;
   };
 
@@ -186,7 +189,7 @@ export default async function EventoDetallePage({
       ? Promise.resolve({ data: [] as AttendeeRow[] })
       : supabase
           .from("event_attendees")
-          .select("profiles ( username, display_name, avatar_url )")
+          .select("checked_in, profiles ( username, display_name, avatar_url )")
           .eq("event_id", id)
           .eq("status", "asistire")
           .order("responded_at", { ascending: true })
@@ -194,12 +197,12 @@ export default async function EventoDetallePage({
     user && !isVirtual
       ? supabase
           .from("event_attendees")
-          .select("status")
+          .select("status, checked_in")
           .eq("event_id", id)
           .eq("profile_id", user.id)
           .maybeSingle()
-          .overrideTypes<{ status: string } | null, { merge: false }>()
-      : Promise.resolve({ data: null as { status: string } | null }),
+          .overrideTypes<{ status: string; checked_in: boolean } | null, { merge: false }>()
+      : Promise.resolve({ data: null as { status: string; checked_in: boolean } | null }),
     isOrganizer && user ? getMyBuddies(supabase, user.id) : Promise.resolve([]),
     user && !isOrganizer ? getBuddyOrganizerIds(supabase, user.id, [event.organizer_id]) : Promise.resolve(new Set<string>()),
   ]);
@@ -216,6 +219,10 @@ export default async function EventoDetallePage({
     });
     buddiesToInvite = myBuddies.filter((b) => !excluded.has(b.id));
   }
+
+  const checkinWindow = isVirtual ? null : getCheckinWindowState(event.starts_at);
+  const presentCount = (attendees ?? []).filter((a) => a.checked_in).length;
+  const showOrganizerCheckin = isOrganizer && !isVirtual && canOrganizerEditCheckins(event.starts_at);
 
   const canPublishStory = isOrganizer || myAttendance?.status === "asistire";
   const activeStories = isVirtual ? [] : await getActiveEventStories(supabase, event.id);
@@ -307,6 +314,30 @@ export default async function EventoDetallePage({
               {isOrganizerBuddy && <span className="ml-1 text-amber-400">✓ {t("organizerBuddy")}</span>}
             </span>
           </Link>
+        )}
+
+        {showOrganizerCheckin && (
+          <Link
+            href={`/eventos/${event.id}/qr`}
+            className="mt-6 flex items-center gap-3 rounded-card border border-amber-400/30 bg-amber-400/5 p-4 transition hover:border-amber-400/60 hover:bg-amber-400/10"
+          >
+            <span className="text-2xl" aria-hidden>
+              📲
+            </span>
+            <span className="min-w-0">
+              <span className="block font-medium text-amber-300">{tCheckin("organizerCardTitle")}</span>
+              <span className="block text-xs text-zinc-400">{tCheckin("organizerCardHint")}</span>
+            </span>
+          </Link>
+        )}
+
+        {!isOrganizer && myAttendance?.checked_in && (
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-sm text-emerald-300">
+            ✓ {tCheckin("youCheckedIn")}
+          </p>
+        )}
+        {!isOrganizer && myAttendance?.status === "asistire" && !myAttendance.checked_in && checkinWindow === "open" && (
+          <p className="mt-6 text-sm text-amber-300">📲 {tCheckin("scanHint")}</p>
         )}
 
         {(activeStories.length > 0 || canPublishStory) && !isVirtual && (
@@ -405,6 +436,9 @@ export default async function EventoDetallePage({
         <div className="mt-8">
           <h2 className="text-sm font-semibold text-amber-400 uppercase tracking-wide mb-3">
             {t("attendeesTitle", { count: attendees?.length ?? 0 })}
+            {presentCount > 0 && (
+              <span className="ml-2 normal-case text-emerald-400">· {tCheckin("presentCount", { count: presentCount })}</span>
+            )}
           </h2>
           {attendees && attendees.length > 0 ? (
             <ul className="flex flex-wrap gap-2">
@@ -413,10 +447,17 @@ export default async function EventoDetallePage({
                   <li key={i}>
                     <Link
                       href={`/u/${a.profiles.username}`}
-                      className="flex items-center gap-2 rounded-full bg-zinc-900 border border-zinc-800 py-1 pl-1 pr-3 text-sm text-zinc-200 hover:border-amber-400 hover:text-amber-400 transition"
+                      className={`flex items-center gap-2 rounded-full bg-zinc-900 border py-1 pl-1 pr-3 text-sm text-zinc-200 hover:border-amber-400 hover:text-amber-400 transition ${
+                        a.checked_in ? "border-emerald-500/50" : "border-zinc-800"
+                      }`}
                     >
                       <Avatar username={a.profiles.username} avatarUrl={a.profiles.avatar_url} size={22} />
                       {a.profiles.username}
+                      {a.checked_in && (
+                        <span className="text-emerald-400" title={tCheckin("present")}>
+                          ✓<span className="sr-only"> {tCheckin("present")}</span>
+                        </span>
+                      )}
                     </Link>
                   </li>
                 ) : (
