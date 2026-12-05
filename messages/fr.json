@@ -362,7 +362,15 @@
     "emptyCta": "Explorer les événements →",
     "yourPosition": "Ta position cette semaine : nº {position}",
     "youAreHidden": "Tu participes cette semaine, mais tu as choisi de te cacher des classements.",
-    "youAreHiddenLink": "Change-le dans ton profil"
+    "youAreHiddenLink": "Change-le dans ton profil",
+    "tabsLabel": "Type de classement",
+    "tabRsvp": "Randonnées",
+    "tabKm": "Kilomètres",
+    "subtitleKm": "Qui patine le plus de kilomètres cette semaine ?",
+    "kmValue": "{km} km",
+    "emptyKm": "Personne n'a encore enregistré de kilomètres cette semaine.",
+    "emptyKmCta": "Enregistre une activité →",
+    "kmRulesNote": "Les activités enregistrées par GPS comptent, publiques ou privées (seul le total est affiché). 100 km maximum comptés par jour."
   },
   "Badges": {
     "primera_rando": {

@@ -362,7 +362,15 @@
     "emptyCta": "Explora los eventos →",
     "yourPosition": "Tu posición esta semana: nº {position}",
     "youAreHidden": "Participas esta semana, pero elegiste ocultarte de los rankings.",
-    "youAreHiddenLink": "Cámbialo en tu perfil"
+    "youAreHiddenLink": "Cámbialo en tu perfil",
+    "tabsLabel": "Tipo de ranking",
+    "tabRsvp": "Randonnées",
+    "tabKm": "Kilómetros",
+    "subtitleKm": "¿Quién patina más kilómetros esta semana?",
+    "kmValue": "{km} km",
+    "emptyKm": "Nadie ha registrado kilómetros esta semana todavía.",
+    "emptyKmCta": "Registra una actividad →",
+    "kmRulesNote": "Cuentan las actividades registradas con GPS, públicas o privadas (solo se muestra el total). Máximo 100 km contados por día."
   },
   "Badges": {
     "primera_rando": {

@@ -362,7 +362,15 @@
     "emptyCta": "Explore events →",
     "yourPosition": "Your position this week: #{position}",
     "youAreHidden": "You're participating this week, but you chose to hide from rankings.",
-    "youAreHiddenLink": "Change it in your profile"
+    "youAreHiddenLink": "Change it in your profile",
+    "tabsLabel": "Ranking type",
+    "tabRsvp": "Randonnées",
+    "tabKm": "Kilometers",
+    "subtitleKm": "Who skates the most kilometers this week?",
+    "kmValue": "{km} km",
+    "emptyKm": "Nobody has logged any kilometers this week yet.",
+    "emptyKmCta": "Log an activity →",
+    "kmRulesNote": "Counts activities tracked with GPS, public or private (only the total is shown). Up to 100 km counted per day."
   },
   "Badges": {
     "primera_rando": {
