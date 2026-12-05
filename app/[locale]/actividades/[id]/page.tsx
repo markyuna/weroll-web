@@ -18,6 +18,11 @@ import {
 import { RouteDisplayMapLoader } from "@/components/route-display-map-loader";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/card";
+import { KM_XP_DAILY_CAP, KM_XP_MAX_AVG_SPEED_KMH } from "@/lib/gamification";
+import { getKudosSummaries } from "@/lib/activity-feed";
+import { KudosButton } from "@/components/kudos-button";
+import { ActivityVisibilityToggle } from "@/components/activity-visibility-toggle";
+import { ReportContentButton } from "@/components/report-content-button";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -51,7 +56,17 @@ export default async function ActividadDetallePage({
   const rawPath = activity.route_path ?? [];
   const displayPath = activity.visibility === "public" && !isOwner ? privatizeRoutePath(rawPath) : rawPath;
 
-  const records = isOwner ? await getActivityRecords(supabase, activity.user_id) : null;
+  const [records, { data: xpEvent }, kudosSummaries] = await Promise.all([
+    isOwner ? getActivityRecords(supabase, activity.user_id) : Promise.resolve(null),
+    supabase
+      .from("xp_events")
+      .select("points")
+      .eq("action", "km_patinados")
+      .eq("reference_id", activity.id)
+      .maybeSingle<{ points: number }>(),
+    getKudosSummaries(supabase, [activity.id], user?.id ?? null),
+  ]);
+  const kudos = kudosSummaries.get(activity.id) ?? { count: 0, given: false };
 
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
@@ -80,6 +95,34 @@ export default async function ActividadDetallePage({
           </div>
         </Card>
 
+        {(activity.visibility === "public" || isOwner) && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            {isOwner ? (
+              <ActivityVisibilityToggle activityId={activity.id} initialVisibility={activity.visibility} />
+            ) : (
+              <span />
+            )}
+            {activity.visibility === "public" && (
+              <KudosButton
+                activityId={activity.id}
+                initialCount={kudos.count}
+                initialGiven={kudos.given}
+                canGive={user !== null && !isOwner}
+              />
+            )}
+          </div>
+        )}
+
+        {xpEvent ? (
+          <p className="mt-3 text-sm font-medium text-amber-400">{t("xpEarned", { xp: xpEvent.points })}</p>
+        ) : (
+          isOwner && (
+            <p className="mt-3 text-xs text-zinc-500">
+              {t("xpNone", { dailyCap: KM_XP_DAILY_CAP, maxSpeed: KM_XP_MAX_AVG_SPEED_KMH })}
+            </p>
+          )
+        )}
+
         {displayPath.length > 1 && (
           <div className="mt-8">
             <h2 className="text-sm font-semibold text-amber-400 uppercase tracking-wide mb-3">
@@ -103,6 +146,12 @@ export default async function ActividadDetallePage({
               <Stat label={t("thisMonthLabel")} value={formatDistance(records.thisMonthKm)} />
               <Stat label={t("lastMonthLabel")} value={formatDistance(records.lastMonthKm)} />
             </Card>
+          </div>
+        )}
+
+        {user && !isOwner && activity.visibility === "public" && (
+          <div className="mt-10">
+            <ReportContentButton targetType="activity" targetId={activity.id} />
           </div>
         )}
       </div>

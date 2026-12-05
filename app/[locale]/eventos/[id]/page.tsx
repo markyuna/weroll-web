@@ -23,6 +23,7 @@ import { StoryTray } from "@/components/story-tray";
 import { StoryComposer } from "@/components/story-composer";
 import { Avatar } from "@/components/avatar";
 import { Card } from "@/components/card";
+import { ReportContentButton } from "@/components/report-content-button";
 import { RsvpButtons } from "./rsvp-buttons";
 
 // OG con el contador de RSVP en el título ("Friday Night Skate — 12 ruedan"):
@@ -432,6 +433,12 @@ export default async function EventoDetallePage({
             <p className="text-sm text-zinc-400">{t("noAttendees")}</p>
           )}
         </div>
+
+        {user && !isOrganizer && (
+          <div className="mt-10">
+            <ReportContentButton targetType="event" targetId={event.id} />
+          </div>
+        )}
       </div>
     </main>
   );

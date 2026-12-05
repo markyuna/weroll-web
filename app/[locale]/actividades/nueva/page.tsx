@@ -7,6 +7,7 @@ import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ActivityTracker } from "@/components/activity-tracker";
 import { PageHeader, AmberChunk } from "@/components/page-header";
+import { KM_XP_DAILY_CAP, KM_XP_PER_KM } from "@/lib/gamification";
 
 export default async function ActividadNuevaPage({
   searchParams,
@@ -41,6 +42,10 @@ export default async function ActividadNuevaPage({
           title={t.rich("title", { amber: AmberChunk })}
           subtitle={t("subtitle")}
         />
+
+        <p className="-mt-5 mb-8 text-sm text-amber-400/90">
+          {t("xpHint", { xpPerKm: KM_XP_PER_KM, dailyCap: KM_XP_DAILY_CAP })}
+        </p>
 
         {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
 

@@ -14,14 +14,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-- Next.js 16.2.11 App Router, React 19.2, TypeScript (strict), Tailwind CSS 4.
-- Single route currently exists: `app/layout.tsx` (root layout, Geist Sans/Mono fonts via `next/font/google`) and `app/page.tsx` (unmodified create-next-app landing page).
-- `@/*` resolves to the repo root (see `tsconfig.json` `paths`).
-- `@supabase/ssr` and `@supabase/supabase-js` are declared dependencies but not yet integrated — there is no Supabase client helper or auth code yet. `.env.local` defines `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (untracked, values not committed).
+- Next.js 16.5.0 App Router, React 19.3, TypeScript (strict), Tailwind CSS 4.
+- **i18n**: `next-intl` with locales `es` (default), `en`, `fr` (`i18n/routing.ts`). Every page lives under `app/[locale]/`; translations in `messages/{es,en,fr}.json`. Use `Link`/`redirect` from `@/i18n/navigation`, not `next/link`/`next/navigation`.
+- **`proxy.ts`** combines next-intl locale routing with the Supabase session refresh (only one proxy file is allowed).
+- **Supabase** (`@supabase/ssr`): `lib/supabase/server.ts` (Server Components/Actions/Route Handlers), `lib/supabase/client.ts` (browser), `lib/supabase/admin.ts` (service role, bypasses RLS — server-only, used for cross-user notifications). Authorization relies on RLS; Server Actions also re-check ownership.
+- **Schema**: `supabase/migrations/` — profiles, spots, events (+ recurrence, attendees, stories), groups, buddy_requests, invitations, notifications, gamification (xp_events/badges via SECURITY DEFINER triggers), live_sessions (Realtime), activities (GPS tracking, kudos), contact_messages, moderation (app_admins + `is_app_admin()`, content_reports). App admins are seeded by hand in SQL (`insert into app_admins`); the `/moderacion` panel 404s for everyone else. `spots`, `events`, `groups` and `group_members` were originally created outside the migrations, so verify policy names in the real DB before altering them.
+- **Domain logic** in `lib/*.ts`; UI in `components/` (Leaflet maps are loaded client-only through `*-loader.tsx` wrappers).
+- **Email**: Resend (`lib/notify-*.ts`), best-effort — failures are logged, never thrown.
+- `@/*` resolves to the repo root (see `tsconfig.json` `paths`). Env vars are documented in `.env.local.example`.
 
 ## Working in this Next.js version
 
-This project pins Next.js 16.2.11, which has real breaking changes relative to older Next.js versions (and likely relative to training data). Full docs are vendored at `node_modules/next/dist/docs/` — check there before assuming an API works as remembered. Notable differences from Next 15 and earlier:
+This project pins Next.js 16.5.0, which has real breaking changes relative to older Next.js versions (and likely relative to training data). Full docs are vendored at `node_modules/next/dist/docs/` — check there before assuming an API works as remembered. Notable differences from Next 15 and earlier:
 
 - **`middleware.ts` → `proxy.ts`**: the file convention and exported function are renamed to `proxy`. The `edge` runtime is not supported in `proxy` (it's `nodejs`-only); config flags like `skipMiddlewareUrlNormalize` are renamed too (`skipProxyUrlNormalize`).
 - **Turbopack is the default** bundler for both `next dev` and `next build`; the `--turbopack` flag is no longer needed. Top-level `turbopack` config replaces `experimental.turbopack`.

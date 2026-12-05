@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getNotifications, getUnreadNotificationCount, type NotificationRow } from "@/lib/notifications";
+import { isAppAdmin } from "@/lib/moderation";
 import { UserMenu } from "./user-menu";
 import { NotificationBell } from "./notification-bell";
 import { LanguageSwitcher } from "./language-switcher";
@@ -23,12 +24,15 @@ export async function Header() {
   let avatarUrl: string | null = null;
   let notifications: NotificationRow[] = [];
   let unreadCount = 0;
+  let isAdmin = false;
   if (user) {
-    const [{ data: profile }, notifs, count] = await Promise.all([
+    const [{ data: profile }, notifs, count, admin] = await Promise.all([
       supabase.from("profiles").select("username, avatar_url").eq("id", user.id).maybeSingle(),
       getNotifications(supabase, user.id, 8),
       getUnreadNotificationCount(supabase, user.id),
+      isAppAdmin(supabase),
     ]);
+    isAdmin = admin;
     username = profile?.username ?? null;
     avatarUrl = profile?.avatar_url ?? null;
     notifications = notifs;
@@ -76,7 +80,7 @@ export async function Header() {
           {user ? (
             <>
               <NotificationBell initialNotifications={notifications} initialUnreadCount={unreadCount} locale={locale} />
-              <UserMenu username={username} avatarUrl={avatarUrl} />
+              <UserMenu username={username} avatarUrl={avatarUrl} isAdmin={isAdmin} />
             </>
           ) : (
             <>

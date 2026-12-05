@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WeRoll
 
-## Getting Started
+Comunidad de patinaje: eventos y rutas, spots, grupos, buddies, retos con XP y
+badges, sesiones en vivo ("Roll with me") y tracking de actividades por GPS.
 
-First, run the development server:
+Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 ·
+Supabase (auth, Postgres con RLS, Storage, Realtime) · next-intl (es/en/fr) ·
+Leaflet · Resend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Puesta en marcha
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Instala dependencias:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm ci
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Copia `.env.local.example` a `.env.local` y rellena las claves de Supabase y
+   Resend.
 
-## Learn More
+3. Aplica las migraciones de `supabase/migrations/` al proyecto de Supabase
+   (en orden), por ejemplo con la CLI:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   supabase db push
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. (Opcional) Nombra a un administrador para el panel `/moderacion`
+   (denuncias y mensajes de contacto) desde el SQL editor de Supabase:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```sql
+   insert into public.app_admins (user_id)
+   select id from public.profiles where username = 'tu_usuario';
+   ```
 
-## Deploy on Vercel
+5. Arranca el servidor de desarrollo:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+- `npm run dev` — servidor de desarrollo (Turbopack)
+- `npm run build` / `npm start` — build y servidor de producción
+- `npm run lint` — ESLint
+- `npx tsx scripts/seed-demo-users.ts [--apply]` — usuarios de demo (sin `--apply` es dry-run; solo para demo/staging)
+
+Más detalles de arquitectura en [`CLAUDE.md`](./CLAUDE.md).

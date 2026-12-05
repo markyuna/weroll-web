@@ -18,7 +18,9 @@
     "myActivities": "My activities",
     "signOut": "Sign out",
     "menuLabel": "Menu",
-    "retos": "Challenges"
+    "retos": "Challenges",
+    "activityFeed": "Activity feed",
+    "moderation": "Moderation"
   },
   "Home": {
     "heroTitle": "Find your next <amber>randonnée</amber>",
@@ -362,7 +364,15 @@
     "emptyCta": "Explore events →",
     "yourPosition": "Your position this week: #{position}",
     "youAreHidden": "You're participating this week, but you chose to hide from rankings.",
-    "youAreHiddenLink": "Change it in your profile"
+    "youAreHiddenLink": "Change it in your profile",
+    "tabsLabel": "Ranking type",
+    "tabRsvp": "Randonnées",
+    "tabKm": "Kilometers",
+    "subtitleKm": "Who skates the most kilometers this week?",
+    "kmValue": "{km} km",
+    "emptyKm": "Nobody has logged any kilometers this week yet.",
+    "emptyKmCta": "Log an activity →",
+    "kmRulesNote": "Counts activities tracked with GPS, public or private (only the total is shown). Up to 100 km counted per day."
   },
   "Badges": {
     "primera_rando": {
@@ -388,6 +398,14 @@
     "constante": {
       "name": "Consistent",
       "description": "You RSVP'd 4 weeks in a row."
+    },
+    "rodador": {
+      "name": "Roller",
+      "description": "You skated 50 km tracked with GPS."
+    },
+    "incansable": {
+      "name": "Tireless",
+      "description": "You skated 250 km tracked with GPS."
     }
   },
   "Grupos": {
@@ -462,7 +480,8 @@
     "loadError": "Couldn't load your activities. Please try again later.",
     "empty": "You haven't logged any activities yet.",
     "featuredLabel": "Most recent",
-    "publicLabel": "Public"
+    "publicLabel": "Public",
+    "feedLink": "View feed →"
   },
   "ActivityTracker": {
     "title": "New <amber>activity</amber>",
@@ -484,7 +503,8 @@
     "errorSkateTypeInvalid": "Pick a valid skate type.",
     "errorNoPoints": "Not enough GPS points were recorded. Try again outdoors.",
     "errorNoMovement": "Not enough movement was detected to save the activity.",
-    "errorSubmit": "Couldn't save the activity. Please try again."
+    "errorSubmit": "Couldn't save the activity. Please try again.",
+    "xpHint": "Earn {xpPerKm} XP per km skated (up to {dailyCap} XP a day)."
   },
   "ActivityDetail": {
     "back": "← Back to activities",
@@ -498,7 +518,14 @@
     "bestPaceLabel": "Best pace",
     "maxDistanceLabel": "Longest distance",
     "thisMonthLabel": "This month",
-    "lastMonthLabel": "Last month"
+    "lastMonthLabel": "Last month",
+    "xpEarned": "+{xp} XP for this activity",
+    "xpNone": "This activity didn't earn XP: it was too short, you'd already reached the {dailyCap} XP limit that day, or the average speed was over {maxSpeed} km/h.",
+    "visibilityPublicStatus": "🌍 Public: shown in the feed",
+    "visibilityPrivateStatus": "🔒 Private: only you can see it",
+    "makePublic": "Make public",
+    "makePrivate": "Make private",
+    "visibilityError": "Couldn't change the visibility"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",
@@ -566,7 +593,10 @@
     "decline": "Decline",
     "eventStory": "{name} posted a story",
     "viewAll": "View all",
-    "pageTitle": "Notifications"
+    "pageTitle": "Notifications",
+    "kudosTitle": "{name} gave you kudos 👏",
+    "kudosSubtitle": "On your {km} km activity",
+    "kudosSubtitleNoDistance": "On one of your activities"
   },
   "NotificationEmail": {
     "modifiedSubject": "Changes to {title}",
@@ -612,12 +642,21 @@
     "toastError": "Error sending the message",
     "successTitle": "Message sent!",
     "successBody": "Thanks for reaching out. We've sent a confirmation to your email and will get back to you soon.",
-    "successBackHome": "Back to home"
+    "successBackHome": "Back to home",
+    "errorName": "Your name must be at least 2 characters",
+    "errorEmail": "Please enter a valid email",
+    "errorPhone": "That phone number isn't valid",
+    "errorNickname": "Your WeRoll nickname is required",
+    "errorSubject": "The subject must be at least 3 characters",
+    "errorMessage": "The message must be at least 10 characters",
+    "errorTooLong": "Maximum {max} characters",
+    "errorRateLimited": "You've sent several messages in a row. Please wait a while before trying again.",
+    "errorSubmit": "We couldn't save your message. Please try again.",
+    "honeypotLabel": "Leave this field empty"
   },
   "ContactEmail": {
     "confirmationSubject": "We've received your message - WeRoll",
     "confirmationIntro": "Hi {name}, we've received your message on WeRoll. We'll get back to you as soon as possible.",
-    "labelSubject": "Subject",
     "confirmationFooter": "This is an automated email, please don't reply to this address."
   },
   "ClipStrip": {
@@ -659,5 +698,122 @@
     "bio2Role": "Web development",
     "bio2Body": "Yenifer's brother and the reason WeRoll exists as a website: design, code, and everything else that makes creating a randonnée a thirty-second job.",
     "bio2Alt": "Marcos Suarez, WeRoll web developer"
+  },
+  "ActivityFeed": {
+    "title": "Activity <amber>feed</amber>",
+    "subtitle": "Public sessions from your buddies and the community. Give kudos to cheer them on.",
+    "myActivitiesLink": "My activities →",
+    "tabsLabel": "Which activities to show",
+    "tabBuddies": "Buddies",
+    "tabAll": "Community",
+    "emptyNoBuddies": "You don't have any buddies yet. Add some to see their sessions here.",
+    "findBuddiesCta": "Find buddies →",
+    "emptyBuddies": "Your buddies haven't shared any activities yet.",
+    "emptyAll": "Nobody has shared an activity yet. Be the first!",
+    "createCta": "Log an activity →",
+    "privacyNote": "Only public activities appear here. On other people's activities, the start and end of the route are trimmed for privacy."
+  },
+  "Kudos": {
+    "give": "Kudos",
+    "given": "Kudos!",
+    "remove": "Remove kudos",
+    "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
+    "error": "Couldn't save"
+  },
+  "Report": {
+    "button": {
+      "profile": "Report profile",
+      "activity": "Report activity",
+      "event": "Report event",
+      "group": "Report group"
+    },
+    "title": {
+      "profile": "What's wrong with this profile?",
+      "activity": "What's wrong with this activity?",
+      "event": "What's wrong with this event?",
+      "group": "What's wrong with this group?"
+    },
+    "hint": "Your report is anonymous to the other person. Only the moderation team can see it.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "spam": "Spam or advertising",
+      "inappropriate": "Inappropriate or offensive content",
+      "harassment": "Harassment or threats",
+      "fake": "Fake or misleading",
+      "other": "Something else"
+    },
+    "detailsLabel": "Details (optional)",
+    "detailsPlaceholder": "Tell us what you saw so we can review it faster",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "thanks": "Thanks for letting us know. The moderation team will review it.",
+    "errors": {
+      "not_authenticated": "Log in to report.",
+      "invalid": "This content can't be reported.",
+      "already": "You already reported this; we're reviewing it.",
+      "rate_limited": "You've sent many reports in a short time. Please try again later.",
+      "submit": "The report couldn't be sent. Please try again."
+    }
+  },
+  "Moderation": {
+    "title": "<amber>Moderation</amber> panel",
+    "subtitle": "Community reports and contact messages.",
+    "tabsLabel": "Moderation sections",
+    "tabReports": "Reports",
+    "tabContact": "Contact",
+    "statusOpen": "Open",
+    "statusClosed": "History",
+    "statusPending": "Pending",
+    "statusHandled": "Handled",
+    "emptyOpen": "No open reports. All good!",
+    "emptyClosed": "No report has been reviewed yet.",
+    "emptyContactPending": "No pending messages.",
+    "emptyContactHandled": "No handled messages yet.",
+    "reportCount": "{count, plural, one {# report} other {# reports}}",
+    "targetType": {
+      "profile": "Profile",
+      "activity": "Activity",
+      "event": "Event",
+      "group": "Group"
+    },
+    "targetGone": "Content already removed",
+    "nowPrivate": "now private",
+    "by": "by",
+    "unknownUser": "deleted user",
+    "noteLabel": "Internal note",
+    "notePlaceholder": "Optional internal note (what was decided and why)",
+    "remove": {
+      "profile": "Clear profile",
+      "activity": "Delete activity",
+      "event": "Delete event",
+      "group": "Delete group"
+    },
+    "confirmRemove": {
+      "profile": "This profile's display name, bio, avatar and Instagram will be cleared. The account still exists. Continue?",
+      "activity": "The activity and the distance XP it granted will be deleted. This can't be undone. Continue?",
+      "event": "The event will be deleted with its attendees, stories and series dates. This can't be undone. Continue?",
+      "group": "The group and its member list will be deleted (its events are kept). This can't be undone. Continue?"
+    },
+    "resolve": "Mark resolved",
+    "dismiss": "Dismiss",
+    "outcome": {
+      "resolved": "Resolved",
+      "dismissed": "Dismissed",
+      "content_removed": "Content removed",
+      "profile_cleared": "Profile cleared"
+    },
+    "reviewedBy": "reviewed by {who} {when}",
+    "errors": {
+      "forbidden": "You don't have moderation permissions.",
+      "invalid": "Invalid data.",
+      "remove": "The content couldn't be removed.",
+      "submit": "Couldn't save. Please try again."
+    },
+    "contactMarkHandled": "Mark handled",
+    "contactMarkPending": "Back to pending",
+    "replyByEmail": "Reply to {email}",
+    "noServiceRole": "The secret key (SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY) is missing on the server: reported content and contact messages can't be loaded.",
+    "adminNote": "Only administrators (app_admins table) can see this page. To suspend an account, use Supabase Auth."
   }
 }

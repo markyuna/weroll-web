@@ -46,12 +46,17 @@ export default async function ActividadesPage({
           title={t.rich("title", { amber: AmberChunk })}
           subtitle={t("subtitle")}
           action={
-            <Link
-              href="/actividades/nueva"
-              className="inline-block rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-4 py-2 text-sm shadow-glow transition duration-300 hover:shadow-glow-strong hover:-translate-y-0.5 hover:brightness-110"
-            >
-              {t("createCta")}
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/actividades/feed" className="text-sm text-amber-400 hover:underline">
+                {t("feedLink")}
+              </Link>
+              <Link
+                href="/actividades/nueva"
+                className="inline-block rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-4 py-2 text-sm shadow-glow transition duration-300 hover:shadow-glow-strong hover:-translate-y-0.5 hover:brightness-110"
+              >
+                {t("createCta")}
+              </Link>
+            </div>
           }
         />
 

@@ -7,6 +7,8 @@ export const BADGE_IDS = [
   "madrugador",
   "social",
   "constante",
+  "rodador",
+  "incansable",
 ] as const;
 export type BadgeId = (typeof BADGE_IDS)[number];
 
@@ -17,7 +19,17 @@ export const BADGE_ICONS: Record<string, string> = {
   madrugador: "🌅",
   social: "🤝",
   constante: "🔥",
+  rodador: "🛼",
+  incansable: "🚀",
 };
+
+// XP por km de actividades con GPS. Deben coincidir con
+// grant_xp_on_activity_insert() en
+// supabase/migrations/20261205000200_add_km_xp.sql (allí se otorga; aquí
+// solo se usan para explicarlo en la UI).
+export const KM_XP_PER_KM = 5;
+export const KM_XP_DAILY_CAP = 100;
+export const KM_XP_MAX_AVG_SPEED_KMH = 35;
 
 // level = floor(sqrt(xp / 100)) + 1  ⇔  el nivel L empieza en xp = (L-1)² * 100
 export function calculateLevel(xp: number): number {

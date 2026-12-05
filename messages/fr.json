@@ -18,7 +18,9 @@
     "myActivities": "Mes activités",
     "signOut": "Déconnexion",
     "menuLabel": "Menu",
-    "retos": "Défis"
+    "retos": "Défis",
+    "activityFeed": "Fil d'activités",
+    "moderation": "Modération"
   },
   "Home": {
     "heroTitle": "Trouve ta prochaine <amber>randonnée</amber>",
@@ -362,7 +364,15 @@
     "emptyCta": "Explorer les événements →",
     "yourPosition": "Ta position cette semaine : nº {position}",
     "youAreHidden": "Tu participes cette semaine, mais tu as choisi de te cacher des classements.",
-    "youAreHiddenLink": "Change-le dans ton profil"
+    "youAreHiddenLink": "Change-le dans ton profil",
+    "tabsLabel": "Type de classement",
+    "tabRsvp": "Randonnées",
+    "tabKm": "Kilomètres",
+    "subtitleKm": "Qui patine le plus de kilomètres cette semaine ?",
+    "kmValue": "{km} km",
+    "emptyKm": "Personne n'a encore enregistré de kilomètres cette semaine.",
+    "emptyKmCta": "Enregistre une activité →",
+    "kmRulesNote": "Les activités enregistrées par GPS comptent, publiques ou privées (seul le total est affiché). 100 km maximum comptés par jour."
   },
   "Badges": {
     "primera_rando": {
@@ -388,6 +398,14 @@
     "constante": {
       "name": "Régulier",
       "description": "Tu as confirmé ta présence 4 semaines de suite."
+    },
+    "rodador": {
+      "name": "Rouleur",
+      "description": "Tu as patiné 50 km enregistrés par GPS."
+    },
+    "incansable": {
+      "name": "Infatigable",
+      "description": "Tu as patiné 250 km enregistrés par GPS."
     }
   },
   "Grupos": {
@@ -462,7 +480,8 @@
     "loadError": "Impossible de charger tes activités. Réessaie plus tard.",
     "empty": "Tu n'as encore enregistré aucune activité.",
     "featuredLabel": "La plus récente",
-    "publicLabel": "Publique"
+    "publicLabel": "Publique",
+    "feedLink": "Voir le fil →"
   },
   "ActivityTracker": {
     "title": "Nouvelle <amber>activité</amber>",
@@ -484,7 +503,8 @@
     "errorSkateTypeInvalid": "Choisis un type de roller valide.",
     "errorNoPoints": "Pas assez de points GPS enregistrés. Réessaie en extérieur.",
     "errorNoMovement": "Pas assez de déplacement détecté pour enregistrer l'activité.",
-    "errorSubmit": "Impossible d'enregistrer l'activité. Réessaie."
+    "errorSubmit": "Impossible d'enregistrer l'activité. Réessaie.",
+    "xpHint": "Gagne {xpPerKm} XP par km patiné (jusqu'à {dailyCap} XP par jour)."
   },
   "ActivityDetail": {
     "back": "← Retour aux activités",
@@ -498,7 +518,14 @@
     "bestPaceLabel": "Meilleure allure",
     "maxDistanceLabel": "Plus longue distance",
     "thisMonthLabel": "Ce mois-ci",
-    "lastMonthLabel": "Mois dernier"
+    "lastMonthLabel": "Mois dernier",
+    "xpEarned": "+{xp} XP pour cette activité",
+    "xpNone": "Cette activité n'a pas rapporté d'XP : elle était trop courte, tu avais déjà atteint la limite de {dailyCap} XP ce jour-là, ou la vitesse moyenne dépassait {maxSpeed} km/h.",
+    "visibilityPublicStatus": "🌍 Publique : visible dans le fil",
+    "visibilityPrivateStatus": "🔒 Privée : toi seul la vois",
+    "makePublic": "Rendre publique",
+    "makePrivate": "Rendre privée",
+    "visibilityError": "Impossible de changer la visibilité"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",
@@ -566,7 +593,10 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "viewAll": "Voir tout",
-    "pageTitle": "Notifications"
+    "pageTitle": "Notifications",
+    "kudosTitle": "{name} t'a donné des kudos 👏",
+    "kudosSubtitle": "Sur ton activité de {km} km",
+    "kudosSubtitleNoDistance": "Sur une de tes activités"
   },
   "NotificationEmail": {
     "modifiedSubject": "Modifications de {title}",
@@ -612,12 +642,21 @@
     "toastError": "Erreur lors de l'envoi du message",
     "successTitle": "Message envoyé !",
     "successBody": "Merci de nous avoir contactés. Nous t'avons envoyé une confirmation par email et te répondrons bientôt.",
-    "successBackHome": "Retour à l'accueil"
+    "successBackHome": "Retour à l'accueil",
+    "errorName": "Le nom doit contenir au moins 2 caractères",
+    "errorEmail": "Merci d'indiquer un email valide",
+    "errorPhone": "Le numéro de téléphone n'est pas valide",
+    "errorNickname": "Ton pseudo WeRoll est obligatoire",
+    "errorSubject": "Le sujet doit contenir au moins 3 caractères",
+    "errorMessage": "Le message doit contenir au moins 10 caractères",
+    "errorTooLong": "{max} caractères maximum",
+    "errorRateLimited": "Tu as envoyé plusieurs messages d'affilée. Attends un peu avant de réessayer.",
+    "errorSubmit": "Impossible d'enregistrer ton message. Réessaie.",
+    "honeypotLabel": "Ne remplis pas ce champ"
   },
   "ContactEmail": {
     "confirmationSubject": "Nous avons reçu ton message - WeRoll",
     "confirmationIntro": "Salut {name}, nous avons reçu ton message sur WeRoll. On te répond dès que possible.",
-    "labelSubject": "Sujet",
     "confirmationFooter": "Ceci est un email automatique, merci de ne pas y répondre."
   },
   "ClipStrip": {
@@ -659,5 +698,122 @@
     "bio2Role": "Développement web",
     "bio2Body": "Frère de Yenifer et responsable de l'existence de WeRoll en tant que site web : design, code et tout ce qu'il faut pour que créer une randonnée soit l'affaire de trente secondes.",
     "bio2Alt": "Marcos Suarez, développeur web de WeRoll"
+  },
+  "ActivityFeed": {
+    "title": "Fil d'<amber>activités</amber>",
+    "subtitle": "Les sorties publiques de tes buddies et de la communauté. Donne des kudos pour les encourager.",
+    "myActivitiesLink": "Mes activités →",
+    "tabsLabel": "Quelles activités afficher",
+    "tabBuddies": "Buddies",
+    "tabAll": "Communauté",
+    "emptyNoBuddies": "Tu n'as pas encore de buddies. Ajoutes-en pour voir leurs sorties ici.",
+    "findBuddiesCta": "Trouver des buddies →",
+    "emptyBuddies": "Tes buddies n'ont encore publié aucune activité.",
+    "emptyAll": "Personne n'a encore publié d'activité. Sois le premier !",
+    "createCta": "Enregistrer une activité →",
+    "privacyNote": "Seules les activités publiques apparaissent ici. Sur celles des autres, le début et la fin du tracé sont coupés pour la confidentialité."
+  },
+  "Kudos": {
+    "give": "Kudos",
+    "given": "Kudos !",
+    "remove": "Retirer les kudos",
+    "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
+    "error": "Impossible d'enregistrer"
+  },
+  "Report": {
+    "button": {
+      "profile": "Signaler le profil",
+      "activity": "Signaler l'activité",
+      "event": "Signaler l'événement",
+      "group": "Signaler le groupe"
+    },
+    "title": {
+      "profile": "Quel est le problème avec ce profil ?",
+      "activity": "Quel est le problème avec cette activité ?",
+      "event": "Quel est le problème avec cet événement ?",
+      "group": "Quel est le problème avec ce groupe ?"
+    },
+    "hint": "Ton signalement est anonyme pour l'autre personne. Seule l'équipe de modération le voit.",
+    "reasonLabel": "Motif",
+    "reasons": {
+      "spam": "Spam ou publicité",
+      "inappropriate": "Contenu inapproprié ou offensant",
+      "harassment": "Harcèlement ou menaces",
+      "fake": "Faux ou trompeur",
+      "other": "Autre motif"
+    },
+    "detailsLabel": "Détails (facultatif)",
+    "detailsPlaceholder": "Dis-nous ce que tu as vu pour qu'on vérifie plus vite",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "thanks": "Merci de nous avoir prévenus. L'équipe de modération va vérifier.",
+    "errors": {
+      "not_authenticated": "Connecte-toi pour signaler.",
+      "invalid": "Ce contenu ne peut pas être signalé.",
+      "already": "Tu l'as déjà signalé ; on s'en occupe.",
+      "rate_limited": "Tu as envoyé beaucoup de signalements en peu de temps. Réessaie plus tard.",
+      "submit": "Le signalement n'a pas pu être envoyé. Réessaie."
+    }
+  },
+  "Moderation": {
+    "title": "Panneau de <amber>modération</amber>",
+    "subtitle": "Signalements de la communauté et messages de contact.",
+    "tabsLabel": "Sections de modération",
+    "tabReports": "Signalements",
+    "tabContact": "Contact",
+    "statusOpen": "Ouverts",
+    "statusClosed": "Historique",
+    "statusPending": "En attente",
+    "statusHandled": "Traités",
+    "emptyOpen": "Aucun signalement ouvert. Tout va bien !",
+    "emptyClosed": "Aucun signalement n'a encore été traité.",
+    "emptyContactPending": "Aucun message en attente.",
+    "emptyContactHandled": "Aucun message traité pour l'instant.",
+    "reportCount": "{count, plural, one {# signalement} other {# signalements}}",
+    "targetType": {
+      "profile": "Profil",
+      "activity": "Activité",
+      "event": "Événement",
+      "group": "Groupe"
+    },
+    "targetGone": "Contenu déjà supprimé",
+    "nowPrivate": "désormais privée",
+    "by": "par",
+    "unknownUser": "utilisateur supprimé",
+    "noteLabel": "Note interne",
+    "notePlaceholder": "Note interne facultative (décision et raison)",
+    "remove": {
+      "profile": "Nettoyer le profil",
+      "activity": "Supprimer l'activité",
+      "event": "Supprimer l'événement",
+      "group": "Supprimer le groupe"
+    },
+    "confirmRemove": {
+      "profile": "Le nom affiché, la bio, l'avatar et l'Instagram de ce profil seront effacés. Le compte reste actif. Continuer ?",
+      "activity": "L'activité et l'XP de distance qu'elle a rapporté seront supprimés. Action irréversible. Continuer ?",
+      "event": "L'événement sera supprimé avec ses participants, stories et dates de la série. Action irréversible. Continuer ?",
+      "group": "Le groupe et sa liste de membres seront supprimés (ses événements sont conservés). Action irréversible. Continuer ?"
+    },
+    "resolve": "Marquer résolu",
+    "dismiss": "Rejeter",
+    "outcome": {
+      "resolved": "Résolu",
+      "dismissed": "Rejeté",
+      "content_removed": "Contenu supprimé",
+      "profile_cleared": "Profil nettoyé"
+    },
+    "reviewedBy": "traité par {who} {when}",
+    "errors": {
+      "forbidden": "Tu n'as pas les droits de modération.",
+      "invalid": "Données invalides.",
+      "remove": "Le contenu n'a pas pu être retiré.",
+      "submit": "Impossible d'enregistrer. Réessaie."
+    },
+    "contactMarkHandled": "Marquer traité",
+    "contactMarkPending": "Remettre en attente",
+    "replyByEmail": "Répondre à {email}",
+    "noServiceRole": "La clé secrète (SUPABASE_SERVICE_ROLE_KEY ou SUPABASE_SECRET_KEY) manque sur le serveur : impossible de charger le contenu signalé et les messages de contact.",
+    "adminNote": "Seuls les administrateurs (table app_admins) voient cette page. Pour suspendre un compte, passe par Supabase Auth."
   }
 }
