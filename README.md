@@ -19,11 +19,8 @@ Leaflet · Resend.
    Resend.
 
 3. Aplica las migraciones de `supabase/migrations/` al proyecto de Supabase
-   (en orden; qué hace cada una y cuáles están aplicadas: [`supabase/README.md`](supabase/README.md)), por ejemplo con la CLI:
-
-   ```bash
-   supabase db push
-   ```
+   en orden, pegando cada archivo en el SQL Editor de Supabase. Qué hace cada
+   una, cuáles están aplicadas y cuáles faltan: [`supabase/README.md`](supabase/README.md).
 
 4. (Opcional) Nombra a un administrador para el panel `/moderacion`
    (denuncias y mensajes de contacto) desde el SQL editor de Supabase:
