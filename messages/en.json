@@ -19,7 +19,8 @@
     "signOut": "Sign out",
     "menuLabel": "Menu",
     "retos": "Challenges",
-    "activityFeed": "Activity feed"
+    "activityFeed": "Activity feed",
+    "moderation": "Moderation"
   },
   "Home": {
     "heroTitle": "Find your next <amber>randonnée</amber>",
@@ -718,5 +719,101 @@
     "remove": "Remove kudos",
     "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
     "error": "Couldn't save"
+  },
+  "Report": {
+    "button": {
+      "profile": "Report profile",
+      "activity": "Report activity",
+      "event": "Report event",
+      "group": "Report group"
+    },
+    "title": {
+      "profile": "What's wrong with this profile?",
+      "activity": "What's wrong with this activity?",
+      "event": "What's wrong with this event?",
+      "group": "What's wrong with this group?"
+    },
+    "hint": "Your report is anonymous to the other person. Only the moderation team can see it.",
+    "reasonLabel": "Reason",
+    "reasons": {
+      "spam": "Spam or advertising",
+      "inappropriate": "Inappropriate or offensive content",
+      "harassment": "Harassment or threats",
+      "fake": "Fake or misleading",
+      "other": "Something else"
+    },
+    "detailsLabel": "Details (optional)",
+    "detailsPlaceholder": "Tell us what you saw so we can review it faster",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "thanks": "Thanks for letting us know. The moderation team will review it.",
+    "errors": {
+      "not_authenticated": "Log in to report.",
+      "invalid": "This content can't be reported.",
+      "already": "You already reported this; we're reviewing it.",
+      "rate_limited": "You've sent many reports in a short time. Please try again later.",
+      "submit": "The report couldn't be sent. Please try again."
+    }
+  },
+  "Moderation": {
+    "title": "<amber>Moderation</amber> panel",
+    "subtitle": "Community reports and contact messages.",
+    "tabsLabel": "Moderation sections",
+    "tabReports": "Reports",
+    "tabContact": "Contact",
+    "statusOpen": "Open",
+    "statusClosed": "History",
+    "statusPending": "Pending",
+    "statusHandled": "Handled",
+    "emptyOpen": "No open reports. All good!",
+    "emptyClosed": "No report has been reviewed yet.",
+    "emptyContactPending": "No pending messages.",
+    "emptyContactHandled": "No handled messages yet.",
+    "reportCount": "{count, plural, one {# report} other {# reports}}",
+    "targetType": {
+      "profile": "Profile",
+      "activity": "Activity",
+      "event": "Event",
+      "group": "Group"
+    },
+    "targetGone": "Content already removed",
+    "nowPrivate": "now private",
+    "by": "by",
+    "unknownUser": "deleted user",
+    "noteLabel": "Internal note",
+    "notePlaceholder": "Optional internal note (what was decided and why)",
+    "remove": {
+      "profile": "Clear profile",
+      "activity": "Delete activity",
+      "event": "Delete event",
+      "group": "Delete group"
+    },
+    "confirmRemove": {
+      "profile": "This profile's display name, bio, avatar and Instagram will be cleared. The account still exists. Continue?",
+      "activity": "The activity and the distance XP it granted will be deleted. This can't be undone. Continue?",
+      "event": "The event will be deleted with its attendees, stories and series dates. This can't be undone. Continue?",
+      "group": "The group and its member list will be deleted (its events are kept). This can't be undone. Continue?"
+    },
+    "resolve": "Mark resolved",
+    "dismiss": "Dismiss",
+    "outcome": {
+      "resolved": "Resolved",
+      "dismissed": "Dismissed",
+      "content_removed": "Content removed",
+      "profile_cleared": "Profile cleared"
+    },
+    "reviewedBy": "reviewed by {who} {when}",
+    "errors": {
+      "forbidden": "You don't have moderation permissions.",
+      "invalid": "Invalid data.",
+      "remove": "The content couldn't be removed.",
+      "submit": "Couldn't save. Please try again."
+    },
+    "contactMarkHandled": "Mark handled",
+    "contactMarkPending": "Back to pending",
+    "replyByEmail": "Reply to {email}",
+    "noServiceRole": "SUPABASE_SERVICE_ROLE_KEY is missing on the server: reported content and contact messages can't be loaded.",
+    "adminNote": "Only administrators (app_admins table) can see this page. To suspend an account, use Supabase Auth."
   }
 }

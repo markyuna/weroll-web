@@ -13,6 +13,7 @@ import { Avatar } from "@/components/avatar";
 import { BuddyButton } from "@/components/buddy-button";
 import { getBuddyRelationship } from "@/lib/buddy-requests";
 import { instagramUrl } from "@/lib/instagram";
+import { ReportContentButton } from "@/components/report-content-button";
 
 export default async function PerfilPublicoPage({
   params,
@@ -199,6 +200,12 @@ export default async function PerfilPublicoPage({
             <p className="text-sm text-zinc-400">{t("noUpcoming")}</p>
           )}
         </div>
+
+        {user && user.id !== profile.id && (
+          <div className="mt-10">
+            <ReportContentButton targetType="profile" targetId={profile.id} />
+          </div>
+        )}
       </div>
     </main>
   );

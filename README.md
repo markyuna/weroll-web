@@ -25,7 +25,15 @@ Leaflet · Resend.
    supabase db push
    ```
 
-4. Arranca el servidor de desarrollo:
+4. (Opcional) Nombra a un administrador para el panel `/moderacion`
+   (denuncias y mensajes de contacto) desde el SQL editor de Supabase:
+
+   ```sql
+   insert into public.app_admins (user_id)
+   select id from public.profiles where username = 'tu_usuario';
+   ```
+
+5. Arranca el servidor de desarrollo:
 
    ```bash
    npm run dev

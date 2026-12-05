@@ -22,6 +22,7 @@ import { KM_XP_DAILY_CAP, KM_XP_MAX_AVG_SPEED_KMH } from "@/lib/gamification";
 import { getKudosSummaries } from "@/lib/activity-feed";
 import { KudosButton } from "@/components/kudos-button";
 import { ActivityVisibilityToggle } from "@/components/activity-visibility-toggle";
+import { ReportContentButton } from "@/components/report-content-button";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -145,6 +146,12 @@ export default async function ActividadDetallePage({
               <Stat label={t("thisMonthLabel")} value={formatDistance(records.thisMonthKm)} />
               <Stat label={t("lastMonthLabel")} value={formatDistance(records.lastMonthKm)} />
             </Card>
+          </div>
+        )}
+
+        {user && !isOwner && activity.visibility === "public" && (
+          <div className="mt-10">
+            <ReportContentButton targetType="activity" targetId={activity.id} />
           </div>
         )}
       </div>

@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getUpcomingEvents } from "@/lib/events";
 import { getBuddyOrganizerIds } from "@/lib/buddy-requests";
 import { EventCard } from "@/components/event-card";
+import { ReportContentButton } from "@/components/report-content-button";
 import { JoinLeaveButton } from "./join-leave-button";
 
 export default async function GrupoDetallePage({
@@ -20,11 +21,18 @@ export default async function GrupoDetallePage({
 
   const { data: group } = await supabase
     .from("groups")
-    .select("id, name, description, city, country")
+    .select("id, name, description, city, country, created_by")
     .eq("id", id)
     .maybeSingle()
     .overrideTypes<
-      { id: string; name: string; description: string | null; city: string | null; country: string | null } | null,
+      {
+        id: string;
+        name: string;
+        description: string | null;
+        city: string | null;
+        country: string | null;
+        created_by: string;
+      } | null,
       { merge: false }
     >();
 
@@ -131,6 +139,12 @@ export default async function GrupoDetallePage({
             <p className="text-sm text-zinc-400">{t("noEvents")}</p>
           )}
         </div>
+
+        {user && user.id !== group.created_by && (
+          <div className="mt-10">
+            <ReportContentButton targetType="group" targetId={group.id} />
+          </div>
+        )}
       </div>
     </main>
   );

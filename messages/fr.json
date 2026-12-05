@@ -19,7 +19,8 @@
     "signOut": "Déconnexion",
     "menuLabel": "Menu",
     "retos": "Défis",
-    "activityFeed": "Fil d'activités"
+    "activityFeed": "Fil d'activités",
+    "moderation": "Modération"
   },
   "Home": {
     "heroTitle": "Trouve ta prochaine <amber>randonnée</amber>",
@@ -718,5 +719,101 @@
     "remove": "Retirer les kudos",
     "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
     "error": "Impossible d'enregistrer"
+  },
+  "Report": {
+    "button": {
+      "profile": "Signaler le profil",
+      "activity": "Signaler l'activité",
+      "event": "Signaler l'événement",
+      "group": "Signaler le groupe"
+    },
+    "title": {
+      "profile": "Quel est le problème avec ce profil ?",
+      "activity": "Quel est le problème avec cette activité ?",
+      "event": "Quel est le problème avec cet événement ?",
+      "group": "Quel est le problème avec ce groupe ?"
+    },
+    "hint": "Ton signalement est anonyme pour l'autre personne. Seule l'équipe de modération le voit.",
+    "reasonLabel": "Motif",
+    "reasons": {
+      "spam": "Spam ou publicité",
+      "inappropriate": "Contenu inapproprié ou offensant",
+      "harassment": "Harcèlement ou menaces",
+      "fake": "Faux ou trompeur",
+      "other": "Autre motif"
+    },
+    "detailsLabel": "Détails (facultatif)",
+    "detailsPlaceholder": "Dis-nous ce que tu as vu pour qu'on vérifie plus vite",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "thanks": "Merci de nous avoir prévenus. L'équipe de modération va vérifier.",
+    "errors": {
+      "not_authenticated": "Connecte-toi pour signaler.",
+      "invalid": "Ce contenu ne peut pas être signalé.",
+      "already": "Tu l'as déjà signalé ; on s'en occupe.",
+      "rate_limited": "Tu as envoyé beaucoup de signalements en peu de temps. Réessaie plus tard.",
+      "submit": "Le signalement n'a pas pu être envoyé. Réessaie."
+    }
+  },
+  "Moderation": {
+    "title": "Panneau de <amber>modération</amber>",
+    "subtitle": "Signalements de la communauté et messages de contact.",
+    "tabsLabel": "Sections de modération",
+    "tabReports": "Signalements",
+    "tabContact": "Contact",
+    "statusOpen": "Ouverts",
+    "statusClosed": "Historique",
+    "statusPending": "En attente",
+    "statusHandled": "Traités",
+    "emptyOpen": "Aucun signalement ouvert. Tout va bien !",
+    "emptyClosed": "Aucun signalement n'a encore été traité.",
+    "emptyContactPending": "Aucun message en attente.",
+    "emptyContactHandled": "Aucun message traité pour l'instant.",
+    "reportCount": "{count, plural, one {# signalement} other {# signalements}}",
+    "targetType": {
+      "profile": "Profil",
+      "activity": "Activité",
+      "event": "Événement",
+      "group": "Groupe"
+    },
+    "targetGone": "Contenu déjà supprimé",
+    "nowPrivate": "désormais privée",
+    "by": "par",
+    "unknownUser": "utilisateur supprimé",
+    "noteLabel": "Note interne",
+    "notePlaceholder": "Note interne facultative (décision et raison)",
+    "remove": {
+      "profile": "Nettoyer le profil",
+      "activity": "Supprimer l'activité",
+      "event": "Supprimer l'événement",
+      "group": "Supprimer le groupe"
+    },
+    "confirmRemove": {
+      "profile": "Le nom affiché, la bio, l'avatar et l'Instagram de ce profil seront effacés. Le compte reste actif. Continuer ?",
+      "activity": "L'activité et l'XP de distance qu'elle a rapporté seront supprimés. Action irréversible. Continuer ?",
+      "event": "L'événement sera supprimé avec ses participants, stories et dates de la série. Action irréversible. Continuer ?",
+      "group": "Le groupe et sa liste de membres seront supprimés (ses événements sont conservés). Action irréversible. Continuer ?"
+    },
+    "resolve": "Marquer résolu",
+    "dismiss": "Rejeter",
+    "outcome": {
+      "resolved": "Résolu",
+      "dismissed": "Rejeté",
+      "content_removed": "Contenu supprimé",
+      "profile_cleared": "Profil nettoyé"
+    },
+    "reviewedBy": "traité par {who} {when}",
+    "errors": {
+      "forbidden": "Tu n'as pas les droits de modération.",
+      "invalid": "Données invalides.",
+      "remove": "Le contenu n'a pas pu être retiré.",
+      "submit": "Impossible d'enregistrer. Réessaie."
+    },
+    "contactMarkHandled": "Marquer traité",
+    "contactMarkPending": "Remettre en attente",
+    "replyByEmail": "Répondre à {email}",
+    "noServiceRole": "SUPABASE_SERVICE_ROLE_KEY manque sur le serveur : impossible de charger le contenu signalé et les messages de contact.",
+    "adminNote": "Seuls les administrateurs (table app_admins) voient cette page. Pour suspendre un compte, passe par Supabase Auth."
   }
 }

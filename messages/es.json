@@ -19,7 +19,8 @@
     "signOut": "Cerrar sesión",
     "retos": "Retos",
     "menuLabel": "Menú",
-    "activityFeed": "Feed de actividades"
+    "activityFeed": "Feed de actividades",
+    "moderation": "Moderación"
   },
   "Home": {
     "heroTitle": "Encuentra tu próxima <amber>randonnée</amber>",
@@ -718,5 +719,101 @@
     "remove": "Quitar kudos",
     "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
     "error": "No se pudo guardar"
+  },
+  "Report": {
+    "button": {
+      "profile": "Denunciar perfil",
+      "activity": "Denunciar actividad",
+      "event": "Denunciar evento",
+      "group": "Denunciar grupo"
+    },
+    "title": {
+      "profile": "¿Qué pasa con este perfil?",
+      "activity": "¿Qué pasa con esta actividad?",
+      "event": "¿Qué pasa con este evento?",
+      "group": "¿Qué pasa con este grupo?"
+    },
+    "hint": "Tu denuncia es anónima para la otra persona. Solo la ve el equipo de moderación.",
+    "reasonLabel": "Motivo",
+    "reasons": {
+      "spam": "Spam o publicidad",
+      "inappropriate": "Contenido inapropiado u ofensivo",
+      "harassment": "Acoso o amenazas",
+      "fake": "Falso o engañoso",
+      "other": "Otro motivo"
+    },
+    "detailsLabel": "Detalles (opcional)",
+    "detailsPlaceholder": "Cuéntanos qué viste para revisarlo más rápido",
+    "submit": "Enviar denuncia",
+    "sending": "Enviando…",
+    "cancel": "Cancelar",
+    "thanks": "Gracias por avisar. El equipo de moderación lo revisará.",
+    "errors": {
+      "not_authenticated": "Inicia sesión para denunciar.",
+      "invalid": "No se puede denunciar este contenido.",
+      "already": "Ya lo denunciaste; lo estamos revisando.",
+      "rate_limited": "Has enviado muchas denuncias en poco tiempo. Inténtalo más tarde.",
+      "submit": "No se pudo enviar la denuncia. Inténtalo de nuevo."
+    }
+  },
+  "Moderation": {
+    "title": "Panel de <amber>moderación</amber>",
+    "subtitle": "Denuncias de la comunidad y mensajes de contacto.",
+    "tabsLabel": "Secciones de moderación",
+    "tabReports": "Denuncias",
+    "tabContact": "Contacto",
+    "statusOpen": "Abiertas",
+    "statusClosed": "Historial",
+    "statusPending": "Pendientes",
+    "statusHandled": "Atendidos",
+    "emptyOpen": "No hay denuncias abiertas. ¡Todo en orden!",
+    "emptyClosed": "Todavía no se ha revisado ninguna denuncia.",
+    "emptyContactPending": "No hay mensajes pendientes.",
+    "emptyContactHandled": "Aún no hay mensajes atendidos.",
+    "reportCount": "{count, plural, one {# denuncia} other {# denuncias}}",
+    "targetType": {
+      "profile": "Perfil",
+      "activity": "Actividad",
+      "event": "Evento",
+      "group": "Grupo"
+    },
+    "targetGone": "Contenido ya eliminado",
+    "nowPrivate": "ahora es privada",
+    "by": "de",
+    "unknownUser": "usuario eliminado",
+    "noteLabel": "Nota interna",
+    "notePlaceholder": "Nota interna opcional (qué se decidió y por qué)",
+    "remove": {
+      "profile": "Limpiar perfil",
+      "activity": "Eliminar actividad",
+      "event": "Eliminar evento",
+      "group": "Eliminar grupo"
+    },
+    "confirmRemove": {
+      "profile": "Se borrarán el nombre visible, la bio, el avatar y el Instagram de este perfil. La cuenta sigue existiendo. ¿Continuar?",
+      "activity": "Se eliminará la actividad y el XP por km que otorgó. No se puede deshacer. ¿Continuar?",
+      "event": "Se eliminará el evento con sus asistentes, historias y fechas de la serie. No se puede deshacer. ¿Continuar?",
+      "group": "Se eliminará el grupo y su lista de miembros (sus eventos se mantienen). No se puede deshacer. ¿Continuar?"
+    },
+    "resolve": "Marcar resuelta",
+    "dismiss": "Descartar",
+    "outcome": {
+      "resolved": "Resuelta",
+      "dismissed": "Descartada",
+      "content_removed": "Contenido eliminado",
+      "profile_cleared": "Perfil limpiado"
+    },
+    "reviewedBy": "revisada por {who} {when}",
+    "errors": {
+      "forbidden": "No tienes permisos de moderación.",
+      "invalid": "Datos no válidos.",
+      "remove": "No se pudo retirar el contenido.",
+      "submit": "No se pudo guardar. Inténtalo de nuevo."
+    },
+    "contactMarkHandled": "Marcar atendido",
+    "contactMarkPending": "Volver a pendiente",
+    "replyByEmail": "Responder a {email}",
+    "noServiceRole": "Falta SUPABASE_SERVICE_ROLE_KEY en el servidor: no se puede ver el contenido denunciado ni el contacto.",
+    "adminNote": "Solo los administradores (tabla app_admins) ven esta página. Para suspender una cuenta, hazlo desde Supabase Auth."
   }
 }
