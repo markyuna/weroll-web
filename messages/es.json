@@ -18,7 +18,8 @@
     "myActivities": "Mis actividades",
     "signOut": "Cerrar sesión",
     "retos": "Retos",
-    "menuLabel": "Menú"
+    "menuLabel": "Menú",
+    "activityFeed": "Feed de actividades"
   },
   "Home": {
     "heroTitle": "Encuentra tu próxima <amber>randonnée</amber>",
@@ -478,7 +479,8 @@
     "loadError": "No se pudieron cargar tus actividades. Inténtalo de nuevo más tarde.",
     "empty": "Todavía no registraste ninguna actividad.",
     "featuredLabel": "Más reciente",
-    "publicLabel": "Pública"
+    "publicLabel": "Pública",
+    "feedLink": "Ver feed →"
   },
   "ActivityTracker": {
     "title": "Nueva <amber>actividad</amber>",
@@ -517,7 +519,12 @@
     "thisMonthLabel": "Este mes",
     "lastMonthLabel": "Mes anterior",
     "xpEarned": "+{xp} XP por esta actividad",
-    "xpNone": "Esta actividad no sumó XP: era demasiado corta, ya habías alcanzado el tope de {dailyCap} XP ese día o la velocidad media superaba {maxSpeed} km/h."
+    "xpNone": "Esta actividad no sumó XP: era demasiado corta, ya habías alcanzado el tope de {dailyCap} XP ese día o la velocidad media superaba {maxSpeed} km/h.",
+    "visibilityPublicStatus": "🌍 Pública: aparece en el feed",
+    "visibilityPrivateStatus": "🔒 Privada: solo tú la ves",
+    "makePublic": "Hacer pública",
+    "makePrivate": "Hacer privada",
+    "visibilityError": "No se pudo cambiar la visibilidad"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distancia",
@@ -585,7 +592,10 @@
     "accept": "Aceptar",
     "decline": "Rechazar",
     "viewAll": "Ver todas",
-    "pageTitle": "Notificaciones"
+    "pageTitle": "Notificaciones",
+    "kudosTitle": "{name} te dio kudos 👏",
+    "kudosSubtitle": "En tu actividad de {km} km",
+    "kudosSubtitleNoDistance": "En una de tus actividades"
   },
   "NotificationEmail": {
     "modifiedSubject": "Cambios en {title}",
@@ -687,5 +697,26 @@
     "bio2Role": "Desarrollo web",
     "bio2Body": "Hermano de Yenifer y responsable de que WeRoll exista como web: diseño, código y todo lo que hace falta para que crear una randonnée sea cuestión de treinta segundos.",
     "bio2Alt": "Marcos Suarez, desarrollador web de WeRoll"
+  },
+  "ActivityFeed": {
+    "title": "Feed de <amber>actividades</amber>",
+    "subtitle": "Las salidas públicas de tus buddies y de la comunidad. Da kudos para animarlos.",
+    "myActivitiesLink": "Mis actividades →",
+    "tabsLabel": "Qué actividades ver",
+    "tabBuddies": "Buddies",
+    "tabAll": "Comunidad",
+    "emptyNoBuddies": "Todavía no tienes buddies. Agrega algunos para ver sus salidas aquí.",
+    "findBuddiesCta": "Buscar buddies →",
+    "emptyBuddies": "Tus buddies no han publicado actividades todavía.",
+    "emptyAll": "Nadie ha publicado actividades todavía. ¡Sé el primero!",
+    "createCta": "Registrar una actividad →",
+    "privacyNote": "Solo aparecen actividades públicas. En las de otros, el inicio y el final del trazado están recortados por privacidad."
+  },
+  "Kudos": {
+    "give": "Kudos",
+    "given": "¡Kudos!",
+    "remove": "Quitar kudos",
+    "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
+    "error": "No se pudo guardar"
   }
 }

@@ -17,6 +17,7 @@ import {
   isBuddyPayload,
   isGroupInvitePayload,
   isInvitationPayload,
+  isKudosPayload,
   isModifiedPayload,
   type NotificationRow,
 } from "@/lib/notifications";
@@ -49,6 +50,7 @@ export function NotificationListItem({
   const groupInvitePayload = isGroupInvitePayload(notification.payload) ? notification.payload : null;
   const invitationPayload = isInvitationPayload(notification.payload) ? notification.payload : null;
   const isPendingInvitation = invitationPayload !== null && resolved === null;
+  const kudosPayload = isKudosPayload(notification.payload) ? notification.payload : null;
 
   let title: string;
   let subtitle: string;
@@ -92,6 +94,13 @@ export function NotificationListItem({
     case "event_story":
       title = getPayloadTitle(notification.payload);
       subtitle = t("eventStory", { name: buddyName });
+      break;
+    case "activity_kudos":
+      title = t("kudosTitle", { name: buddyName });
+      subtitle =
+        kudosPayload?.distanceKm != null
+          ? t("kudosSubtitle", { km: Number(kudosPayload.distanceKm).toFixed(1) })
+          : t("kudosSubtitleNoDistance");
       break;
     default:
       title = getPayloadTitle(notification.payload);
@@ -192,6 +201,14 @@ export function NotificationListItem({
   if (groupInvitePayload) {
     return (
       <Link href={`/grupos/${groupInvitePayload.groupId}`} role="menuitem" onClick={handleClick} className="block">
+        {body}
+      </Link>
+    );
+  }
+
+  if (kudosPayload) {
+    return (
+      <Link href={`/actividades/${kudosPayload.activityId}`} role="menuitem" onClick={handleClick} className="block">
         {body}
       </Link>
     );

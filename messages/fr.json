@@ -18,7 +18,8 @@
     "myActivities": "Mes activités",
     "signOut": "Déconnexion",
     "menuLabel": "Menu",
-    "retos": "Défis"
+    "retos": "Défis",
+    "activityFeed": "Fil d'activités"
   },
   "Home": {
     "heroTitle": "Trouve ta prochaine <amber>randonnée</amber>",
@@ -478,7 +479,8 @@
     "loadError": "Impossible de charger tes activités. Réessaie plus tard.",
     "empty": "Tu n'as encore enregistré aucune activité.",
     "featuredLabel": "La plus récente",
-    "publicLabel": "Publique"
+    "publicLabel": "Publique",
+    "feedLink": "Voir le fil →"
   },
   "ActivityTracker": {
     "title": "Nouvelle <amber>activité</amber>",
@@ -517,7 +519,12 @@
     "thisMonthLabel": "Ce mois-ci",
     "lastMonthLabel": "Mois dernier",
     "xpEarned": "+{xp} XP pour cette activité",
-    "xpNone": "Cette activité n'a pas rapporté d'XP : elle était trop courte, tu avais déjà atteint la limite de {dailyCap} XP ce jour-là, ou la vitesse moyenne dépassait {maxSpeed} km/h."
+    "xpNone": "Cette activité n'a pas rapporté d'XP : elle était trop courte, tu avais déjà atteint la limite de {dailyCap} XP ce jour-là, ou la vitesse moyenne dépassait {maxSpeed} km/h.",
+    "visibilityPublicStatus": "🌍 Publique : visible dans le fil",
+    "visibilityPrivateStatus": "🔒 Privée : toi seul la vois",
+    "makePublic": "Rendre publique",
+    "makePrivate": "Rendre privée",
+    "visibilityError": "Impossible de changer la visibilité"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",
@@ -585,7 +592,10 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "viewAll": "Voir tout",
-    "pageTitle": "Notifications"
+    "pageTitle": "Notifications",
+    "kudosTitle": "{name} t'a donné des kudos 👏",
+    "kudosSubtitle": "Sur ton activité de {km} km",
+    "kudosSubtitleNoDistance": "Sur une de tes activités"
   },
   "NotificationEmail": {
     "modifiedSubject": "Modifications de {title}",
@@ -687,5 +697,26 @@
     "bio2Role": "Développement web",
     "bio2Body": "Frère de Yenifer et responsable de l'existence de WeRoll en tant que site web : design, code et tout ce qu'il faut pour que créer une randonnée soit l'affaire de trente secondes.",
     "bio2Alt": "Marcos Suarez, développeur web de WeRoll"
+  },
+  "ActivityFeed": {
+    "title": "Fil d'<amber>activités</amber>",
+    "subtitle": "Les sorties publiques de tes buddies et de la communauté. Donne des kudos pour les encourager.",
+    "myActivitiesLink": "Mes activités →",
+    "tabsLabel": "Quelles activités afficher",
+    "tabBuddies": "Buddies",
+    "tabAll": "Communauté",
+    "emptyNoBuddies": "Tu n'as pas encore de buddies. Ajoutes-en pour voir leurs sorties ici.",
+    "findBuddiesCta": "Trouver des buddies →",
+    "emptyBuddies": "Tes buddies n'ont encore publié aucune activité.",
+    "emptyAll": "Personne n'a encore publié d'activité. Sois le premier !",
+    "createCta": "Enregistrer une activité →",
+    "privacyNote": "Seules les activités publiques apparaissent ici. Sur celles des autres, le début et la fin du tracé sont coupés pour la confidentialité."
+  },
+  "Kudos": {
+    "give": "Kudos",
+    "given": "Kudos !",
+    "remove": "Retirer les kudos",
+    "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
+    "error": "Impossible d'enregistrer"
   }
 }

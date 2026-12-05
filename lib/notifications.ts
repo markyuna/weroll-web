@@ -32,7 +32,8 @@ export type NotificationType =
   | "event_left"
   | "group_left"
   | "invitation_accepted"
-  | "event_story";
+  | "event_story"
+  | "activity_kudos";
 
 export type NotificationPayload =
   | { title: string; changes: FieldChange[] }
@@ -41,7 +42,16 @@ export type NotificationPayload =
   | { title: string; fromUsername: string; fromDisplayName: string | null }
   | { title: string; fromUsername: string; fromDisplayName: string | null; groupId: string }
   | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string }
-  | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId: string };
+  | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId: string }
+  | KudosPayload;
+
+export type KudosPayload = {
+  activityId: string;
+  distanceKm: number | null;
+  fromUserId: string;
+  fromUsername: string;
+  fromDisplayName: string | null;
+};
 
 export type NotificationRow = {
   id: string;
@@ -86,6 +96,10 @@ export function isInvitationPayload(
   payload: NotificationPayload | null
 ): payload is { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId?: string } {
   return !!payload && "invitationId" in payload;
+}
+
+export function isKudosPayload(payload: NotificationPayload | null): payload is KudosPayload {
+  return !!payload && "activityId" in payload;
 }
 
 export async function getUnreadNotificationCount(supabase: SupabaseClient, userId: string) {

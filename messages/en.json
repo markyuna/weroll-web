@@ -18,7 +18,8 @@
     "myActivities": "My activities",
     "signOut": "Sign out",
     "menuLabel": "Menu",
-    "retos": "Challenges"
+    "retos": "Challenges",
+    "activityFeed": "Activity feed"
   },
   "Home": {
     "heroTitle": "Find your next <amber>randonnée</amber>",
@@ -478,7 +479,8 @@
     "loadError": "Couldn't load your activities. Please try again later.",
     "empty": "You haven't logged any activities yet.",
     "featuredLabel": "Most recent",
-    "publicLabel": "Public"
+    "publicLabel": "Public",
+    "feedLink": "View feed →"
   },
   "ActivityTracker": {
     "title": "New <amber>activity</amber>",
@@ -517,7 +519,12 @@
     "thisMonthLabel": "This month",
     "lastMonthLabel": "Last month",
     "xpEarned": "+{xp} XP for this activity",
-    "xpNone": "This activity didn't earn XP: it was too short, you'd already reached the {dailyCap} XP limit that day, or the average speed was over {maxSpeed} km/h."
+    "xpNone": "This activity didn't earn XP: it was too short, you'd already reached the {dailyCap} XP limit that day, or the average speed was over {maxSpeed} km/h.",
+    "visibilityPublicStatus": "🌍 Public: shown in the feed",
+    "visibilityPrivateStatus": "🔒 Private: only you can see it",
+    "makePublic": "Make public",
+    "makePrivate": "Make private",
+    "visibilityError": "Couldn't change the visibility"
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",
@@ -585,7 +592,10 @@
     "decline": "Decline",
     "eventStory": "{name} posted a story",
     "viewAll": "View all",
-    "pageTitle": "Notifications"
+    "pageTitle": "Notifications",
+    "kudosTitle": "{name} gave you kudos 👏",
+    "kudosSubtitle": "On your {km} km activity",
+    "kudosSubtitleNoDistance": "On one of your activities"
   },
   "NotificationEmail": {
     "modifiedSubject": "Changes to {title}",
@@ -687,5 +697,26 @@
     "bio2Role": "Web development",
     "bio2Body": "Yenifer's brother and the reason WeRoll exists as a website: design, code, and everything else that makes creating a randonnée a thirty-second job.",
     "bio2Alt": "Marcos Suarez, WeRoll web developer"
+  },
+  "ActivityFeed": {
+    "title": "Activity <amber>feed</amber>",
+    "subtitle": "Public sessions from your buddies and the community. Give kudos to cheer them on.",
+    "myActivitiesLink": "My activities →",
+    "tabsLabel": "Which activities to show",
+    "tabBuddies": "Buddies",
+    "tabAll": "Community",
+    "emptyNoBuddies": "You don't have any buddies yet. Add some to see their sessions here.",
+    "findBuddiesCta": "Find buddies →",
+    "emptyBuddies": "Your buddies haven't shared any activities yet.",
+    "emptyAll": "Nobody has shared an activity yet. Be the first!",
+    "createCta": "Log an activity →",
+    "privacyNote": "Only public activities appear here. On other people's activities, the start and end of the route are trimmed for privacy."
+  },
+  "Kudos": {
+    "give": "Kudos",
+    "given": "Kudos!",
+    "remove": "Remove kudos",
+    "countLabel": "{count, plural, one {# kudos} other {# kudos}}",
+    "error": "Couldn't save"
   }
 }
