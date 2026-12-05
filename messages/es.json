@@ -612,12 +612,21 @@
     "toastError": "Error al enviar el mensaje",
     "successTitle": "¡Mensaje enviado!",
     "successBody": "Gracias por contactarnos. Hemos enviado una confirmación a tu email y nos pondremos en contacto pronto.",
-    "successBackHome": "Volver al inicio"
+    "successBackHome": "Volver al inicio",
+    "errorName": "El nombre debe tener al menos 2 caracteres",
+    "errorEmail": "Por favor ingresa un email válido",
+    "errorPhone": "El teléfono no es válido",
+    "errorNickname": "El nickname de WeRoll es obligatorio",
+    "errorSubject": "El asunto debe tener al menos 3 caracteres",
+    "errorMessage": "El mensaje debe tener al menos 10 caracteres",
+    "errorTooLong": "Máximo {max} caracteres",
+    "errorRateLimited": "Has enviado varios mensajes seguidos. Espera un rato antes de volver a intentarlo.",
+    "errorSubmit": "No se pudo guardar el mensaje. Inténtalo de nuevo.",
+    "honeypotLabel": "No rellenes este campo"
   },
   "ContactEmail": {
     "confirmationSubject": "Hemos recibido tu mensaje - WeRoll",
     "confirmationIntro": "Hola {name}, hemos recibido tu mensaje en WeRoll. Te responderemos lo antes posible.",
-    "labelSubject": "Asunto",
     "confirmationFooter": "Este es un email automático, no respondas a esta dirección."
   },
   "ClipStrip": {

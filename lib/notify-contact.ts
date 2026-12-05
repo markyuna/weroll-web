@@ -8,14 +8,14 @@ import { getTranslations } from "next-intl/server";
 
 const FROM_EMAIL = "WeRoll <onboarding@resend.dev>";
 
-async function sendEmail(to: string, subject: string, html: string) {
+async function sendEmail(to: string, subject: string, html: string, replyTo?: string) {
   if (!process.env.RESEND_API_KEY) {
     console.error(`RESEND_API_KEY no está configurada; no se envió el email a ${to}.`);
     return;
   }
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({ from: FROM_EMAIL, to, subject, html });
+    const { error } = await resend.emails.send({ from: FROM_EMAIL, to, subject, html, replyTo });
     if (error) console.error(`No se pudo enviar el email a ${to}:`, error.message);
   } catch (err) {
     console.error(`No se pudo enviar el email a ${to}:`, err instanceof Error ? err.message : err);
@@ -38,7 +38,9 @@ function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 export async function notifyContactMessage({
@@ -60,16 +62,14 @@ export async function notifyContactMessage({
 }) {
   const tEmail = await getTranslations({ locale, namespace: "ContactEmail" });
 
+  // La confirmación va a una dirección que puede escribir cualquiera: no
+  // repetimos el asunto ni el mensaje (texto libre del remitente) para que
+  // el formulario no sirva para mandar contenido arbitrario a terceros.
   const confirmationSubject = tEmail("confirmationSubject");
   const confirmationHtml = wrapEmailHtml(
     confirmationSubject,
     `
       <p style="color:#d4d4d8;font-size:14px;">${tEmail("confirmationIntro", { name: escapeHtml(name) })}</p>
-      <div style="background:#111113;border-left:3px solid #fbbf24;padding:12px 16px;margin-top:16px;border-radius:6px;">
-        <p style="margin:0;color:#a1a1aa;font-size:13px;"><strong style="color:#e4e4e7;">${tEmail(
-          "labelSubject"
-        )}:</strong> ${escapeHtml(subject)}</p>
-      </div>
       <p style="color:#71717a;font-size:12px;margin-top:20px;">${tEmail("confirmationFooter")}</p>
     `
   );
@@ -90,6 +90,6 @@ export async function notifyContactMessage({
 
   await Promise.all([
     sendEmail(email, confirmationSubject, confirmationHtml),
-    teamEmail ? sendEmail(teamEmail, teamSubject, teamHtml) : Promise.resolve(),
+    teamEmail ? sendEmail(teamEmail, teamSubject, teamHtml, email) : Promise.resolve(),
   ]);
 }

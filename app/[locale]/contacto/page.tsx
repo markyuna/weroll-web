@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { submitContactForm, type ContactFormErrors } from "./actions";
 import { Toast } from "@/components/toast";
+import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/lib/contact-form";
 
 export default function ContactPage() {
   const t = useTranslations("Contact");
@@ -20,21 +21,27 @@ export default function ContactPage() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const result = await submitContactForm(formData);
+    try {
+      const result = await submitContactForm(formData);
 
-    if (result.success) {
-      setSuccess(true);
-      setToast({ message: t("toastSuccess"), type: "success" });
-      form.reset();
-    } else {
-      setErrors(result.errors);
-      setToast({
-        message: result.errors.submit || t("toastError"),
-        type: "error",
-      });
+      if (result.success) {
+        setSuccess(true);
+        setToast({ message: t("toastSuccess"), type: "success" });
+        form.reset();
+      } else {
+        setErrors(result.errors);
+        setToast({
+          message: result.errors.submit || t("toastError"),
+          type: "error",
+        });
+      }
+    } catch {
+      // Fallo de red o del servidor: sin esto el botón se quedaba en
+      // "Enviando..." para siempre.
+      setToast({ message: t("toastError"), type: "error" });
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }
 
   if (success) {
@@ -71,6 +78,13 @@ export default function ContactPage() {
 
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Campo trampa anti-bots: oculto para personas y lectores de
+              pantalla; si llega relleno, el servidor descarta el envío. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor={HONEYPOT_FIELD}>{t("honeypotLabel")}</label>
+            <input type="text" id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+          </div>
+
           <div>
             <label htmlFor="name" className="block text-sm font-bold text-white mb-2">
               {t("fieldName")} *
@@ -79,6 +93,7 @@ export default function ContactPage() {
               type="text"
               id="name"
               name="name"
+              maxLength={CONTACT_LIMITS.name}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
                 errors.name ? "border-red-500" : "border-zinc-800"
               }`}
@@ -96,6 +111,7 @@ export default function ContactPage() {
               type="email"
               id="email"
               name="email"
+              maxLength={CONTACT_LIMITS.email}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
                 errors.email ? "border-red-500" : "border-zinc-800"
               }`}
@@ -113,6 +129,7 @@ export default function ContactPage() {
               type="tel"
               id="phone"
               name="phone"
+              maxLength={CONTACT_LIMITS.phone}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
                 errors.phone ? "border-red-500" : "border-zinc-800"
               }`}
@@ -129,6 +146,7 @@ export default function ContactPage() {
               type="text"
               id="weroll_nickname"
               name="weroll_nickname"
+              maxLength={CONTACT_LIMITS.weroll_nickname}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
                 errors.weroll_nickname ? "border-red-500" : "border-zinc-800"
               }`}
@@ -148,6 +166,7 @@ export default function ContactPage() {
               type="text"
               id="subject"
               name="subject"
+              maxLength={CONTACT_LIMITS.subject}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
                 errors.subject ? "border-red-500" : "border-zinc-800"
               }`}
@@ -164,6 +183,7 @@ export default function ContactPage() {
             <textarea
               id="message"
               name="message"
+              maxLength={CONTACT_LIMITS.message}
               rows={6}
               className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition resize-none ${
                 errors.message ? "border-red-500" : "border-zinc-800"
