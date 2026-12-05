@@ -19,7 +19,7 @@ Leaflet · Resend.
    Resend.
 
 3. Aplica las migraciones de `supabase/migrations/` al proyecto de Supabase
-   (en orden), por ejemplo con la CLI:
+   (en orden; qué hace cada una y cuáles están aplicadas: [`supabase/README.md`](supabase/README.md)), por ejemplo con la CLI:
 
    ```bash
    supabase db push
