@@ -388,6 +388,14 @@
     "constante": {
       "name": "Consistent",
       "description": "You RSVP'd 4 weeks in a row."
+    },
+    "rodador": {
+      "name": "Roller",
+      "description": "You skated 50 km tracked with GPS."
+    },
+    "incansable": {
+      "name": "Tireless",
+      "description": "You skated 250 km tracked with GPS."
     }
   },
   "Grupos": {
@@ -484,7 +492,8 @@
     "errorSkateTypeInvalid": "Pick a valid skate type.",
     "errorNoPoints": "Not enough GPS points were recorded. Try again outdoors.",
     "errorNoMovement": "Not enough movement was detected to save the activity.",
-    "errorSubmit": "Couldn't save the activity. Please try again."
+    "errorSubmit": "Couldn't save the activity. Please try again.",
+    "xpHint": "Earn {xpPerKm} XP per km skated (up to {dailyCap} XP a day)."
   },
   "ActivityDetail": {
     "back": "← Back to activities",
@@ -498,7 +507,9 @@
     "bestPaceLabel": "Best pace",
     "maxDistanceLabel": "Longest distance",
     "thisMonthLabel": "This month",
-    "lastMonthLabel": "Last month"
+    "lastMonthLabel": "Last month",
+    "xpEarned": "+{xp} XP for this activity",
+    "xpNone": "This activity didn't earn XP: it was too short, you'd already reached the {dailyCap} XP limit that day, or the average speed was over {maxSpeed} km/h."
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",

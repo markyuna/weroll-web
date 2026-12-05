@@ -18,6 +18,7 @@ import {
 import { RouteDisplayMapLoader } from "@/components/route-display-map-loader";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/card";
+import { KM_XP_DAILY_CAP, KM_XP_MAX_AVG_SPEED_KMH } from "@/lib/gamification";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -51,7 +52,15 @@ export default async function ActividadDetallePage({
   const rawPath = activity.route_path ?? [];
   const displayPath = activity.visibility === "public" && !isOwner ? privatizeRoutePath(rawPath) : rawPath;
 
-  const records = isOwner ? await getActivityRecords(supabase, activity.user_id) : null;
+  const [records, { data: xpEvent }] = await Promise.all([
+    isOwner ? getActivityRecords(supabase, activity.user_id) : Promise.resolve(null),
+    supabase
+      .from("xp_events")
+      .select("points")
+      .eq("action", "km_patinados")
+      .eq("reference_id", activity.id)
+      .maybeSingle<{ points: number }>(),
+  ]);
 
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
@@ -79,6 +88,16 @@ export default async function ActividadDetallePage({
             />
           </div>
         </Card>
+
+        {xpEvent ? (
+          <p className="mt-3 text-sm font-medium text-amber-400">{t("xpEarned", { xp: xpEvent.points })}</p>
+        ) : (
+          isOwner && (
+            <p className="mt-3 text-xs text-zinc-500">
+              {t("xpNone", { dailyCap: KM_XP_DAILY_CAP, maxSpeed: KM_XP_MAX_AVG_SPEED_KMH })}
+            </p>
+          )
+        )}
 
         {displayPath.length > 1 && (
           <div className="mt-8">

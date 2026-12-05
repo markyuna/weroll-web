@@ -388,6 +388,14 @@
     "constante": {
       "name": "Régulier",
       "description": "Tu as confirmé ta présence 4 semaines de suite."
+    },
+    "rodador": {
+      "name": "Rouleur",
+      "description": "Tu as patiné 50 km enregistrés par GPS."
+    },
+    "incansable": {
+      "name": "Infatigable",
+      "description": "Tu as patiné 250 km enregistrés par GPS."
     }
   },
   "Grupos": {
@@ -484,7 +492,8 @@
     "errorSkateTypeInvalid": "Choisis un type de roller valide.",
     "errorNoPoints": "Pas assez de points GPS enregistrés. Réessaie en extérieur.",
     "errorNoMovement": "Pas assez de déplacement détecté pour enregistrer l'activité.",
-    "errorSubmit": "Impossible d'enregistrer l'activité. Réessaie."
+    "errorSubmit": "Impossible d'enregistrer l'activité. Réessaie.",
+    "xpHint": "Gagne {xpPerKm} XP par km patiné (jusqu'à {dailyCap} XP par jour)."
   },
   "ActivityDetail": {
     "back": "← Retour aux activités",
@@ -498,7 +507,9 @@
     "bestPaceLabel": "Meilleure allure",
     "maxDistanceLabel": "Plus longue distance",
     "thisMonthLabel": "Ce mois-ci",
-    "lastMonthLabel": "Mois dernier"
+    "lastMonthLabel": "Mois dernier",
+    "xpEarned": "+{xp} XP pour cette activité",
+    "xpNone": "Cette activité n'a pas rapporté d'XP : elle était trop courte, tu avais déjà atteint la limite de {dailyCap} XP ce jour-là, ou la vitesse moyenne dépassait {maxSpeed} km/h."
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distance",

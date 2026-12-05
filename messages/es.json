@@ -388,6 +388,14 @@
     "constante": {
       "name": "Constante",
       "description": "Confirmaste asistencia 4 semanas seguidas."
+    },
+    "rodador": {
+      "name": "Rodador",
+      "description": "Patinaste 50 km registrados con GPS."
+    },
+    "incansable": {
+      "name": "Incansable",
+      "description": "Patinaste 250 km registrados con GPS."
     }
   },
   "Grupos": {
@@ -484,7 +492,8 @@
     "errorSkateTypeInvalid": "Elegí un tipo de patín válido.",
     "errorNoPoints": "No se registraron suficientes puntos GPS. Intenta de nuevo al aire libre.",
     "errorNoMovement": "No se detectó desplazamiento suficiente para guardar la actividad.",
-    "errorSubmit": "No se pudo guardar la actividad. Inténtalo de nuevo."
+    "errorSubmit": "No se pudo guardar la actividad. Inténtalo de nuevo.",
+    "xpHint": "Ganas {xpPerKm} XP por km patinado (hasta {dailyCap} XP al día)."
   },
   "ActivityDetail": {
     "back": "← Volver a actividades",
@@ -498,7 +507,9 @@
     "bestPaceLabel": "Mejor ritmo",
     "maxDistanceLabel": "Mayor distancia",
     "thisMonthLabel": "Este mes",
-    "lastMonthLabel": "Mes anterior"
+    "lastMonthLabel": "Mes anterior",
+    "xpEarned": "+{xp} XP por esta actividad",
+    "xpNone": "Esta actividad no sumó XP: era demasiado corta, ya habías alcanzado el tope de {dailyCap} XP ese día o la velocidad media superaba {maxSpeed} km/h."
   },
   "SkateStyle": {
     "fitness_distancia": "Fitness / Distancia",
