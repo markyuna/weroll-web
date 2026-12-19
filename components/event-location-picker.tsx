@@ -80,7 +80,7 @@ export function EventLocationPicker({
         onClick={() => setExpanded((v) => !v)}
         className={
           expanded
-            ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500 transition"
+            ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500"
             : "rounded-lg border border-amber-400/50 text-amber-400 font-medium px-4 py-2 text-sm hover:bg-amber-400/10 transition"
         }
       >

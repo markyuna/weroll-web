@@ -55,7 +55,7 @@ export function LanguageSwitcher() {
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={pending}
-        className="whitespace-nowrap rounded-lg border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300 hover:border-amber-400 hover:text-amber-400 transition disabled:opacity-50"
+        className="btn-ghost whitespace-nowrap rounded-lg border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300 hover:border-amber-400 hover:text-amber-400 disabled:opacity-50"
       >
         {locale.toUpperCase()}
       </button>

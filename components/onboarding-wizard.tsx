@@ -182,7 +182,7 @@ export function OnboardingWizard({
               type="button"
               disabled={saving || !city.trim()}
               onClick={() => saveAndAdvance({ city: city.trim() })}
-              className="rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-6 py-2.5 transition hover:brightness-110 disabled:opacity-50"
+              className="btn-premium rounded-lg px-6 py-2.5 disabled:opacity-50"
             >
               {saving ? t("saving") : t("next")}
             </button>
@@ -249,7 +249,7 @@ export function OnboardingWizard({
               onClick={() =>
                 saveAndAdvance({ skate_type: skateType || null, skill_level: skillLevel || null })
               }
-              className="rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-6 py-2.5 transition hover:brightness-110 disabled:opacity-50"
+              className="btn-premium rounded-lg px-6 py-2.5 disabled:opacity-50"
             >
               {saving ? t("saving") : t("next")}
             </button>
@@ -287,7 +287,7 @@ export function OnboardingWizard({
                   type="button"
                   disabled={isMember || joining}
                   onClick={handleJoinGroup}
-                  className="shrink-0 rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition disabled:opacity-50"
+                  className="btn-premium shrink-0 rounded-lg px-4 py-2 text-sm disabled:opacity-50"
                 >
                   {isMember ? t("joined") : joining ? t("saving") : t("joinGroup")}
                 </button>
@@ -317,7 +317,7 @@ export function OnboardingWizard({
           {city.trim() && !loadingGroup && !group && (
             <Link
               href={{ pathname: "/grupos/nuevo", query: { city: city.trim() } }}
-              className="mb-6 block rounded-lg border border-dashed border-zinc-700 px-5 py-4 text-center text-sm font-medium text-amber-400 hover:border-amber-400/60 transition"
+              className="btn-ghost mb-6 block rounded-lg border border-dashed border-zinc-700 px-5 py-4 text-center text-sm font-medium text-amber-400 hover:border-amber-400/60"
             >
               {t("createGroupCta", { city: city.trim() })}
             </Link>
@@ -326,7 +326,7 @@ export function OnboardingWizard({
           <button
             type="button"
             onClick={finish}
-            className="w-full rounded-lg bg-gradient-brand text-zinc-950 font-semibold py-2.5 transition hover:brightness-110"
+            className="btn-premium w-full rounded-lg py-2.5"
           >
             {t("finish")}
           </button>

@@ -143,7 +143,7 @@ export default async function PerfilPublicoPage({
             href={instagramUrl(profile.instagram_handle)}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900/60 px-3 py-1 text-sm text-zinc-300 transition hover:border-amber-400 hover:text-amber-400"
+            className="btn-ghost mt-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900/60 px-3 py-1 text-sm text-zinc-300 hover:border-amber-400 hover:text-amber-400"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

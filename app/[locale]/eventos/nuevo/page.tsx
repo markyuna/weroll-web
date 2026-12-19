@@ -102,7 +102,7 @@ export default async function NuevoEventoPage({
               <p className="text-sm text-amber-200">{t("noSpots")}</p>
               <Link
                 href={{ pathname: "/spots", query: { returnTo: "/eventos/nuevo" } }}
-                className="mt-2 inline-block rounded-lg bg-amber-400 text-zinc-950 font-semibold px-3 py-1.5 text-sm hover:bg-amber-300 transition"
+                className="btn-premium mt-2 inline-block rounded-lg px-3 py-1.5 text-sm"
               >
                 {t("noSpotsCta")}
               </Link>
@@ -225,7 +225,7 @@ export default async function NuevoEventoPage({
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-gradient-brand text-zinc-950 font-semibold py-2 transition hover:brightness-110 disabled:opacity-50"
+            className="btn-premium w-full rounded-lg py-2 disabled:opacity-50"
           >
             {t("submit")}
           </button>

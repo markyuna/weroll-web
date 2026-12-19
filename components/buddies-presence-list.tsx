@@ -108,7 +108,7 @@ export function BuddiesPresenceList({
             <Link
               href={`/chat/directo/${buddy.username}`}
               aria-label={t("messageTo", { name: buddy.display_name || buddy.username })}
-              className="shrink-0 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-200 transition hover:border-emerald-400 hover:text-emerald-400"
+              className="btn-ghost shrink-0 rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-200 hover:border-emerald-400 hover:text-emerald-400"
             >
               💬
             </Link>

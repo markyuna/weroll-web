@@ -97,7 +97,7 @@ export function PushToggle() {
             type="button"
             onClick={handleEnable}
             disabled={busy}
-            className="shrink-0 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-amber-300 disabled:opacity-50"
+            className="btn-premium shrink-0 rounded-lg px-3 py-1.5 text-xs disabled:opacity-50"
           >
             {t("pushButton")}
           </button>
@@ -107,7 +107,7 @@ export function PushToggle() {
             type="button"
             onClick={handleDisable}
             disabled={busy}
-            className="shrink-0 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 disabled:opacity-50"
+            className="btn-ghost shrink-0 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-500 disabled:opacity-50"
           >
             {t("disableButton")}
           </button>

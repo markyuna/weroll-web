@@ -92,7 +92,7 @@ export default async function ChatPage() {
           action={
             <Link
               href="/buddies/mapa"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-2 text-sm font-medium text-zinc-200 transition hover:border-emerald-400 hover:text-emerald-400"
+              className="btn-ghost inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-2 text-sm font-medium text-zinc-200 hover:border-emerald-400 hover:text-emerald-400"
             >
               📍 <span className="hidden sm:inline">{tSocial("mapLink")}</span>
             </Link>

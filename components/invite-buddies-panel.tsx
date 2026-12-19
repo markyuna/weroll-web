@@ -53,7 +53,7 @@ export function InviteBuddiesPanel({
         onClick={() => setExpanded((v) => !v)}
         className={
           expanded
-            ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500 transition"
+            ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500"
             : "rounded-lg border border-amber-400/50 text-amber-400 font-medium px-4 py-2 text-sm hover:bg-amber-400/10 transition"
         }
       >
@@ -95,7 +95,7 @@ export function InviteBuddiesPanel({
                       className={
                         isInvited
                           ? "shrink-0 rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-emerald-400 px-3 py-1.5 text-sm font-medium"
-                          : "shrink-0 rounded-lg bg-amber-400 text-zinc-950 font-semibold px-3 py-1.5 text-sm hover:bg-amber-300 transition disabled:opacity-50"
+                          : "btn-premium shrink-0 rounded-lg px-3 py-1.5 text-sm disabled:opacity-50"
                       }
                     >
                       {isInvited ? t("invited") : t("invite")}

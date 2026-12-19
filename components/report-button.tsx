@@ -71,7 +71,7 @@ export function ReportButton({ spotId, userId }: { spotId: string; userId: strin
             type="button"
             disabled={pending}
             onClick={() => submit(type)}
-            className="rounded-full border border-zinc-700 px-2 py-1 text-xs text-zinc-200 hover:border-amber-400 hover:text-amber-400 transition disabled:opacity-50"
+            className="btn-ghost rounded-full border border-zinc-700 px-2 py-1 text-xs text-zinc-200 hover:border-amber-400 hover:text-amber-400 disabled:opacity-50"
           >
             {REPORT_ICONS[type]} {t(`types.${type}`)}
           </button>

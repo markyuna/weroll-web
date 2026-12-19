@@ -117,7 +117,7 @@ export function ContactHandledToggle({ messageId, handled }: { messageId: string
         type="button"
         onClick={handleClick}
         disabled={pending}
-        className="rounded-lg border border-zinc-700 px-3 py-1 text-xs font-medium text-zinc-300 transition hover:border-amber-400/60 hover:text-amber-300 disabled:opacity-60"
+        className="btn-ghost rounded-lg border border-zinc-700 px-3 py-1 text-xs font-medium text-zinc-300 hover:border-amber-400/60 hover:text-amber-300 disabled:opacity-60"
       >
         {handled ? t("contactMarkPending") : t("contactMarkHandled")}
       </button>

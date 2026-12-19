@@ -167,7 +167,7 @@ export function ActivityTracker({ spots }: { spots: SpotOption[] }) {
         <button
           type="button"
           onClick={start}
-          className="rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-5 py-3 text-sm shadow-glow transition duration-300 hover:shadow-glow-strong hover:-translate-y-0.5 hover:brightness-110"
+          className="btn-premium rounded-lg px-5 py-3 text-sm"
         >
           🛼 {t("startButton")}
         </button>

@@ -219,8 +219,8 @@ export function SpotsMap({
             }}
             className={
               isPlacing
-                ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500 transition"
-                : "rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition"
+                ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500"
+                : "btn-premium rounded-lg px-4 py-2 text-sm"
             }
           >
             {isPlacing ? tForm("cancel") : t("addButton")}
@@ -228,7 +228,7 @@ export function SpotsMap({
         ) : (
           <Link
             href="/login"
-            className="rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition"
+            className="btn-premium rounded-lg px-4 py-2 text-sm"
           >
             {t("addButton")}
           </Link>

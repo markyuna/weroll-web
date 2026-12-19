@@ -69,7 +69,7 @@ export function BuddyButton({
           type="button"
           disabled={pending}
           onClick={handleSend}
-          className="rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-4 py-2 text-sm transition hover:brightness-110 disabled:opacity-50"
+          className="btn-premium rounded-lg px-4 py-2 text-sm disabled:opacity-50"
         >
           {t("add")}
         </button>
@@ -87,7 +87,7 @@ export function BuddyButton({
             type="button"
             disabled={pending}
             onClick={handleAccept}
-            className="rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-4 py-2 text-sm transition hover:brightness-110 disabled:opacity-50"
+            className="btn-premium rounded-lg px-4 py-2 text-sm disabled:opacity-50"
           >
             {t("accept")}
           </button>
@@ -95,7 +95,7 @@ export function BuddyButton({
             type="button"
             disabled={pending}
             onClick={handleDecline}
-            className="rounded-lg border border-zinc-700 text-zinc-400 font-medium px-3 py-2 text-sm hover:border-zinc-500 transition disabled:opacity-50"
+            className="btn-ghost rounded-lg border border-zinc-700 text-zinc-400 font-medium px-3 py-2 text-sm hover:border-zinc-500 disabled:opacity-50"
           >
             {t("decline")}
           </button>

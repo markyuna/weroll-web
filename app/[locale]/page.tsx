@@ -55,7 +55,7 @@ export default async function Home() {
             </p>
             <Link
               href="/bienvenida"
-              className="shrink-0 rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition"
+              className="btn-premium shrink-0 rounded-lg px-4 py-2 text-sm"
             >
               {t("onboardingBannerCta")}
             </Link>
@@ -105,7 +105,7 @@ export default async function Home() {
             <div className="w-full sm:w-auto">
               <Link
                 href="/eventos"
-                className="block w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-black font-bold py-4 px-8 rounded-full transition-colors text-lg"
+                className="btn-premium btn-shine block w-full sm:w-auto font-bold py-4 px-8 rounded-full text-lg"
               >
                 {t("ctaViewEvents")}
               </Link>
@@ -113,14 +113,14 @@ export default async function Home() {
             {user ? (
               <Link
                 href="/eventos/nuevo"
-                className="w-full sm:w-auto rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-200 font-bold py-4 px-8 text-lg backdrop-blur transition duration-300 hover:border-amber-400/60 hover:text-amber-300 hover:-translate-y-0.5"
+                className="btn-ghost w-full sm:w-auto rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-200 font-bold py-4 px-8 text-lg backdrop-blur hover:border-amber-400/60 hover:text-amber-300"
               >
                 {t("ctaCreateEvent")}
               </Link>
             ) : (
               <Link
                 href="/registro"
-                className="w-full sm:w-auto rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-200 font-bold py-4 px-8 text-lg backdrop-blur transition duration-300 hover:border-amber-400/60 hover:text-amber-300 hover:-translate-y-0.5"
+                className="btn-ghost w-full sm:w-auto rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-200 font-bold py-4 px-8 text-lg backdrop-blur hover:border-amber-400/60 hover:text-amber-300"
               >
                 {t("ctaSignup")}
               </Link>

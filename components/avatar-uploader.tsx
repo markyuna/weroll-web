@@ -144,7 +144,7 @@ export function AvatarUploader({
   }
 
   const buttonClass =
-    "rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm px-3 py-1.5 hover:border-amber-400 hover:text-amber-400 transition disabled:opacity-50";
+    "btn-ghost rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm px-3 py-1.5 hover:border-amber-400 hover:text-amber-400 disabled:opacity-50";
 
   return (
     <div>
@@ -166,7 +166,7 @@ export function AvatarUploader({
           />
           {pendingBlob ? (
             <>
-              <button type="button" disabled={busy} onClick={save} className="rounded-lg bg-amber-400 text-zinc-950 text-sm font-semibold px-3 py-1.5 hover:bg-amber-300 transition disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={save} className="btn-premium rounded-lg text-sm px-3 py-1.5 disabled:opacity-50">
                 {t("avatarSave")}
               </button>
               <button type="button" disabled={busy} onClick={resetPending} className={buttonClass}>

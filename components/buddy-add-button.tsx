@@ -35,7 +35,7 @@ export function BuddyAddButton({
     });
   }
 
-  const base = `inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition disabled:opacity-50 ${className}`;
+  const base = `inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold disabled:opacity-50 ${className}`;
 
   if (state === "buddies") {
     return (
@@ -58,7 +58,7 @@ export function BuddyAddButton({
         disabled={pending}
         aria-busy={pending}
         onClick={() => (received ? run(acceptBuddyRequest, "buddies") : run(sendBuddyRequest, "sent"))}
-        className={`${base} w-full bg-gradient-brand text-zinc-950 hover:brightness-110`}
+        className={`btn-premium ${base} w-full`}
       >
         {received ? t("accept") : `+ ${t("add")}`}
       </button>

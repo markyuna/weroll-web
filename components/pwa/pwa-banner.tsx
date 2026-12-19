@@ -170,7 +170,7 @@ export function PwaBanner({ userId, unreadCount }: { userId: string | null; unre
                 type="button"
                 onClick={handleInstall}
                 disabled={busy}
-                className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-amber-300 disabled:opacity-50"
+                className="btn-premium rounded-lg px-3 py-1.5 text-xs disabled:opacity-50"
               >
                 {t("installButton")}
               </button>
@@ -180,7 +180,7 @@ export function PwaBanner({ userId, unreadCount }: { userId: string | null; unre
                 type="button"
                 onClick={handleEnablePush}
                 disabled={busy}
-                className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-amber-300 disabled:opacity-50"
+                className="btn-premium rounded-lg px-3 py-1.5 text-xs disabled:opacity-50"
               >
                 {t("pushButton")}
               </button>
@@ -188,7 +188,7 @@ export function PwaBanner({ userId, unreadCount }: { userId: string | null; unre
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-500"
+              className="btn-ghost rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 hover:border-zinc-500"
             >
               {t("notNow")}
             </button>

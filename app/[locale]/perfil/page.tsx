@@ -283,7 +283,7 @@ export default async function PerfilPage({
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-gradient-brand text-zinc-950 font-semibold py-2 transition hover:brightness-110 disabled:opacity-50"
+            className="btn-premium w-full rounded-lg py-2 disabled:opacity-50"
           >
             {t("save")}
           </button>

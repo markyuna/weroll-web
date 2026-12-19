@@ -15,7 +15,7 @@ export default async function LocaleNotFound() {
       <p className="text-zinc-400">{t("message")}</p>
       <Link
         href="/"
-        className="mt-3 rounded-xl border border-zinc-700 bg-zinc-900/60 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-amber-400/60 hover:text-amber-300"
+        className="btn-ghost mt-3 rounded-xl border border-zinc-700 bg-zinc-900/60 px-5 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
       >
         {t("backHome")}
       </Link>

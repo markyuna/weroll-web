@@ -114,8 +114,8 @@ export function RsvpButtons({
               onClick={() => handleRsvp(opt)}
               className={
                 active
-                  ? "rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 transition disabled:opacity-50"
-                  : "rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 px-4 py-2 hover:border-amber-400 transition disabled:opacity-50"
+                  ? "btn-premium rounded-lg px-4 py-2 disabled:opacity-50"
+                  : "btn-ghost rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 px-4 py-2 hover:border-amber-400 disabled:opacity-50"
               }
             >
               {t(opt)}

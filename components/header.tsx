@@ -107,7 +107,7 @@ export async function Header() {
               </Link>
               <Link
                 href="/registro"
-                className="whitespace-nowrap rounded-lg bg-gradient-brand px-3 py-1.5 text-sm font-semibold text-zinc-950 shadow-glow transition hover:brightness-110"
+                className="btn-premium whitespace-nowrap rounded-lg px-3 py-1.5 text-sm"
               >
                 {t("signup")}
               </Link>

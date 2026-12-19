@@ -217,14 +217,14 @@ export function FriendsMap({
                 <button
                   type="button"
                   onClick={() => setFocus({ ...location })}
-                  className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-amber-400 hover:text-amber-400"
+                  className="btn-ghost rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-400"
                 >
                   {t("showOnMap")}
                 </button>
                 <Link
                   href={`/chat/directo/${buddy.username}`}
                   aria-label={t("message")}
-                  className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-emerald-400 hover:text-emerald-400"
+                  className="btn-ghost rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-400 hover:text-emerald-400"
                 >
                   💬
                 </Link>
