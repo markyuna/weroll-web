@@ -965,7 +965,11 @@
     "send": "Enviar",
     "cannotSend": "Ya no sois buddies: puedes leer el historial, pero no enviar mensajes.",
     "eventChatCardTitle": "Chat de la randonnée",
-    "eventChatCardHint": "Habla con el organizador y el resto de participantes."
+    "eventChatCardHint": "Habla con el organizador y el resto de participantes.",
+    "widgetOpen": "Abrir el chat",
+    "widgetClose": "Cerrar el chat",
+    "openFullPage": "Abrir en pantalla completa",
+    "openError": "No se pudo abrir la conversación."
   },
   "Social": {
     "online": "En línea",

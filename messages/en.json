@@ -965,7 +965,11 @@
     "send": "Send",
     "cannotSend": "You're no longer buddies: you can read the history but not send messages.",
     "eventChatCardTitle": "Ride chat",
-    "eventChatCardHint": "Talk with the organizer and the other participants."
+    "eventChatCardHint": "Talk with the organizer and the other participants.",
+    "widgetOpen": "Open chat",
+    "widgetClose": "Close chat",
+    "openFullPage": "Open full screen",
+    "openError": "Couldn't open the conversation."
   },
   "Social": {
     "online": "Online",

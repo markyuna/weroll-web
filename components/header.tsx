@@ -14,7 +14,7 @@ import { NotificationBell } from "./notification-bell";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
 import { PwaBanner } from "./pwa/pwa-banner";
-import { ChatLink } from "./chat-link";
+import { ChatWidget } from "./chat-widget";
 import { SocialPresence } from "./social-presence";
 
 export async function Header() {
@@ -60,7 +60,7 @@ export async function Header() {
   // En móvil "Iniciar sesión" vive dentro del menú; el botón de registro
   // queda siempre visible en la barra.
   const mobileLinks = user
-    ? [...navLinks, { href: "/chat", label: t("chat") }, { href: "/buddies/mapa", label: t("friendsMap") }]
+    ? [...navLinks, { href: "/buddies/mapa", label: t("friendsMap") }]
     : [...navLinks, { href: "/login", label: t("login") }];
 
   return (
@@ -94,7 +94,6 @@ export async function Header() {
           {user ? (
             <>
               <SocialPresence userId={user.id} shareLocation={shareLocation} />
-              <ChatLink unreadCount={unreadChats} label={t("chat")} />
               <NotificationBell initialNotifications={notifications} initialUnreadCount={unreadCount} locale={locale} />
               <UserMenu username={username} avatarUrl={avatarUrl} isAdmin={isAdmin} />
             </>
@@ -122,6 +121,7 @@ export async function Header() {
     </header>
     {/* Fuera del <header>: su backdrop-blur haría de contenedor del "fixed". */}
     <PwaBanner userId={user?.id ?? null} unreadCount={unreadCount} />
+    {user && <ChatWidget userId={user.id} initialUnread={unreadChats} />}
     </>
   );
 }

@@ -14,10 +14,13 @@ import { usePresence } from "./use-presence";
 export function BuddiesPresenceList({
   buddies,
   layout = "row",
+  onSelect,
 }: {
   buddies: BuddyProfile[];
   /** row: tira horizontal de avatares; list: filas con estado y botón. */
   layout?: "row" | "list";
+  /** Solo en "row": en vez de navegar al chat, avisa (widget flotante). */
+  onSelect?: (buddy: BuddyProfile) => void;
 }) {
   const t = useTranslations("Social");
   const locale = useLocale();
@@ -47,13 +50,8 @@ export function BuddiesPresenceList({
         <ul className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
           {sorted.map((buddy) => {
             const online = presence.get(buddy.id)?.isOnline ?? false;
-            return (
-              <li key={buddy.id} className="shrink-0">
-                <Link
-                  href={`/chat/directo/${buddy.username}`}
-                  className="group flex w-16 flex-col items-center gap-1.5 text-center"
-                  title={statusText(buddy.id)}
-                >
+            const content = (
+              <>
                   <WithOnlineDot online={online} label={statusText(buddy.id)} dotSize={14}>
                     <Avatar
                       username={buddy.username}
@@ -65,7 +63,20 @@ export function BuddiesPresenceList({
                   <span className="w-full truncate text-xs text-zinc-300 group-hover:text-amber-400">
                     {buddy.display_name || buddy.username}
                   </span>
-                </Link>
+              </>
+            );
+            const itemClass = "group flex w-16 flex-col items-center gap-1.5 text-center";
+            return (
+              <li key={buddy.id} className="shrink-0">
+                {onSelect ? (
+                  <button type="button" onClick={() => onSelect(buddy)} className={itemClass} title={statusText(buddy.id)}>
+                    {content}
+                  </button>
+                ) : (
+                  <Link href={`/chat/directo/${buddy.username}`} className={itemClass} title={statusText(buddy.id)}>
+                    {content}
+                  </Link>
+                )}
               </li>
             );
           })}

@@ -49,6 +49,9 @@ export function ChatRoom({
   subtitle,
   titleHref,
   backHref,
+  onBack,
+  onOpenDirect,
+  variant = "page",
   participants,
   relationships,
   initialMessages,
@@ -60,7 +63,12 @@ export function ChatRoom({
   title: string;
   subtitle?: string | null;
   titleHref?: string | null;
-  backHref: string;
+  /** Página: enlace de vuelta. Widget: callback onBack. */
+  backHref?: string;
+  onBack?: () => void;
+  /** En el widget, abre el chat directo con un buddy sin salir del panel. */
+  onOpenDirect?: (user: ChatProfile) => void;
+  variant?: "page" | "widget";
   participants: ChatProfile[];
   relationships: Record<string, Relationship>;
   initialMessages: ChatMessage[];
@@ -231,12 +239,27 @@ export function ChatRoom({
     : null;
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-5rem)] max-w-3xl flex-col px-4">
+    <div
+      className={
+        variant === "page" ? "mx-auto flex h-[calc(100dvh-5rem)] max-w-3xl flex-col px-4" : "flex h-full min-h-0 flex-col px-3"
+      }
+    >
       {/* Cabecera */}
       <div className="flex items-center gap-3 border-b border-zinc-800 py-3">
-        <Link href={backHref} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-zinc-900">
-          ←
-        </Link>
+        {onBack ? (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={t("back")}
+            className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-zinc-900"
+          >
+            ←
+          </button>
+        ) : (
+          <Link href={backHref ?? "/chat"} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-zinc-900">
+            ←
+          </Link>
+        )}
         {directOther ? (
           <WithOnlineDot
             online={presence.get(directOther.id)?.isOnline ?? false}
@@ -283,11 +306,12 @@ export function ChatRoom({
           participants={participants}
           relationships={relationships}
           presence={presence}
+          onOpenDirect={onOpenDirect}
         />
       )}
 
       {/* Mensajes */}
-      <div ref={scrollRef} onScroll={handleScroll} className="flex-1 overflow-y-auto py-4" aria-live="polite">
+      <div ref={scrollRef} onScroll={handleScroll} className="min-h-0 flex-1 overflow-y-auto py-4" aria-live="polite">
         {hasMore && (
           <div className="mb-4 text-center">
             <button
@@ -406,7 +430,9 @@ function ParticipantsPanel({
   participants,
   relationships,
   presence,
+  onOpenDirect,
 }: {
+  onOpenDirect?: (user: ChatProfile) => void;
   userId: string;
   participants: ChatProfile[];
   relationships: Record<string, Relationship>;
@@ -439,7 +465,9 @@ function ParticipantsPanel({
                 <span className="block truncate text-xs text-zinc-500">@{p.username}</span>
               </span>
             </Link>
-            {!me && <ParticipantBuddyAction otherUser={p} initial={relationships[p.id] ?? "none"} />}
+            {!me && (
+              <ParticipantBuddyAction otherUser={p} initial={relationships[p.id] ?? "none"} onOpenDirect={onOpenDirect} />
+            )}
           </li>
         );
       })}
@@ -447,7 +475,15 @@ function ParticipantsPanel({
   );
 }
 
-function ParticipantBuddyAction({ otherUser, initial }: { otherUser: ChatProfile; initial: Relationship }) {
+function ParticipantBuddyAction({
+  otherUser,
+  initial,
+  onOpenDirect,
+}: {
+  otherUser: ChatProfile;
+  initial: Relationship;
+  onOpenDirect?: (user: ChatProfile) => void;
+}) {
   const t = useTranslations("BuddyButton");
   const tSocial = useTranslations("Social");
   const [state, setState] = useState<Relationship>(initial);
@@ -466,6 +502,17 @@ function ParticipantBuddyAction({ otherUser, initial }: { otherUser: ChatProfile
   const small = "shrink-0 rounded-lg px-2.5 py-1 text-xs font-medium transition disabled:opacity-50";
 
   if (state === "buddies") {
+    if (onOpenDirect) {
+      return (
+        <button
+          type="button"
+          onClick={() => onOpenDirect(otherUser)}
+          className={`${small} border border-zinc-700 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}
+        >
+          💬 {tSocial("message")}
+        </button>
+      );
+    }
     return (
       <Link href={`/chat/directo/${otherUser.username}`} className={`${small} border border-zinc-700 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}>
         💬 {tSocial("message")}
