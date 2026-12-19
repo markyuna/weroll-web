@@ -117,6 +117,12 @@ html {
   color: #a1a1aa !important;
 }
 
+/* Miniatura del mapa en las tarjetas de spot (components/spot-card.tsx):
+   teselas OSM claras pasadas a tema oscuro con un único filtro. */
+.spot-map-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.95) saturate(0.55);
+}
+
 /* Marker del spot en creación: mismo icono azul de Leaflet, teñido en ámbar
    para distinguirlo de los spots ya guardados. */
 .weroll-draft-marker {

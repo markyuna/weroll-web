@@ -294,7 +294,10 @@
     "returnToHint": "Crea tu spot y volverás automáticamente a tu randonnée.",
     "qualityLabel": "Calidad del pavimento: {value} de 5",
     "upcomingCount": "{count, plural, one {# randonnée próxima} other {# randonnées próximas}}",
-    "viewEvents": "Ver randonnées →"
+    "viewEvents": "Ver randonnées →",
+    "surfaceLabel": "Pavimento",
+    "directions": "Cómo llegar",
+    "noUpcoming": "Sin randonnées próximas"
   },
   "SpotForm": {
     "title": "Nuevo spot",
