@@ -117,6 +117,30 @@ html {
   color: #a1a1aa !important;
 }
 
+/* Kudos (components/kudos-button.tsx): el aplauso "salta" al darlo. */
+@keyframes kudos-pop {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(1.55) rotate(-14deg);
+  }
+  65% {
+    transform: scale(0.9) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.animate-kudos-pop {
+  animation: kudos-pop 0.55s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-kudos-pop {
+    animation: none;
+  }
+}
+
 /* Miniatura del mapa en las tarjetas de spot (components/spot-card.tsx):
    teselas OSM claras pasadas a tema oscuro con un único filtro. */
 .spot-map-tiles {

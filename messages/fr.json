@@ -513,7 +513,18 @@
     "empty": "Tu n'as encore enregistré aucune activité.",
     "featuredLabel": "La plus récente",
     "publicLabel": "Publique",
-    "feedLink": "Voir le fil →"
+    "feedLink": "Voir le fil →",
+    "privateLabel": "Privée",
+    "statPace": "Allure",
+    "statDuration": "Durée",
+    "statSpeed": "Vit. moy.",
+    "intensity": {
+      "chill": "Tranquille",
+      "steady": "Régulière",
+      "fast": "Rapide",
+      "blazing": "Explosive"
+    },
+    "viewActivity": "Voir l'activité"
   },
   "ActivityTracker": {
     "title": "Nouvelle <amber>activité</amber>",

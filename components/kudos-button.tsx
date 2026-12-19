@@ -60,13 +60,16 @@ export function KudosButton({
         disabled={pending}
         aria-pressed={given}
         title={given ? t("remove") : t("give")}
-        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition disabled:opacity-60 ${
+        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold transition duration-300 disabled:opacity-60 ${
           given
-            ? "border-amber-400/50 bg-amber-400/15 text-amber-300"
-            : "border-zinc-700 bg-zinc-800/60 text-zinc-300 hover:border-amber-400/50 hover:text-amber-300"
+            ? "border-amber-300/60 bg-gradient-brand text-zinc-950 shadow-glow"
+            : "border-zinc-700 bg-zinc-800/60 text-zinc-300 hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-300"
         }`}
       >
-        <span aria-hidden="true">👏</span>
+        {/* key: se vuelve a montar en cada cambio y repite el "pop". */}
+        <span key={`${given}-${count}`} aria-hidden="true" className={given ? "animate-kudos-pop inline-block" : "inline-block"}>
+          👏
+        </span>
         <span>{given ? t("given") : t("give")}</span>
         <span className="tabular-nums">{count}</span>
       </button>
