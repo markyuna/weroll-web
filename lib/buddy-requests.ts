@@ -166,3 +166,33 @@ export async function getRelationshipsWith(
   }
   return result;
 }
+
+export type NewMember = BuddyProfile & { created_at: string };
+
+/**
+ * Los últimos patinadores que se han registrado (sin mí ni mis buddies), con
+ * mi relación con cada uno, para la sección "Nuevos en WeRoll" de Descubrir.
+ */
+export async function getNewMembers(
+  supabase: SupabaseClient,
+  meId: string,
+  limit = 8
+): Promise<{ members: NewMember[]; relationships: Record<string, BuddyRelationship["state"]> }> {
+  // Pido de más para que quitar a los que ya son buddies no deje la lista corta.
+  const { data } = await supabase
+    .from("profiles")
+    .select(`${PROFILE_COLUMNS}, created_at`)
+    .neq("id", meId)
+    .order("created_at", { ascending: false })
+    .limit(limit * 3)
+    .overrideTypes<NewMember[], { merge: false }>();
+
+  const candidates = data ?? [];
+  const relationships = await getRelationshipsWith(
+    supabase,
+    meId,
+    candidates.map((m) => m.id)
+  );
+  const members = candidates.filter((m) => relationships[m.id] !== "buddies").slice(0, limit);
+  return { members, relationships };
+}

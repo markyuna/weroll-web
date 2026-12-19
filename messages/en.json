@@ -203,7 +203,11 @@
     "myBuddiesEmpty": "You don't have any buddies yet. Search for skaters or check the Discover suggestions.",
     "requestsEmpty": "You have no pending requests.",
     "friendsMapLink": "Friends map",
-    "chatLink": "Open chat"
+    "chatLink": "Open chat",
+    "newMembersTitle": "New on WeRoll",
+    "newMembersSubtitle": "They just joined the community: say hi and add them as buddies.",
+    "joined": "Joined {time}",
+    "suggestionsTitle": "Good matches for you"
   },
   "BuddyButton": {
     "add": "Add buddy",

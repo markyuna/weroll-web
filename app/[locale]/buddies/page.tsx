@@ -1,16 +1,21 @@
 // Archivo: app/[locale]/buddies/page.tsx
-// Server Component: requiere sesión. Tres pestañas: "Descubrir" (sugerencias
-// de compatibilidad, sin relación persistente), "Mis buddies" (solicitudes
-// aceptadas) y "Solicitudes" (pendientes recibidas, aceptar/rechazar).
+// Server Component: requiere sesión. Tres pestañas: "Descubrir" (los últimos
+// en registrarse y sugerencias de compatibilidad, con botón para agregarlos),
+// "Mis buddies" (solicitudes aceptadas) y "Solicitudes" (pendientes
+// recibidas, aceptar/rechazar).
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getBuddies } from "@/lib/buddies";
 import {
   getMyBuddies,
+  getNewMembers,
   getPendingRequestsCount,
   getPendingRequestsReceived,
+  getRelationshipsWith,
+  type BuddyRelationship,
 } from "@/lib/buddy-requests";
+import { formatRelativeTime } from "@/lib/relative-time";
 import { Avatar } from "@/components/avatar";
 import { Card } from "@/components/card";
 import { FilterChip } from "@/components/filter-chip";
@@ -20,6 +25,7 @@ import { Reveal } from "@/components/reveal";
 import { BuddySearch } from "@/components/buddy-search";
 import { BuddyRequestActions } from "@/components/buddy-request-actions";
 import { BuddiesPresenceList } from "@/components/buddies-presence-list";
+import { BuddyAddButton } from "@/components/buddy-add-button";
 
 const TABS = ["descubrir", "mis-buddies", "solicitudes"] as const;
 type Tab = (typeof TABS)[number];
@@ -85,9 +91,6 @@ export default async function BuddiesPage({
 
 async function DiscoverTab({ userId }: { userId: string }) {
   const t = await getTranslations("Buddies");
-  const tSkateType = await getTranslations("SkateType");
-  const tSkateStyle = await getTranslations("SkateStyle");
-  const tDifficulty = await getTranslations("Difficulty");
   const supabase = await createClient();
   const { data: me } = await supabase
     .from("profiles")
@@ -105,7 +108,87 @@ async function DiscoverTab({ userId }: { userId: string }) {
       { merge: false }
     >();
 
-  const buddies = me ? await getBuddies(supabase, me) : [];
+  const [buddies, newMembers] = await Promise.all([
+    me ? getBuddies(supabase, me) : Promise.resolve([]),
+    getNewMembers(supabase, userId),
+  ]);
+  const relationships = await getRelationshipsWith(
+    supabase,
+    userId,
+    buddies.map((b) => b.id)
+  );
+
+  return (
+    <div className="space-y-12">
+      {newMembers.members.length > 0 && (
+        <NewMembersSection members={newMembers.members} relationships={newMembers.relationships} />
+      )}
+
+      <section>
+        <h2 className="mb-4 font-display text-2xl uppercase tracking-tight text-white">{t("suggestionsTitle")}</h2>
+        <SuggestionsList buddies={buddies} relationships={relationships} />
+      </section>
+    </div>
+  );
+}
+
+async function NewMembersSection({
+  members,
+  relationships,
+}: {
+  members: Awaited<ReturnType<typeof getNewMembers>>["members"];
+  relationships: Record<string, BuddyRelationship["state"]>;
+}) {
+  const t = await getTranslations("Buddies");
+  const locale = await getLocale();
+
+  return (
+    <section>
+      <div className="mb-4">
+        <h2 className="flex items-center gap-2 font-display text-2xl uppercase tracking-tight text-white">
+          <span aria-hidden>✨</span> {t("newMembersTitle")}
+        </h2>
+        <p className="mt-1 text-sm text-zinc-400">{t("newMembersSubtitle")}</p>
+      </div>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {members.map((member, i) => (
+          <li key={member.id}>
+            <Reveal delay={(i % 2) * 50} className="h-full">
+              <Card className="flex h-full items-center gap-3 p-4">
+                <Link href={`/u/${member.username}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <Avatar username={member.username} avatarUrl={member.avatar_url} size={44} />
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-white">{member.display_name || member.username}</p>
+                    <p className="truncate text-sm text-zinc-400">
+                      @{member.username}
+                      {member.city ? ` · ${member.city}` : ""}
+                    </p>
+                    <p className="truncate text-xs text-emerald-400">
+                      {t("joined", { time: formatRelativeTime(member.created_at, locale) })}
+                    </p>
+                  </div>
+                </Link>
+                <BuddyAddButton otherUserId={member.id} initial={relationships[member.id] ?? "none"} className="shrink-0" />
+              </Card>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function SuggestionsList({
+  buddies,
+  relationships,
+}: {
+  buddies: Awaited<ReturnType<typeof getBuddies>>;
+  relationships: Record<string, BuddyRelationship["state"]>;
+}) {
+  const t = await getTranslations("Buddies");
+  const tSkateType = await getTranslations("SkateType");
+  const tSkateStyle = await getTranslations("SkateStyle");
+  const tDifficulty = await getTranslations("Difficulty");
 
   if (buddies.length === 0) {
     return (
@@ -154,12 +237,15 @@ async function DiscoverTab({ userId }: { userId: string }) {
                   </div>
                 )}
 
-                <Link
-                  href={`/u/${buddy.username}`}
-                  className="mt-auto rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm text-center font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400 transition"
-                >
-                  {t("viewProfile")}
-                </Link>
+                <div className="mt-auto flex gap-2">
+                  <BuddyAddButton otherUserId={buddy.id} initial={relationships[buddy.id] ?? "none"} className="flex-1" />
+                  <Link
+                    href={`/u/${buddy.username}`}
+                    className="rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm text-center font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400 transition"
+                  >
+                    {t("viewProfile")}
+                  </Link>
+                </div>
               </Card>
             </Reveal>
           </li>
