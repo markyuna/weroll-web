@@ -454,7 +454,12 @@
     "membersTitle": "Members ({count})",
     "noMembers": "This group doesn't have any members yet.",
     "upcomingTitle": "Upcoming group rides",
-    "noEvents": "This group has no upcoming rides."
+    "noEvents": "This group has no upcoming rides.",
+    "memberBadge": "Member",
+    "upcomingCount": "{count, plural, one {# ride} other {# rides}}",
+    "noUpcoming": "No rides yet",
+    "nextEvent": "Next: {date}",
+    "viewGroup": "View group"
   },
   "RouteBuilder": {
     "sectionLabel": "Route (optional)",

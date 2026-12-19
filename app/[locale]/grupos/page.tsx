@@ -3,7 +3,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getGroups } from "@/lib/groups";
+import { getGroupCardExtras, getGroups } from "@/lib/groups";
 import { GroupCard } from "@/components/group-card";
 import { PageHeader, AmberChunk } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
@@ -23,6 +23,7 @@ export default async function GruposPage({
     getGroups(supabase, { city: city || undefined }),
     supabase.auth.getUser(),
   ]);
+  const extras = await getGroupCardExtras(supabase, (groups ?? []).map((g) => g.id), user?.id ?? null);
 
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
@@ -70,7 +71,7 @@ export default async function GruposPage({
           {groups?.map((group, i) => (
             <li key={group.id}>
               <Reveal delay={(i % 2) * 50} className="h-full">
-                <GroupCard group={group} />
+                <GroupCard group={group} extras={extras.get(group.id)} />
               </Reveal>
             </li>
           ))}
