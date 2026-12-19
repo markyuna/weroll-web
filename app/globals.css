@@ -290,3 +290,15 @@ body[data-intensity="zero"] {
     animation: none;
   }
 }
+
+/* iOS Safari amplía la página al enfocar un campo con letra menor de 16px
+   (y descoloca, por ejemplo, el botón "Enviar" del chat). Fuera de @layer
+   para ganar a las utilidades text-sm/text-xs. Solo en iOS: el resto
+   mantiene el tamaño de diseño, y el zoom con los dedos sigue permitido. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}

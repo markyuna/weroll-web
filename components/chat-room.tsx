@@ -408,7 +408,7 @@ export function ChatRoom({
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("inputPlaceholder")}
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-base text-white sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
           />
           <button
             type="submit"
