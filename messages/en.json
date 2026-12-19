@@ -73,7 +73,6 @@
   "GoogleAuth": {
     "continue": "Continue with Google",
     "redirecting": "Redirecting to Google...",
-    "signingIn": "Signing in...",
     "or": "or with your email",
     "error": "Couldn't connect to Google. Please try again.",
     "callbackError": "Couldn't sign in with Google. Please try again."
