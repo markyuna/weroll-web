@@ -294,7 +294,10 @@
     "returnToHint": "Create your spot and you'll automatically return to your ride.",
     "qualityLabel": "Surface quality: {value} of 5",
     "upcomingCount": "{count, plural, one {# upcoming ride} other {# upcoming rides}}",
-    "viewEvents": "View rides →"
+    "viewEvents": "View rides →",
+    "surfaceLabel": "Surface",
+    "directions": "Directions",
+    "noUpcoming": "No upcoming rides"
   },
   "SpotForm": {
     "title": "New spot",

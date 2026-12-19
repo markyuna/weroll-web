@@ -294,7 +294,10 @@
     "returnToHint": "Crée ton spot et tu reviendras automatiquement à ta randonnée.",
     "qualityLabel": "Qualité du revêtement : {value} sur 5",
     "upcomingCount": "{count, plural, one {# randonnée à venir} other {# randonnées à venir}}",
-    "viewEvents": "Voir les randonnées →"
+    "viewEvents": "Voir les randonnées →",
+    "surfaceLabel": "Revêtement",
+    "directions": "Itinéraire",
+    "noUpcoming": "Aucune randonnée à venir"
   },
   "SpotForm": {
     "title": "Nouveau spot",
