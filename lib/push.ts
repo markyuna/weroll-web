@@ -6,7 +6,7 @@
 import { sendNotification, setVapidDetails } from "web-push";
 import { createAdminClient } from "./supabase/admin";
 import { buildPushContent, toPushLocale } from "./push-content";
-import type { NotificationRow } from "./notifications";
+import { isChatMessagePayload, type NotificationRow } from "./notifications";
 
 type SubscriptionRow = {
   id: string;
@@ -91,7 +91,10 @@ export async function sendPushForNotifications(ids: string[]): Promise<{ sent: n
           const message = JSON.stringify({
             ...content,
             notificationId: notification.id,
-            tag: `${notification.type}:${notification.event_id ?? notification.id}`,
+            // Los avisos de chat se agrupan por conversación en el móvil.
+            tag: isChatMessagePayload(notification.payload)
+              ? `chat_message:${notification.payload.conversationId}`
+              : `${notification.type}:${notification.event_id ?? notification.id}`,
             unreadCount: unreadByUser.get(notification.user_id) ?? 0,
           });
           try {

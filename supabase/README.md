@@ -54,6 +54,13 @@ que el método recomendado es el SQL Editor.)
   Para cambiarlos después: `select vault.update_secret(id, 'nuevo valor')`
   con el `id` de `select id, name from vault.secrets;`.
 
+- `20261220000000_chat_presence_locations.sql` — chat, estado en línea y
+  ubicación de los buddies. Aplícala **después** de la de push (amplía la
+  misma lista de tipos de notificación). Comprueba después en
+  **Database → Publications → supabase_realtime** que `messages` y
+  `friend_locations` aparecen (la migración las añade sola si la
+  publicación existe).
+
 ## Qué hace cada migración
 
 ### Base (julio 2026)
@@ -104,6 +111,12 @@ que el método recomendado es el SQL Editor.)
 | Archivo | Qué hace |
 | --- | --- |
 | `20261219000000_push_notifications.sql` | Suscripciones Web Push, avisos "randonnée nueva" y "buddy patinando ahora", y envío del push (pg_net → `/api/push/dispatch`) por cada notificación. |
+
+### Diciembre 2026: chat y amigos en directo
+
+| Archivo | Qué hace |
+| --- | --- |
+| `20261220000000_chat_presence_locations.sql` | Chat directo entre buddies y chat por randonnée (`conversations`, `messages`, `conversation_reads`, aviso `chat_message`), estado en línea (`user_presence`, `get_presence`) y ubicación exacta para los buddies con botón de ocultar (`social_settings`, `friend_locations`). |
 
 ## Administradores de moderación
 

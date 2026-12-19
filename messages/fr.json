@@ -20,7 +20,9 @@
     "menuLabel": "Menu",
     "retos": "Défis",
     "activityFeed": "Fil d'activités",
-    "moderation": "Modération"
+    "moderation": "Modération",
+    "chat": "Chat",
+    "friendsMap": "Carte des amis"
   },
   "Home": {
     "heroTitle": "Trouve ta prochaine <amber>randonnée</amber>",
@@ -192,7 +194,9 @@
     "tab_mis_buddies": "Mes buddies",
     "tab_solicitudes": "Demandes",
     "myBuddiesEmpty": "Tu n'as pas encore de buddies. Cherche des patineurs ou regarde les suggestions de Découvrir.",
-    "requestsEmpty": "Tu n'as aucune demande en attente."
+    "requestsEmpty": "Tu n'as aucune demande en attente.",
+    "friendsMapLink": "Carte des amis",
+    "chatLink": "Ouvrir le chat"
   },
   "BuddyButton": {
     "add": "Ajouter en buddy",
@@ -305,7 +309,8 @@
     "upcomingTitle": "Prochaines randonnées",
     "noUpcoming": "Aucune randonnée à venir confirmée.",
     "totalDistanceLabel": "Distance totale",
-    "avgPaceLabel": "Allure moyenne"
+    "avgPaceLabel": "Allure moyenne",
+    "sendMessage": "Message"
   },
   "SkateType": {
     "inline": "Rollers en ligne",
@@ -604,7 +609,9 @@
     "eventCreated": "{name} a créé une nouvelle randonnée",
     "eventCreatedInGroup": "{name} a créé une randonnée dans {group}",
     "buddyLiveTitle": "{name} patine en ce moment 🛼",
-    "buddyLive": "Retrouve-le sur la carte Roll with me"
+    "buddyLive": "Retrouve-le sur la carte Roll with me",
+    "chatMessageTitle": "Message de {name}",
+    "chatMessageEventTitle": "Chat « {title} »"
   },
   "NotificationEmail": {
     "modifiedSubject": "Modifications de {title}",
@@ -902,7 +909,10 @@
     "fallbackTitle": "WeRoll",
     "fallbackBody": "Tu as une nouvelle notification.",
     "testTitle": "Notifications activées ! 🛼",
-    "testBody": "C'est ainsi qu'on te préviendra des randonnées, des buddies et plus."
+    "testBody": "C'est ainsi qu'on te préviendra des randonnées, des buddies et plus.",
+    "chatMessageTitle": "{name} vous a écrit",
+    "chatMessageBody": "Vous avez un nouveau message.",
+    "chatMessageEventBody": "{name} : {preview}"
   },
   "Pwa": {
     "installTitle": "Installe WeRoll sur ton téléphone",
@@ -927,5 +937,69 @@
     "disableButton": "Désactiver",
     "testButton": "Envoyer une notification de test",
     "testSent": "Envoyée. Elle devrait arriver dans quelques secondes."
+  },
+  "Chat": {
+    "metaTitle": "Chat",
+    "title": "<amber>Chat</amber>",
+    "subtitle": "Discutez avec vos buddies et les participants de vos randonnées.",
+    "friendsTitle": "Amis",
+    "noFriends": "Vous n'avez pas encore de buddies avec qui discuter.",
+    "findFriends": "Trouver des patineurs",
+    "ridesTitle": "Chats de vos randonnées",
+    "conversationsTitle": "Conversations",
+    "noConversations": "Pas encore de messages. Touchez un ami ou une randonnée pour commencer.",
+    "unknownUser": "Utilisateur",
+    "eventChat": "Chat de la randonnée",
+    "you": "Vous",
+    "back": "Retour au chat",
+    "participantsOnline": "{count, plural, one {# participant} other {# participants}} · {online} en ligne",
+    "loading": "Chargement…",
+    "loadOlder": "Voir les messages précédents",
+    "emptyDirect": "Dites bonjour 👋 C'est le début de votre conversation.",
+    "emptyEvent": "Organisez la sortie ici : point de rendez-vous, retards, pauses…",
+    "formerParticipant": "Ancien participant",
+    "sendFailed": "Non envoyé · Réessayer",
+    "sending": "Envoi…",
+    "inputLabel": "Écrire un message",
+    "inputPlaceholder": "Écrire un message…",
+    "send": "Envoyer",
+    "cannotSend": "Vous n'êtes plus buddies : vous pouvez lire l'historique mais plus envoyer de messages.",
+    "eventChatCardTitle": "Chat de la randonnée",
+    "eventChatCardHint": "Discutez avec l'organisateur et les autres participants."
+  },
+  "Social": {
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "lastSeen": "Vu {time}",
+    "onlineCount": "{count} sur {total} en ligne",
+    "you": "Vous",
+    "message": "Message",
+    "messageTo": "Envoyer un message à {name}",
+    "retry": "Réessayer",
+    "mapLink": "Carte des amis",
+    "mapMetaTitle": "Carte des amis",
+    "mapTitle": "Carte des <amber>amis</amber>",
+    "mapSubtitle": "Où se trouvent en ce moment vos buddies qui partagent leur position.",
+    "backToBuddies": "← Retour à mes buddies",
+    "noBuddies": "Il vous faut des buddies pour voir leur position.",
+    "findBuddies": "Trouver des patineurs",
+    "privacyNote": "Seuls vos buddies acceptés voient votre position exacte, et uniquement pendant que vous la partagez avec WeRoll ouvert. La masquer la supprime immédiatement.",
+    "sharingOn": "Position partagée",
+    "sharingOff": "Votre position est masquée",
+    "sharingOnHint": "Vos buddies vous voient sur la carte en temps réel.",
+    "sharingOffHint": "Personne ne peut voir où vous êtes.",
+    "shareLocation": "Partager ma position",
+    "hideLocation": "Masquer ma position",
+    "showOnlineLabel": "Afficher quand je suis en ligne",
+    "showOnlineHint": "Si vous le désactivez, vous apparaîtrez toujours hors ligne.",
+    "locationPermissionError": "Impossible d'obtenir votre position. Vérifiez l'autorisation de localisation du navigateur.",
+    "saveError": "Impossible d'enregistrer la modification. Réessayez.",
+    "updated": "Mis à jour {time}",
+    "stale": "pas à jour",
+    "distanceFromYou": "À {distance} de vous",
+    "directions": "Itinéraire",
+    "sharingBuddiesTitle": "{count, plural, =0 {Aucun buddy ne partage} one {# buddy partage sa position} other {# buddies partagent leur position}}",
+    "noBuddiesSharing": "Aucun de vos buddies ne partage sa position en ce moment.",
+    "showOnMap": "Voir sur la carte"
   }
 }

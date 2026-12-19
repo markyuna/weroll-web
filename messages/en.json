@@ -20,7 +20,9 @@
     "menuLabel": "Menu",
     "retos": "Challenges",
     "activityFeed": "Activity feed",
-    "moderation": "Moderation"
+    "moderation": "Moderation",
+    "chat": "Chat",
+    "friendsMap": "Friends map"
   },
   "Home": {
     "heroTitle": "Find your next <amber>randonnée</amber>",
@@ -192,7 +194,9 @@
     "tab_mis_buddies": "My buddies",
     "tab_solicitudes": "Requests",
     "myBuddiesEmpty": "You don't have any buddies yet. Search for skaters or check the Discover suggestions.",
-    "requestsEmpty": "You have no pending requests."
+    "requestsEmpty": "You have no pending requests.",
+    "friendsMapLink": "Friends map",
+    "chatLink": "Open chat"
   },
   "BuddyButton": {
     "add": "Add buddy",
@@ -305,7 +309,8 @@
     "upcomingTitle": "Upcoming rides",
     "noUpcoming": "No confirmed upcoming rides.",
     "totalDistanceLabel": "Total distance",
-    "avgPaceLabel": "Average pace"
+    "avgPaceLabel": "Average pace",
+    "sendMessage": "Message"
   },
   "SkateType": {
     "inline": "Inline skates",
@@ -604,7 +609,9 @@
     "eventCreated": "{name} created a new ride",
     "eventCreatedInGroup": "{name} created a ride in {group}",
     "buddyLiveTitle": "{name} is skating right now 🛼",
-    "buddyLive": "See them on the Roll with me map"
+    "buddyLive": "See them on the Roll with me map",
+    "chatMessageTitle": "Message from {name}",
+    "chatMessageEventTitle": "“{title}” chat"
   },
   "NotificationEmail": {
     "modifiedSubject": "Changes to {title}",
@@ -902,7 +909,10 @@
     "fallbackTitle": "WeRoll",
     "fallbackBody": "You have a new notification.",
     "testTitle": "Notifications are on! 🛼",
-    "testBody": "This is how we'll let you know about rides, buddies and more."
+    "testBody": "This is how we'll let you know about rides, buddies and more.",
+    "chatMessageTitle": "{name} sent you a message",
+    "chatMessageBody": "You have a new message.",
+    "chatMessageEventBody": "{name}: {preview}"
   },
   "Pwa": {
     "installTitle": "Install WeRoll on your phone",
@@ -927,5 +937,69 @@
     "disableButton": "Turn off",
     "testButton": "Send a test notification",
     "testSent": "Sent. It should arrive in a few seconds."
+  },
+  "Chat": {
+    "metaTitle": "Chat",
+    "title": "<amber>Chat</amber>",
+    "subtitle": "Talk with your buddies and the people on your rides.",
+    "friendsTitle": "Friends",
+    "noFriends": "You don't have any buddies to chat with yet.",
+    "findFriends": "Find skaters",
+    "ridesTitle": "Your ride chats",
+    "conversationsTitle": "Conversations",
+    "noConversations": "No messages yet. Tap a friend or a ride to start talking.",
+    "unknownUser": "User",
+    "eventChat": "Ride chat",
+    "you": "You",
+    "back": "Back to chat",
+    "participantsOnline": "{count, plural, one {# participant} other {# participants}} · {online} online",
+    "loading": "Loading…",
+    "loadOlder": "Load earlier messages",
+    "emptyDirect": "Say hi 👋 This is the start of your conversation.",
+    "emptyEvent": "Coordinate the ride here: meeting point, delays, breaks…",
+    "formerParticipant": "Former participant",
+    "sendFailed": "Not sent · Retry",
+    "sending": "Sending…",
+    "inputLabel": "Write a message",
+    "inputPlaceholder": "Write a message…",
+    "send": "Send",
+    "cannotSend": "You're no longer buddies: you can read the history but not send messages.",
+    "eventChatCardTitle": "Ride chat",
+    "eventChatCardHint": "Talk with the organizer and the other participants."
+  },
+  "Social": {
+    "online": "Online",
+    "offline": "Offline",
+    "lastSeen": "Seen {time}",
+    "onlineCount": "{count} of {total} online",
+    "you": "You",
+    "message": "Message",
+    "messageTo": "Send a message to {name}",
+    "retry": "Retry",
+    "mapLink": "Friends map",
+    "mapMetaTitle": "Friends map",
+    "mapTitle": "Friends <amber>map</amber>",
+    "mapSubtitle": "Where your buddies who share their location are right now.",
+    "backToBuddies": "← Back to my buddies",
+    "noBuddies": "You need buddies to see their location.",
+    "findBuddies": "Find skaters",
+    "privacyNote": "Only your accepted buddies see your exact location, and only while you share it with WeRoll open. Hiding it deletes it instantly.",
+    "sharingOn": "Sharing your location",
+    "sharingOff": "Your location is hidden",
+    "sharingOnHint": "Your buddies see you on the map in real time.",
+    "sharingOffHint": "Nobody can see where you are.",
+    "shareLocation": "Share location",
+    "hideLocation": "Hide location",
+    "showOnlineLabel": "Show when I'm online",
+    "showOnlineHint": "If you turn this off, you'll always appear offline.",
+    "locationPermissionError": "We couldn't get your location. Check your browser's location permission.",
+    "saveError": "Couldn't save the change. Please try again.",
+    "updated": "Updated {time}",
+    "stale": "outdated",
+    "distanceFromYou": "{distance} from you",
+    "directions": "Directions",
+    "sharingBuddiesTitle": "{count, plural, =0 {No buddies sharing} one {# buddy sharing} other {# buddies sharing}}",
+    "noBuddiesSharing": "None of your buddies is sharing their location right now.",
+    "showOnMap": "Show on map"
   }
 }

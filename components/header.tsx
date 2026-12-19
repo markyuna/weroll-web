@@ -7,11 +7,15 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getNotifications, getUnreadNotificationCount, type NotificationRow } from "@/lib/notifications";
 import { isAppAdmin } from "@/lib/moderation";
+import { getUnreadConversationsCount } from "@/lib/chat";
+import { getSocialSettings } from "@/lib/social";
 import { UserMenu } from "./user-menu";
 import { NotificationBell } from "./notification-bell";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
 import { PwaBanner } from "./pwa/pwa-banner";
+import { ChatLink } from "./chat-link";
+import { SocialPresence } from "./social-presence";
 
 export async function Header() {
   const t = await getTranslations("Header");
@@ -26,14 +30,20 @@ export async function Header() {
   let notifications: NotificationRow[] = [];
   let unreadCount = 0;
   let isAdmin = false;
+  let unreadChats = 0;
+  let shareLocation = false;
   if (user) {
-    const [{ data: profile }, notifs, count, admin] = await Promise.all([
+    const [{ data: profile }, notifs, count, admin, chats, social] = await Promise.all([
       supabase.from("profiles").select("username, avatar_url").eq("id", user.id).maybeSingle(),
       getNotifications(supabase, user.id, 8),
       getUnreadNotificationCount(supabase, user.id),
       isAppAdmin(supabase),
+      getUnreadConversationsCount(supabase),
+      getSocialSettings(supabase, user.id),
     ]);
     isAdmin = admin;
+    unreadChats = chats;
+    shareLocation = social.share_location;
     username = profile?.username ?? null;
     avatarUrl = profile?.avatar_url ?? null;
     notifications = notifs;
@@ -49,7 +59,9 @@ export async function Header() {
   ];
   // En móvil "Iniciar sesión" vive dentro del menú; el botón de registro
   // queda siempre visible en la barra.
-  const mobileLinks = user ? navLinks : [...navLinks, { href: "/login", label: t("login") }];
+  const mobileLinks = user
+    ? [...navLinks, { href: "/chat", label: t("chat") }, { href: "/buddies/mapa", label: t("friendsMap") }]
+    : [...navLinks, { href: "/login", label: t("login") }];
 
   return (
     <>
@@ -81,6 +93,8 @@ export async function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           {user ? (
             <>
+              <SocialPresence userId={user.id} shareLocation={shareLocation} />
+              <ChatLink unreadCount={unreadChats} label={t("chat")} />
               <NotificationBell initialNotifications={notifications} initialUnreadCount={unreadCount} locale={locale} />
               <UserMenu username={username} avatarUrl={avatarUrl} isAdmin={isAdmin} />
             </>

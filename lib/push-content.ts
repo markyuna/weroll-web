@@ -11,6 +11,7 @@ import {
   getPayloadTitle,
   isBuddyLivePayload,
   isBuddyPayload,
+  isChatMessagePayload,
   isEventCreatedPayload,
   isGroupInvitePayload,
   isKudosPayload,
@@ -62,6 +63,7 @@ export function buildPushContent(
   // Mismo destino que al tocar la notificación en la campana.
   let path = "/notificaciones";
   if (notification.type === "buddy_live") path = "/spots";
+  else if (isChatMessagePayload(payload)) path = `/chat/${payload.conversationId}`;
   else if (notification.event_id) path = `/eventos/${notification.event_id}`;
   else if (isGroupInvitePayload(payload)) path = `/grupos/${payload.groupId}`;
   else if (isKudosPayload(payload)) path = `/actividades/${payload.activityId}`;
@@ -113,6 +115,13 @@ export function buildPushContent(
         body: message ? t("buddyLiveBodyMessage", { message }) : t("buddyLiveBody"),
         url,
       };
+    }
+    case "chat_message": {
+      const chat = isChatMessagePayload(payload) ? payload : null;
+      const preview = chat?.preview?.trim() ?? "";
+      return chat?.chatTitle
+        ? { title: chat.chatTitle, body: t("chatMessageEventBody", { name, preview }), url }
+        : { title: t("chatMessageTitle", { name }), body: preview || t("chatMessageBody"), url };
     }
     default:
       return { title: t("fallbackTitle"), body: t("fallbackBody"), url };

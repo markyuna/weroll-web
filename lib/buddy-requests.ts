@@ -135,3 +135,34 @@ export async function getPendingRequestsCount(supabase: SupabaseClient, userId: 
     .eq("status", "pending");
   return count ?? 0;
 }
+
+/**
+ * La relación de `meId` con cada uno de `otherIds`, en una sola consulta
+ * (lista de participantes del chat de una randonnée).
+ */
+export async function getRelationshipsWith(
+  supabase: SupabaseClient,
+  meId: string,
+  otherIds: string[]
+): Promise<Record<string, BuddyRelationship["state"]>> {
+  const uniqueIds = [...new Set(otherIds)].filter((id) => id !== meId);
+  const result: Record<string, BuddyRelationship["state"]> = {};
+  for (const id of uniqueIds) result[id] = "none";
+  if (uniqueIds.length === 0) return result;
+
+  const list = uniqueIds.join(",");
+  const { data } = await supabase
+    .from("buddy_requests")
+    .select("requester_id, addressee_id, status")
+    .or(
+      `and(requester_id.eq.${meId},addressee_id.in.(${list})),and(addressee_id.eq.${meId},requester_id.in.(${list}))`
+    )
+    .overrideTypes<RequestRow[], { merge: false }>();
+
+  for (const row of data ?? []) {
+    const other = row.requester_id === meId ? row.addressee_id : row.requester_id;
+    if (row.status === "accepted") result[other] = "buddies";
+    else if (row.status === "pending") result[other] = row.requester_id === meId ? "sent" : "received";
+  }
+  return result;
+}

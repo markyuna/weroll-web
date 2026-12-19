@@ -1,7 +1,9 @@
 # WeRoll
 
 Comunidad de patinaje: eventos y rutas, spots, grupos, buddies, retos con XP y
-badges, sesiones en vivo ("Roll with me") y tracking de actividades por GPS.
+badges, sesiones en vivo ("Roll with me"), tracking de actividades por GPS y
+chat (con buddies y por randonnée) con estado en línea y mapa de amigos en
+directo.
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 ·
 Supabase (auth, Postgres con RLS, Storage, Realtime) · next-intl (es/en/fr) ·

@@ -8,10 +8,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Marker, Popup } from "react-leaflet";
-import L from "leaflet";
+import type L from "leaflet";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { avatarColor, avatarInitial } from "@/components/avatar";
+import { avatarMapIcon } from "@/components/avatar-map-icon";
 import {
   LIVE_SESSION_DURATIONS_H,
   roundCoordinate,
@@ -19,34 +19,9 @@ import {
   type LiveSessionRow,
 } from "@/lib/live-sessions";
 
-const ICON_SIZE = 36;
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-// Avatar circular con borde verde "en vivo"; HTML plano porque los iconos de
-// Leaflet no son React (mismo patrón que route-display-map).
+// Avatar circular con borde verde "en vivo".
 function liveAvatarIcon(username: string, avatarUrl: string | null): L.DivIcon {
-  let inner: string;
-  let background = "#18181b";
-  if (avatarUrl) {
-    inner = `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;" />`;
-  } else {
-    const c = avatarColor(username);
-    background = c.background;
-    inner = `<span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:${c.color};font-weight:600;font-size:15px;">${escapeHtml(avatarInitial(username))}</span>`;
-  }
-  return L.divIcon({
-    className: "",
-    html: `<div style="width:${ICON_SIZE}px;height:${ICON_SIZE}px;border-radius:9999px;border:3px solid #4ade80;background:${background};overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.5);">${inner}</div>`,
-    iconSize: [ICON_SIZE, ICON_SIZE],
-    iconAnchor: [ICON_SIZE / 2, ICON_SIZE / 2],
-  });
+  return avatarMapIcon(username, avatarUrl);
 }
 
 export type CreateSessionError = "location" | "save" | null;

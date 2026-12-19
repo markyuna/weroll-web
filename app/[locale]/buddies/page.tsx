@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Reveal } from "@/components/reveal";
 import { BuddySearch } from "@/components/buddy-search";
 import { BuddyRequestActions } from "@/components/buddy-request-actions";
+import { BuddiesPresenceList } from "@/components/buddies-presence-list";
 
 const TABS = ["descubrir", "mis-buddies", "solicitudes"] as const;
 type Tab = (typeof TABS)[number];
@@ -182,22 +183,23 @@ async function MyBuddiesTab({ userId }: { userId: string }) {
   }
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
-      {buddies.map((buddy) => (
-        <li key={buddy.id}>
-          <Card href={`/u/${buddy.username}`} className="flex items-center gap-3 p-4">
-            <Avatar username={buddy.username} avatarUrl={buddy.avatar_url} size={48} />
-            <div className="min-w-0">
-              <p className="text-white font-semibold truncate">{buddy.display_name || buddy.username}</p>
-              <p className="text-sm text-zinc-400 truncate">
-                @{buddy.username}
-                {buddy.city ? ` · ${buddy.city}` : ""}
-              </p>
-            </div>
-          </Card>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-6">
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href="/buddies/mapa"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300"
+        >
+          📍 {t("friendsMapLink")}
+        </Link>
+        <Link
+          href="/chat"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-amber-400 hover:text-amber-400"
+        >
+          💬 {t("chatLink")}
+        </Link>
+      </div>
+      <BuddiesPresenceList buddies={buddies} layout="list" />
+    </div>
   );
 }
 

@@ -35,7 +35,8 @@ export type NotificationType =
   | "event_story"
   | "activity_kudos"
   | "event_created"
-  | "buddy_live";
+  | "buddy_live"
+  | "chat_message";
 
 export type NotificationPayload =
   | { title: string; changes: FieldChange[] }
@@ -47,7 +48,8 @@ export type NotificationPayload =
   | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId: string }
   | KudosPayload
   | EventCreatedPayload
-  | BuddyLivePayload;
+  | BuddyLivePayload
+  | ChatMessagePayload;
 
 /** Un buddy o alguien de tu grupo creó una randonnée (event_id = el evento). */
 export type EventCreatedPayload = {
@@ -64,6 +66,19 @@ export type BuddyLivePayload = {
   fromUsername: string;
   fromDisplayName: string | null;
   message: string | null;
+};
+
+/**
+ * Mensaje nuevo en un chat (insertado por trigger SQL sobre messages). Como
+ * mucho uno sin leer por conversación; chatTitle solo en chats de randonnée.
+ */
+export type ChatMessagePayload = {
+  conversationId: string;
+  fromUserId: string;
+  fromUsername: string;
+  fromDisplayName: string | null;
+  preview: string;
+  chatTitle?: string;
 };
 
 export type KudosPayload = {
@@ -124,7 +139,11 @@ export function isEventCreatedPayload(payload: NotificationPayload | null): payl
 }
 
 export function isBuddyLivePayload(payload: NotificationPayload | null): payload is BuddyLivePayload {
-  return !!payload && "fromUserId" in payload && !("activityId" in payload);
+  return !!payload && "fromUserId" in payload && !("activityId" in payload) && !("conversationId" in payload);
+}
+
+export function isChatMessagePayload(payload: NotificationPayload | null): payload is ChatMessagePayload {
+  return !!payload && "conversationId" in payload;
 }
 
 export function isKudosPayload(payload: NotificationPayload | null): payload is KudosPayload {
