@@ -203,7 +203,11 @@
     "myBuddiesEmpty": "Todavía no tienes buddies. Busca patinadores o mira las sugerencias de Descubrir.",
     "requestsEmpty": "No tienes solicitudes pendientes.",
     "friendsMapLink": "Mapa de amigos",
-    "chatLink": "Abrir el chat"
+    "chatLink": "Abrir el chat",
+    "newMembersTitle": "Nuevos en WeRoll",
+    "newMembersSubtitle": "Acaban de llegar a la comunidad: dales la bienvenida y agrégalos como buddies.",
+    "joined": "Se unió {time}",
+    "suggestionsTitle": "Compatibles contigo"
   },
   "BuddyButton": {
     "add": "Añadir buddy",
