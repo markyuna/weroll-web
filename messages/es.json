@@ -454,7 +454,12 @@
     "membersTitle": "Miembros ({count})",
     "noMembers": "Este grupo todavía no tiene miembros.",
     "upcomingTitle": "Próximas randonnées del grupo",
-    "noEvents": "Este grupo no tiene randonnées próximas."
+    "noEvents": "Este grupo no tiene randonnées próximas.",
+    "memberBadge": "Miembro",
+    "upcomingCount": "{count, plural, one {# randonnée} other {# randonnées}}",
+    "noUpcoming": "Sin randonnées",
+    "nextEvent": "Próxima: {date}",
+    "viewGroup": "Ver grupo"
   },
   "RouteBuilder": {
     "sectionLabel": "Recorrido (opcional)",
