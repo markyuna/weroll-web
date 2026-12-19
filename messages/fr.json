@@ -70,6 +70,13 @@
     "signupLink": "Inscris-toi",
     "errorInvalid": "Email ou mot de passe incorrect."
   },
+  "GoogleAuth": {
+    "continue": "Continuer avec Google",
+    "redirecting": "Redirection vers Google...",
+    "or": "ou avec ton email",
+    "error": "Impossible de se connecter à Google. Réessaie.",
+    "callbackError": "Impossible de se connecter avec Google. Réessaie."
+  },
   "Registro": {
     "title": "Rejoins We<amber>Roll</amber>",
     "subtitle": "Crée ton compte et roule avec des patineurs du monde entier.",
