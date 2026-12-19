@@ -16,6 +16,7 @@ import {
   getPayloadTitle,
   isBuddyLivePayload,
   isBuddyPayload,
+  isChatMessagePayload,
   isEventCreatedPayload,
   isGroupInvitePayload,
   isInvitationPayload,
@@ -118,6 +119,12 @@ export function NotificationListItem({
       subtitle = message ? `«${message}»` : t("buddyLive");
       break;
     }
+    case "chat_message": {
+      const chat = isChatMessagePayload(notification.payload) ? notification.payload : null;
+      title = chat?.chatTitle ? t("chatMessageEventTitle", { title: chat.chatTitle }) : t("chatMessageTitle", { name: buddyName });
+      subtitle = chat?.chatTitle ? `${buddyName}: ${chat.preview}` : chat?.preview ?? "";
+      break;
+    }
     default:
       title = getPayloadTitle(notification.payload);
       subtitle = "";
@@ -203,6 +210,14 @@ export function NotificationListItem({
       <div role="menuitem" className="cursor-default">
         {body}
       </div>
+    );
+  }
+
+  if (isChatMessagePayload(notification.payload)) {
+    return (
+      <Link href={`/chat/${notification.payload.conversationId}`} role="menuitem" onClick={handleClick} className="block">
+        {body}
+      </Link>
     );
   }
 

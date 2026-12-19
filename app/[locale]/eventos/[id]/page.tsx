@@ -94,6 +94,7 @@ export default async function EventoDetallePage({
   const tEdit = await getTranslations("EventoEditar");
   const tRecurrence = await getTranslations("Recurrence");
   const tCheckin = await getTranslations("Checkin");
+  const tChat = await getTranslations("Chat");
   const locale = await getLocale();
   const supabase = await createClient();
 
@@ -225,6 +226,8 @@ export default async function EventoDetallePage({
   const showOrganizerCheckin = isOrganizer && !isVirtual && canOrganizerEditCheckins(event.starts_at);
 
   const canPublishStory = isOrganizer || myAttendance?.status === "asistire";
+  const canChat =
+    Boolean(user) && !isVirtual && (isOrganizer || myAttendance?.status === "asistire" || myAttendance?.status === "tal_vez");
   const activeStories = isVirtual ? [] : await getActiveEventStories(supabase, event.id);
   const seenStoryIds = user
     ? [...(await getSeenStoryIds(supabase, user.id, activeStories.map((s) => s.id)))]
@@ -338,6 +341,21 @@ export default async function EventoDetallePage({
         )}
         {!isOrganizer && myAttendance?.status === "asistire" && !myAttendance.checked_in && checkinWindow === "open" && (
           <p className="mt-6 text-sm text-amber-300">📲 {tCheckin("scanHint")}</p>
+        )}
+
+        {canChat && (
+          <Link
+            href={`/chat/evento/${event.id}`}
+            className="mt-6 flex items-center gap-3 rounded-card border border-emerald-500/30 bg-emerald-500/5 p-4 transition hover:border-emerald-500/60 hover:bg-emerald-500/10"
+          >
+            <span className="text-2xl" aria-hidden>
+              💬
+            </span>
+            <span className="min-w-0">
+              <span className="block font-medium text-emerald-300">{tChat("eventChatCardTitle")}</span>
+              <span className="block text-xs text-zinc-400">{tChat("eventChatCardHint")}</span>
+            </span>
+          </Link>
         )}
 
         {(activeStories.length > 0 || canPublishStory) && !isVirtual && (

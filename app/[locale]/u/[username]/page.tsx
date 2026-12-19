@@ -162,7 +162,19 @@ export default async function PerfilPublicoPage({
           </a>
         )}
 
-        {relationship && <BuddyButton otherUserId={profile.id} initialRelationship={relationship} />}
+        {relationship && (
+          <div className="flex flex-wrap items-center gap-2">
+            <BuddyButton otherUserId={profile.id} initialRelationship={relationship} />
+            {relationship.state === "buddies" && (
+              <Link
+                href={`/chat/directo/${profile.username}`}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                💬 {t("sendMessage")}
+              </Link>
+            )}
+          </div>
+        )}
 
         {profile.bio && <p className="text-zinc-200 mt-6 leading-relaxed">{profile.bio}</p>}
 

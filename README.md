@@ -1,7 +1,9 @@
 # WeRoll
 
 Comunidad de patinaje: eventos y rutas, spots, grupos, buddies, retos con XP y
-badges, sesiones en vivo ("Roll with me") y tracking de actividades por GPS.
+badges, sesiones en vivo ("Roll with me"), tracking de actividades por GPS y
+chat (con buddies y por randonnée) con estado en línea y mapa de amigos en
+directo.
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 ·
 Supabase (auth, Postgres con RLS, Storage, Realtime) · next-intl (es/en/fr) ·
@@ -62,7 +64,7 @@ Para activarlo en un entorno:
    `.env.local.example`).
 3. Aplica `supabase/migrations/20261219000000_push_notifications.sql` y guarda
    en Vault la URL del webhook y el mismo secreto (instrucciones en
-   [`supabase/README.md`](supabase/README.md#pendientes-de-aplicar)).
+   [`supabase/README.md`](supabase/README.md#secretos-del-push-en-vault)).
 
 Notas: requiere HTTPS (en local, `next dev --experimental-https` con
 `NEXT_PUBLIC_ENABLE_SW_IN_DEV=1`). En iOS el push solo funciona con la app

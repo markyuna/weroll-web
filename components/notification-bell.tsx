@@ -28,6 +28,15 @@ export function NotificationBell({
   const containerRef = useRef<HTMLDivElement>(null);
   const [, startTransition] = useTransition();
 
+  // Tras un router.refresh() (p. ej. al abrir un chat, que marca sus avisos
+  // como leídos) el header llega con datos nuevos: se adoptan aquí.
+  const [serverNotifications, setServerNotifications] = useState(initialNotifications);
+  if (serverNotifications !== initialNotifications) {
+    setServerNotifications(initialNotifications);
+    setNotifications(initialNotifications);
+    setUnreadCount(initialUnreadCount);
+  }
+
   useEffect(() => {
     if (!open) return;
 
