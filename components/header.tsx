@@ -11,6 +11,7 @@ import { UserMenu } from "./user-menu";
 import { NotificationBell } from "./notification-bell";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
+import { PwaBanner } from "./pwa/pwa-banner";
 
 export async function Header() {
   const t = await getTranslations("Header");
@@ -51,6 +52,7 @@ export async function Header() {
   const mobileLinks = user ? navLinks : [...navLinks, { href: "/login", label: t("login") }];
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-zinc-800/70 bg-zinc-950/80 backdrop-blur-md">
       <div className="mx-auto max-w-3xl px-4 h-20 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center shrink-0">
@@ -104,5 +106,8 @@ export async function Header() {
         </div>
       </div>
     </header>
+    {/* Fuera del <header>: su backdrop-blur haría de contenedor del "fixed". */}
+    <PwaBanner userId={user?.id ?? null} unreadCount={unreadCount} />
+    </>
   );
 }

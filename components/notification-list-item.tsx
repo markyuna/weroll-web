@@ -14,7 +14,9 @@ import { acceptInvitation, declineInvitation } from "@/lib/invitation-actions";
 import {
   FIELD_LABEL_KEYS,
   getPayloadTitle,
+  isBuddyLivePayload,
   isBuddyPayload,
+  isEventCreatedPayload,
   isGroupInvitePayload,
   isInvitationPayload,
   isKudosPayload,
@@ -102,6 +104,20 @@ export function NotificationListItem({
           ? t("kudosSubtitle", { km: Number(kudosPayload.distanceKm).toFixed(1) })
           : t("kudosSubtitleNoDistance");
       break;
+    case "event_created": {
+      const groupName = isEventCreatedPayload(notification.payload) ? notification.payload.groupName : null;
+      title = getPayloadTitle(notification.payload);
+      subtitle = groupName
+        ? t("eventCreatedInGroup", { name: buddyName, group: groupName })
+        : t("eventCreated", { name: buddyName });
+      break;
+    }
+    case "buddy_live": {
+      const message = isBuddyLivePayload(notification.payload) ? notification.payload.message?.trim() : "";
+      title = t("buddyLiveTitle", { name: buddyName });
+      subtitle = message ? `«${message}»` : t("buddyLive");
+      break;
+    }
     default:
       title = getPayloadTitle(notification.payload);
       subtitle = "";
@@ -187,6 +203,14 @@ export function NotificationListItem({
       <div role="menuitem" className="cursor-default">
         {body}
       </div>
+    );
+  }
+
+  if (notification.type === "buddy_live") {
+    return (
+      <Link href="/spots" role="menuitem" onClick={handleClick} className="block">
+        {body}
+      </Link>
     );
   }
 

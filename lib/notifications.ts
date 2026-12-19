@@ -33,7 +33,9 @@ export type NotificationType =
   | "group_left"
   | "invitation_accepted"
   | "event_story"
-  | "activity_kudos";
+  | "activity_kudos"
+  | "event_created"
+  | "buddy_live";
 
 export type NotificationPayload =
   | { title: string; changes: FieldChange[] }
@@ -43,7 +45,26 @@ export type NotificationPayload =
   | { title: string; fromUsername: string; fromDisplayName: string | null; groupId: string }
   | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string }
   | { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId: string }
-  | KudosPayload;
+  | KudosPayload
+  | EventCreatedPayload
+  | BuddyLivePayload;
+
+/** Un buddy o alguien de tu grupo creó una randonnée (event_id = el evento). */
+export type EventCreatedPayload = {
+  title: string;
+  startsAt: string;
+  fromUsername: string;
+  fromDisplayName: string | null;
+  groupName: string | null;
+};
+
+/** Un buddy empezó una sesión "Roll with me" (insertado por trigger SQL). */
+export type BuddyLivePayload = {
+  fromUserId: string;
+  fromUsername: string;
+  fromDisplayName: string | null;
+  message: string | null;
+};
 
 export type KudosPayload = {
   activityId: string;
@@ -96,6 +117,14 @@ export function isInvitationPayload(
   payload: NotificationPayload | null
 ): payload is { title: string; fromUsername: string; fromDisplayName: string | null; invitationId: string; groupId?: string } {
   return !!payload && "invitationId" in payload;
+}
+
+export function isEventCreatedPayload(payload: NotificationPayload | null): payload is EventCreatedPayload {
+  return !!payload && "startsAt" in payload && "fromUsername" in payload;
+}
+
+export function isBuddyLivePayload(payload: NotificationPayload | null): payload is BuddyLivePayload {
+  return !!payload && "fromUserId" in payload && !("activityId" in payload);
 }
 
 export function isKudosPayload(payload: NotificationPayload | null): payload is KudosPayload {

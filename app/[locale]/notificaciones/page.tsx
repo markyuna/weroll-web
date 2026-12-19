@@ -7,6 +7,7 @@ import { getNotifications } from "@/lib/notifications";
 import { NotificationsClientList } from "./notifications-client-list";
 import { PageHeader } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
+import { PushToggle } from "@/components/pwa/push-toggle";
 
 export default async function NotificacionesPage() {
   const locale = await getLocale();
@@ -27,6 +28,7 @@ export default async function NotificacionesPage() {
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
       <div className="mx-auto max-w-lg">
         <PageHeader title={t("pageTitle")} />
+        <PushToggle />
         {notifications.length === 0 ? (
           <EmptyState emoji="🔔">
             <p>{t("empty")}</p>

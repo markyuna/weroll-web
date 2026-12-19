@@ -41,7 +41,18 @@ que el método recomendado es el SQL Editor.)
 
 ## Pendientes de aplicar
 
-_Ninguna._
+- `20261219000000_push_notifications.sql` — notificaciones push (PWA). Tras
+  aplicarla, guarda en Vault la URL y el secreto del webhook (una sola vez,
+  con los valores reales; el secreto debe coincidir con la variable
+  `PUSH_DISPATCH_SECRET` del deploy):
+
+  ```sql
+  select vault.create_secret('https://TU-DOMINIO/api/push/dispatch', 'push_dispatch_url');
+  select vault.create_secret('el-mismo-valor-que-PUSH_DISPATCH_SECRET', 'push_dispatch_secret');
+  ```
+
+  Para cambiarlos después: `select vault.update_secret(id, 'nuevo valor')`
+  con el `id` de `select id, name from vault.secrets;`.
 
 ## Qué hace cada migración
 
@@ -87,6 +98,12 @@ _Ninguna._
 | `20261205000400_activity_kudos.sql` | Kudos en actividades públicas y su notificación. |
 | `20261205000500_moderation.sql` | Panel de moderación: admins, denuncias, contacto atendido. |
 | `20261206000000_event_qr_checkin.sql` | Check-in con QR en eventos, XP y badge Habitual. |
+
+### Diciembre 2026: app instalable (PWA)
+
+| Archivo | Qué hace |
+| --- | --- |
+| `20261219000000_push_notifications.sql` | Suscripciones Web Push, avisos "randonnée nueva" y "buddy patinando ahora", y envío del push (pg_net → `/api/push/dispatch`) por cada notificación. |
 
 ## Administradores de moderación
 

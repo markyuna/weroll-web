@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Anton, Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { IntensityShell } from "@/components/intensity-shell";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -51,8 +52,16 @@ export async function generateMetadata({
       type: "website",
     },
     twitter: { card: "summary_large_image" },
+    // PWA: el manifest lo genera app/manifest.ts; iOS además necesita
+    // estas etiquetas para abrirse a pantalla completa desde el icono.
+    icons: { apple: "/icons/apple-touch-icon.png" },
+    appleWebApp: { capable: true, title: "WeRoll", statusBarStyle: "black" },
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+};
 
 export default async function LocaleLayout({
   children,
@@ -76,6 +85,7 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <ServiceWorkerRegister />
           <IntensityShell />
           <Header />
           <div className="flex-1">{children}</div>
