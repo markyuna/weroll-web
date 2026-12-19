@@ -104,7 +104,11 @@
     "attendeeCount": "{count, plural, one {# participant} other {# participants}}",
     "organizerLabel": "Organise",
     "organizerBuddy": "Buddy",
-    "storiesLabel": "Stories"
+    "storiesLabel": "Stories",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "recurring": "Récurrente",
+    "viewEvent": "Voir la randonnée"
   },
   "Difficulty": {
     "principiante": "Débutant",

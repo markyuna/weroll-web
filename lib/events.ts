@@ -205,6 +205,41 @@ const DATE_LOCALES: Record<string, string> = {
   fr: "fr-FR",
 };
 
+export type EventDateParts = {
+  weekday: string;
+  day: string;
+  month: string;
+  time: string;
+  /** Días de calendario desde hoy (0 = hoy, 1 = mañana, negativo = pasado). */
+  dayOffset: number;
+};
+
+/**
+ * Fecha del evento troceada para el "talón" de la tarjeta (día grande, mes,
+ * día de la semana, hora). Misma zona horaria que formatEventDateTime, para
+ * que ambos formatos nunca discrepen.
+ */
+export function getEventDateParts(iso: string, locale: string, now: Date = new Date()): EventDateParts {
+  const date = new Date(iso);
+  const loc = DATE_LOCALES[locale] ?? locale;
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(loc, options).format(date).replace(/\.$/, "");
+  const ymd = (d: Date) => {
+    const [y, m, dd] = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(d)
+      .split("-")
+      .map(Number);
+    return Date.UTC(y, m - 1, dd);
+  };
+  return {
+    weekday: part({ weekday: "short" }),
+    day: part({ day: "numeric" }),
+    month: part({ month: "short" }),
+    time: new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" }).format(date),
+    dayOffset: Math.round((ymd(date) - ymd(now)) / 86_400_000),
+  };
+}
+
 export function formatEventDateTime(iso: string, locale: string): string {
   const formatted = new Intl.DateTimeFormat(DATE_LOCALES[locale] ?? locale, {
     weekday: "short",
