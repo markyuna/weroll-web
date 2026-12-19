@@ -5,8 +5,9 @@ Guía rápida para no perderse en `supabase/migrations/`.
 ## Estado actual
 
 **Todas las migraciones de la carpeta están aplicadas en producción**
-(última: `20261206000000_event_qr_checkin.sql`, aplicada el 5 de diciembre
-de 2026). Ahora mismo no hay nada pendiente.
+(última: `20261219000000_push_notifications.sql`, aplicada el 19 de
+diciembre de 2026, con los secretos de Vault ya configurados). Ahora mismo
+no hay nada pendiente.
 
 Cuando se añada una migración nueva, se apunta abajo en
 [Pendientes de aplicar](#pendientes-de-aplicar) y se quita de ahí una vez
@@ -41,18 +42,26 @@ que el método recomendado es el SQL Editor.)
 
 ## Pendientes de aplicar
 
-- `20261219000000_push_notifications.sql` — notificaciones push (PWA). Tras
-  aplicarla, guarda en Vault la URL y el secreto del webhook (una sola vez,
-  con los valores reales; el secreto debe coincidir con la variable
-  `PUSH_DISPATCH_SECRET` del deploy):
+_Ninguna._
 
-  ```sql
-  select vault.create_secret('https://TU-DOMINIO/api/push/dispatch', 'push_dispatch_url');
-  select vault.create_secret('el-mismo-valor-que-PUSH_DISPATCH_SECRET', 'push_dispatch_secret');
-  ```
+## Notificaciones push: secretos de Vault
 
-  Para cambiarlos después: `select vault.update_secret(id, 'nuevo valor')`
-  con el `id` de `select id, name from vault.secrets;`.
+La migración `20261219000000_push_notifications.sql` necesita dos secretos
+en Supabase Vault para poder enviar los push: la URL del webhook y el mismo
+secreto que la variable `PUSH_DISPATCH_SECRET` del deploy. En producción ya
+están guardados. En un entorno nuevo (otra base de pruebas, otro proyecto)
+hay que crearlos una vez, tras aplicar la migración:
+
+```sql
+select vault.create_secret('https://TU-DOMINIO/api/push/dispatch', 'push_dispatch_url');
+select vault.create_secret('el-mismo-valor-que-PUSH_DISPATCH_SECRET', 'push_dispatch_secret');
+```
+
+Para cambiarlos después: `select vault.update_secret(id, 'nuevo valor')`
+con el `id` de `select id, name from vault.secrets;`.
+
+Sin estos secretos no se envía ningún push, pero las notificaciones siguen
+funcionando igual dentro de la web.
 
 ## Qué hace cada migración
 
