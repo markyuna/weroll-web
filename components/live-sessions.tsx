@@ -264,7 +264,7 @@ export function LiveSessionControls({
             onClick={() => setOpen((v) => !v)}
             className={
               open
-                ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500 transition"
+                ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500"
                 : "rounded-lg bg-emerald-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-emerald-300 transition"
             }
           >

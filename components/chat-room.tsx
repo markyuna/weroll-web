@@ -532,7 +532,7 @@ function ParticipantBuddyAction({
         type="button"
         disabled={pending}
         onClick={() => run(() => acceptBuddyRequest(otherUser.id), "buddies")}
-        className={`${small} bg-gradient-brand text-zinc-950`}
+        className={`btn-premium ${small}`}
       >
         {failed ? tSocial("retry") : t("accept")}
       </button>
@@ -543,7 +543,7 @@ function ParticipantBuddyAction({
       type="button"
       disabled={pending}
       onClick={() => run(() => sendBuddyRequest(otherUser.id), "sent")}
-      className={`${small} bg-gradient-brand text-zinc-950`}
+      className={`btn-premium ${small}`}
     >
       {failed ? tSocial("retry") : `+ ${t("add")}`}
     </button>

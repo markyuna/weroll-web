@@ -8,6 +8,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { IntensityShell } from "@/components/intensity-shell";
+import { PressFeedback } from "@/components/press-feedback";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -87,6 +88,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ServiceWorkerRegister />
           <IntensityShell />
+          <PressFeedback />
           <Header />
           <div className="flex-1">{children}</div>
           <Footer />

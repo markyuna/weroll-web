@@ -60,7 +60,7 @@ export default async function EventCheckinPage({
         <p className="text-zinc-300">{t("loginNeeded")}</p>
         <Link
           href={`/login?next=${encodeURIComponent(checkinPath(event.id, code))}`}
-          className="mt-4 inline-block rounded-xl bg-gradient-brand px-6 py-3 font-semibold text-zinc-950 shadow-glow transition hover:brightness-110"
+          className="btn-premium mt-4 inline-block rounded-xl px-6 py-3"
         >
           {t("loginCta")}
         </Link>

@@ -34,7 +34,7 @@ export default async function GruposPage({
             user && (
               <Link
                 href="/grupos/nuevo"
-                className="inline-block rounded-lg bg-gradient-brand text-zinc-950 font-semibold px-4 py-2 text-sm shadow-glow transition duration-300 hover:shadow-glow-strong hover:-translate-y-0.5 hover:brightness-110"
+                className="btn-premium inline-block rounded-lg px-4 py-2 text-sm"
               >
                 {t("createCta")}
               </Link>
@@ -52,7 +52,7 @@ export default async function GruposPage({
           />
           <button
             type="submit"
-            className="rounded-lg border border-zinc-700 text-zinc-200 font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400 transition"
+            className="btn-ghost rounded-lg border border-zinc-700 text-zinc-200 font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400"
           >
             {t("search")}
           </button>

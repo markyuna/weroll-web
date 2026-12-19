@@ -140,7 +140,7 @@ export function SpotFormPanel({
             type="button"
             disabled={draft.saving}
             onClick={onSave}
-            className="flex-1 rounded-lg bg-amber-400 text-zinc-950 font-semibold py-2 hover:bg-amber-300 transition disabled:opacity-50"
+            className="btn-premium flex-1 rounded-lg py-2 disabled:opacity-50"
           >
             {draft.saving ? t("saving") : t("save")}
           </button>
@@ -148,7 +148,7 @@ export function SpotFormPanel({
             type="button"
             disabled={draft.saving}
             onClick={onCancel}
-            className="rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 hover:border-zinc-500 transition disabled:opacity-50"
+            className="btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 hover:border-zinc-500 disabled:opacity-50"
           >
             {t("cancel")}
           </button>

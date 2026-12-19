@@ -156,7 +156,7 @@ async function DiscoverTab({ userId }: { userId: string }) {
 
                 <Link
                   href={`/u/${buddy.username}`}
-                  className="mt-auto rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm text-center font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400 transition"
+                  className="btn-ghost mt-auto rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm text-center font-medium px-4 py-2 hover:border-amber-400 hover:text-amber-400"
                 >
                   {t("viewProfile")}
                 </Link>
@@ -193,7 +193,7 @@ async function MyBuddiesTab({ userId }: { userId: string }) {
         </Link>
         <Link
           href="/chat"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-amber-400 hover:text-amber-400"
+          className="btn-ghost inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-400"
         >
           💬 {t("chatLink")}
         </Link>

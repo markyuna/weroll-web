@@ -41,7 +41,7 @@ export function CheckinButton({ eventId, code }: { eventId: string; code: string
             setResult(await checkInToEvent(eventId, code));
           })
         }
-        className="w-full rounded-xl bg-gradient-brand px-6 py-4 text-lg font-semibold text-zinc-950 shadow-glow transition hover:brightness-110 disabled:opacity-60"
+        className="btn-premium btn-shine w-full rounded-xl px-6 py-4 text-lg disabled:opacity-60"
       >
         {pending ? t("checkingIn") : t("checkinButton")}
       </button>

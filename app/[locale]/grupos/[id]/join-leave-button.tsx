@@ -71,8 +71,8 @@ export function JoinLeaveButton({
         onClick={handleToggle}
         className={
           member
-            ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 hover:border-zinc-500 transition disabled:opacity-50"
-            : "rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 hover:bg-amber-300 transition disabled:opacity-50"
+            ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 hover:border-zinc-500 disabled:opacity-50"
+            : "btn-premium rounded-lg px-4 py-2 disabled:opacity-50"
         }
       >
         {member ? t("leave") : t("join")}

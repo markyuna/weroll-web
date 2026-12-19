@@ -117,8 +117,8 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
           onClick={() => setExpanded((v) => !v)}
           className={
             expanded
-              ? "rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500 transition"
-              : "rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition"
+              ? "btn-ghost rounded-lg border border-zinc-700 text-zinc-300 font-medium px-4 py-2 text-sm hover:border-zinc-500"
+              : "btn-premium rounded-lg px-4 py-2 text-sm"
           }
         >
           {expanded ? t("hide") : t("show")}
@@ -153,7 +153,7 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
               type="button"
               disabled={points.length === 0}
               onClick={handleUndo}
-              className="rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-zinc-500 transition disabled:opacity-50"
+              className="btn-ghost rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-zinc-500 disabled:opacity-50"
             >
               {t("undo")}
             </button>
@@ -161,14 +161,14 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
               type="button"
               disabled={points.length === 0}
               onClick={handleClear}
-              className="rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-zinc-500 transition disabled:opacity-50"
+              className="btn-ghost rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-zinc-500 disabled:opacity-50"
             >
               {t("clear")}
             </button>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-amber-400 hover:text-amber-400 transition"
+              className="btn-ghost rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium px-3 py-1.5 hover:border-amber-400 hover:text-amber-400"
             >
               {t("importGpx")}
             </button>

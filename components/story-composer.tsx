@@ -135,7 +135,7 @@ export function StoryComposer({ eventId, userId }: { eventId: string; userId: st
             type="button"
             disabled={busy}
             onClick={() => inputRef.current?.click()}
-            className="rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition disabled:opacity-50"
+            className="btn-premium rounded-lg px-4 py-2 text-sm disabled:opacity-50"
           >
             {busy ? t("uploading") : t("choosePhoto")}
           </button>
@@ -153,7 +153,7 @@ export function StoryComposer({ eventId, userId }: { eventId: string; userId: st
             type="button"
             disabled={busy || !instagramUrl.trim()}
             onClick={handleInstagramSubmit}
-            className="rounded-lg bg-amber-400 text-zinc-950 font-semibold px-4 py-2 text-sm hover:bg-amber-300 transition disabled:opacity-50"
+            className="btn-premium rounded-lg px-4 py-2 text-sm disabled:opacity-50"
           >
             {busy ? t("uploading") : t("publish")}
           </button>

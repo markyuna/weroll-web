@@ -496,3 +496,190 @@ body[data-intensity="zero"] {
     font-size: max(16px, 1em);
   }
 }
+
+/* ============================================================
+   Botones premium
+   - .btn-premium: CTA principal. Degradado ámbar→naranja con relieve
+     (luz arriba, sombra abajo), glow que crece al pasar el ratón, barrido
+     de brillo diagonal, elevación y "click" al pulsar.
+   - .btn-shine: añadido a .btn-premium, repite el barrido cada pocos
+     segundos (solo para el CTA estrella de cada pantalla).
+   - .btn-ghost: secundario de cristal. Su glow usa currentColor, así que
+     respeta los hover:text-emerald-400 / hover:text-amber-300 de cada uso.
+   Viven en @layer components: cualquier utilidad (w-full, rounded-full,
+   py-4, hover:border-emerald-400…) las sigue pudiendo pisar.
+   El hundimiento/rebote al pulsar y el pulso ámbar de TODOS los enlaces y
+   botones los pone components/press-feedback.tsx.
+   ============================================================ */
+
+@keyframes btn-sheen-loop {
+  0%,
+  70% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+
+@layer components {
+  .btn-premium {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: #09090b;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background-image: linear-gradient(120deg, #fde68a 0%, #fbbf24 25%, #f59e0b 55%, #f97316 80%, #fb923c 100%);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -2px 0 rgb(124 45 18 / 0.25),
+      0 0 0 1px rgb(251 191 36 / 0.45),
+      0 8px 22px -8px rgb(249 115 22 / 0.6);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-position 0.7s var(--ease-out-expo),
+      box-shadow 0.35s var(--ease-out-expo),
+      translate 0.35s var(--ease-out-expo),
+      filter 0.3s ease,
+      opacity 0.3s ease;
+  }
+  /* Barrido de brillo: franja diagonal que cruza el botón al entrar. */
+  .btn-premium::before {
+    content: "";
+    position: absolute;
+    inset: -2px auto -2px 0;
+    width: 45%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  /* Cristal superior: da volumen sin depender de imágenes. */
+  .btn-premium::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 50% 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.28), transparent);
+  }
+  .btn-premium:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-position: 100% 50%;
+    translate: 0 -2px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      inset 0 -2px 0 rgb(124 45 18 / 0.25),
+      0 0 0 1px rgb(253 230 138 / 0.7),
+      0 14px 34px -10px rgb(249 115 22 / 0.75),
+      0 0 40px -8px rgb(251 191 36 / 0.55);
+  }
+  .btn-premium:hover:not(:disabled):not([aria-disabled="true"])::before {
+    transform: translateX(260%) skewX(-20deg);
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+  .btn-premium:active:not(:disabled):not([aria-disabled="true"]) {
+    translate: 0 0;
+    box-shadow:
+      inset 0 2px 6px rgb(124 45 18 / 0.35),
+      0 0 0 1px rgb(251 191 36 / 0.5),
+      0 4px 12px -6px rgb(249 115 22 / 0.6);
+  }
+  .btn-premium:focus-visible {
+    outline: 2px solid #fcd34d;
+    outline-offset: 3px;
+  }
+  .btn-premium:disabled,
+  .btn-premium[aria-disabled="true"] {
+    cursor: not-allowed;
+    filter: saturate(0.55) brightness(0.85);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+
+  .btn-shine::before {
+    animation: btn-sheen-loop 4.5s var(--ease-out-expo) infinite;
+  }
+  .btn-shine:hover::before {
+    animation: none;
+  }
+
+  .btn-ghost {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: linear-gradient(180deg, rgb(39 39 42 / 0.55), rgb(24 24 27 / 0.55));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.35s var(--ease-out-expo),
+      translate 0.35s var(--ease-out-expo),
+      opacity 0.3s ease;
+  }
+  /* Halo interior del color del texto, que se enciende al pasar. */
+  .btn-ghost::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(120% 140% at 50% 120%, color-mix(in srgb, currentColor 22%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out-expo);
+  }
+  .btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    translate: 0 -1px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 0 0 3px color-mix(in srgb, currentColor 10%, transparent),
+      0 10px 26px -12px color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .btn-ghost:hover:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 1;
+  }
+  .btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
+    translate: 0 0;
+  }
+  .btn-ghost:focus-visible {
+    outline: 2px solid color-mix(in srgb, currentColor 70%, transparent);
+    outline-offset: 3px;
+  }
+  .btn-ghost:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Nivel "zero": sin glow; reduced motion: sin movimiento ni barridos. */
+body[data-intensity="zero"] .btn-premium,
+body[data-intensity="zero"] .btn-premium:hover {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+body[data-intensity="zero"] .btn-shine::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-premium,
+  .btn-ghost {
+    translate: none !important;
+  }
+  .btn-premium::before,
+  .btn-shine::before {
+    animation: none;
+    transition: none !important;
+  }
+}

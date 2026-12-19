@@ -53,7 +53,7 @@ export default function ContactPage() {
           <p className="text-zinc-400 mb-8">{t("successBody")}</p>
           <Link
             href="/"
-            className="inline-block bg-amber-400 hover:bg-amber-500 text-black font-bold py-3 px-8 rounded-full transition-colors"
+            className="btn-premium inline-block font-bold py-3 px-8 rounded-full"
           >
             {t("successBackHome")}
           </Link>
@@ -203,7 +203,7 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-amber-400 hover:bg-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold py-4 px-6 rounded-full transition-colors text-lg"
+            className="btn-premium w-full disabled:opacity-50 disabled:cursor-not-allowed font-bold py-4 px-6 rounded-full text-lg"
           >
             {isLoading ? t("submitting") : t("submit")}
           </button>
