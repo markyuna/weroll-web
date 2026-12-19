@@ -4,9 +4,9 @@ Guía rápida para no perderse en `supabase/migrations/`.
 
 ## Estado actual
 
-**Todas las migraciones de la carpeta están aplicadas en producción**
-(última: `20261220000000_chat_presence_locations.sql`, aplicada el 19 de
-diciembre de 2026). Ahora mismo no hay nada pendiente.
+Aplicadas en producción hasta `20261220000000_chat_presence_locations.sql`
+(19 de diciembre de 2026). Falta una: ver
+[Pendientes de aplicar](#pendientes-de-aplicar).
 
 Cuando se añada una migración nueva, se apunta abajo en
 [Pendientes de aplicar](#pendientes-de-aplicar) y se quita de ahí una vez
@@ -41,7 +41,10 @@ que el método recomendado es el SQL Editor.)
 
 ## Pendientes de aplicar
 
-Ninguna.
+- `20261221000000_chat_advisor_fixes.sql` — corrige los avisos de Supabase
+  sobre el chat (rendimiento de las policies, índice de `messages.sender_id`
+  y permisos de las funciones de trigger). No cambia quién ve qué; se puede
+  aplicar en cualquier momento y volver a ejecutar sin problema.
 
 ## Secretos del push en Vault
 
@@ -114,6 +117,7 @@ con el `id` de `select id, name from vault.secrets;`.
 | Archivo | Qué hace |
 | --- | --- |
 | `20261220000000_chat_presence_locations.sql` | (Aplicada el 19 de diciembre de 2026.) Chat directo entre buddies y chat por randonnée (`conversations`, `messages`, `conversation_reads`, aviso `chat_message`), estado en línea (`user_presence`, `get_presence`) y ubicación exacta para los buddies con botón de ocultar (`social_settings`, `friend_locations`). |
+| `20261221000000_chat_advisor_fixes.sql` | Ajustes tras los avisos de Supabase: las policies del chat usan `(select auth.uid())` para evaluarlo una vez por consulta, índice en `messages.sender_id` y las funciones de trigger dejan de poder llamarse por la API. |
 
 ## Administradores de moderación
 
