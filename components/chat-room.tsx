@@ -245,18 +245,18 @@ export function ChatRoom({
       }
     >
       {/* Cabecera */}
-      <div className="flex items-center gap-3 border-b border-zinc-800 py-3">
+      <div className="flex items-center gap-3 border-b border-white/10 py-3">
         {onBack ? (
           <button
             type="button"
             onClick={onBack}
             aria-label={t("back")}
-            className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-zinc-900"
+            className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-white/10"
           >
             ←
           </button>
         ) : (
-          <Link href={backHref ?? "/chat"} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-zinc-900">
+          <Link href={backHref ?? "/chat"} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-white/10">
             ←
           </Link>
         )}
@@ -293,7 +293,7 @@ export function ChatRoom({
             type="button"
             onClick={() => setShowParticipants((v) => !v)}
             aria-expanded={showParticipants}
-            className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-amber-400 hover:text-amber-400"
+            className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-amber-400 hover:text-amber-400"
           >
             👥 {others.length + 1}
           </button>
@@ -318,7 +318,7 @@ export function ChatRoom({
               type="button"
               onClick={loadOlder}
               disabled={loadingOlder}
-              className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300 transition hover:border-amber-400 hover:text-amber-400 disabled:opacity-50"
+              className="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-300 transition hover:border-amber-400 hover:text-amber-400 disabled:opacity-50"
             >
               {loadingOlder ? t("loading") : t("loadOlder")}
             </button>
@@ -346,7 +346,7 @@ export function ChatRoom({
             return (
               <li key={message.id}>
                 {newDay && (
-                  <p className="my-4 text-center text-xs font-medium text-zinc-500 first-letter:uppercase">
+                  <p className="mx-auto my-4 w-fit rounded-full bg-white/[0.06] px-3 py-1 text-center text-xs font-medium text-zinc-400 first-letter:uppercase">
                     {dayFormat.format(new Date(message.created_at))}
                   </p>
                 )}
@@ -369,8 +369,8 @@ export function ChatRoom({
                     <div
                       className={`whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
                         mine
-                          ? "rounded-br-md bg-gradient-brand text-zinc-950"
-                          : "rounded-bl-md border border-zinc-800 bg-zinc-900 text-zinc-100"
+                          ? "rounded-br-md bg-[linear-gradient(135deg,#fbbf24,#f97316_65%,#ec4899)] text-zinc-950 shadow-[0_6px_18px_-8px_rgb(249_115_22/0.8)]"
+                          : "rounded-bl-md border border-white/10 bg-white/[0.07] text-zinc-100"
                       } ${message.pending ? "opacity-60" : ""} ${message.failed ? "ring-1 ring-red-400" : ""}`}
                     >
                       {message.body}
@@ -396,7 +396,7 @@ export function ChatRoom({
 
       {/* Escribir */}
       {canSend ? (
-        <form onSubmit={handleSubmit} className="flex items-end gap-2 border-t border-zinc-800 py-3">
+        <form onSubmit={handleSubmit} className="flex items-end gap-2 border-t border-white/10 py-3">
           <label htmlFor="chat-input" className="sr-only">
             {t("inputLabel")}
           </label>
@@ -408,18 +408,22 @@ export function ChatRoom({
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("inputPlaceholder")}
-            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-base text-white sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-3xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-base text-white placeholder:text-zinc-500 transition focus:border-amber-400/60 focus:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-amber-400/30 sm:text-sm"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="h-11 shrink-0 rounded-full bg-gradient-brand px-5 text-sm font-semibold text-zinc-950 transition hover:brightness-110 disabled:opacity-40"
+            aria-label={t("send")}
+            title={t("send")}
+            className="bg-gradient-live flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-zinc-950 shadow-[0_6px_20px_-6px_rgb(249_115_22/0.8)] transition hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-35 disabled:shadow-none"
           >
-            {t("send")}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 translate-x-px" aria-hidden>
+              <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+            </svg>
           </button>
         </form>
       ) : (
-        <p className="border-t border-zinc-800 py-4 text-center text-sm text-zinc-500">{t("cannotSend")}</p>
+        <p className="border-t border-white/10 py-4 text-center text-sm text-zinc-500">{t("cannotSend")}</p>
       )}
     </div>
   );
@@ -447,12 +451,12 @@ function ParticipantsPanel({
   });
 
   return (
-    <ul className="max-h-64 space-y-1 overflow-y-auto border-b border-zinc-800 py-2">
+    <ul className="max-h-64 space-y-1 overflow-y-auto border-b border-white/10 py-2">
       {sorted.map((p) => {
         const me = p.id === userId;
         const online = me || (presence.get(p.id)?.isOnline ?? false);
         return (
-          <li key={p.id} className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-zinc-900">
+          <li key={p.id} className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-white/10">
             <Link href={`/u/${p.username}`} className="flex min-w-0 flex-1 items-center gap-3">
               <WithOnlineDot online={online} label={online ? tSocial("online") : tSocial("offline")} dotSize={10}>
                 <Avatar username={p.username} avatarUrl={p.avatar_url} size={32} />
@@ -507,20 +511,20 @@ function ParticipantBuddyAction({
         <button
           type="button"
           onClick={() => onOpenDirect(otherUser)}
-          className={`${small} border border-zinc-700 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}
+          className={`${small} border border-white/15 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}
         >
           💬 {tSocial("message")}
         </button>
       );
     }
     return (
-      <Link href={`/chat/directo/${otherUser.username}`} className={`${small} border border-zinc-700 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}>
+      <Link href={`/chat/directo/${otherUser.username}`} className={`${small} border border-white/15 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400`}>
         💬 {tSocial("message")}
       </Link>
     );
   }
   if (state === "sent") {
-    return <span className={`${small} border border-zinc-800 text-zinc-500`}>{t("sent")}</span>;
+    return <span className={`${small} border border-white/10 text-zinc-500`}>{t("sent")}</span>;
   }
   if (state === "received") {
     return (
