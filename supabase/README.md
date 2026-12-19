@@ -5,7 +5,7 @@ Guía rápida para no perderse en `supabase/migrations/`.
 ## Estado actual
 
 **Todas las migraciones de la carpeta están aplicadas en producción**
-(última: `20261220000000_chat_presence_locations.sql`, aplicada el 19 de
+(última: `20261221000000_chat_advisor_fixes.sql`, aplicada el 19 de
 diciembre de 2026). Ahora mismo no hay nada pendiente.
 
 Cuando se añada una migración nueva, se apunta abajo en
@@ -114,6 +114,7 @@ con el `id` de `select id, name from vault.secrets;`.
 | Archivo | Qué hace |
 | --- | --- |
 | `20261220000000_chat_presence_locations.sql` | (Aplicada el 19 de diciembre de 2026.) Chat directo entre buddies y chat por randonnée (`conversations`, `messages`, `conversation_reads`, aviso `chat_message`), estado en línea (`user_presence`, `get_presence`) y ubicación exacta para los buddies con botón de ocultar (`social_settings`, `friend_locations`). |
+| `20261221000000_chat_advisor_fixes.sql` | (Aplicada el 19 de diciembre de 2026.) Ajustes tras los avisos de Supabase: las policies del chat usan `(select auth.uid())` para evaluarlo una vez por consulta, índice en `messages.sender_id` y las funciones de trigger dejan de poder llamarse por la API. |
 
 ## Administradores de moderación
 

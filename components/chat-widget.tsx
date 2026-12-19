@@ -127,22 +127,29 @@ export function ChatWidget({ userId, initialUnread }: { userId: string; initialU
   return (
     <>
       {open && (
+        // Velo semitransparente: la app sigue viéndose detrás; tocarlo cierra.
+        <div aria-hidden className="chat-backdrop fixed inset-0 z-[1049]" onClick={() => setOpen(false)} />
+      )}
+      {open && (
         <div
           role="dialog"
           aria-label={t("metaTitle")}
-          className="fixed inset-0 z-[1050] flex flex-col bg-zinc-950 animate-fade-up sm:inset-auto sm:bottom-24 sm:right-4 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-zinc-800 sm:shadow-2xl sm:shadow-black/60"
+          className="chat-glass fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] top-[calc(0.5rem+env(safe-area-inset-top))] z-[1050] flex flex-col rounded-3xl sm:inset-auto sm:bottom-24 sm:right-4 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px]"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-3">
-            <p className="flex items-center gap-2 font-display text-xl uppercase tracking-tight text-white">
-              <ChatIcon className="h-5 w-5 text-amber-400" />
-              {t("metaTitle")}
+          <div className="chat-aurora" aria-hidden />
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+            <p className="flex items-center gap-2.5 font-display text-xl uppercase tracking-tight">
+              <span className="bg-gradient-live flex h-8 w-8 items-center justify-center rounded-full text-zinc-950 shadow-[0_4px_16px_-4px_rgb(249_115_22/0.7)]">
+                <ChatIcon className="h-[18px] w-[18px]" />
+              </span>
+              <span className="text-gradient-brand">{t("metaTitle")}</span>
             </p>
             <div className="flex items-center gap-1">
               <Link
                 href={view.type === "conversation" ? `/chat/${view.id}` : "/chat"}
                 aria-label={t("openFullPage")}
                 title={t("openFullPage")}
-                className="rounded-lg px-2 py-1 text-zinc-400 transition hover:bg-zinc-900 hover:text-amber-400"
+                className="rounded-full px-2.5 py-1 text-zinc-300 transition hover:bg-white/10 hover:text-amber-300"
               >
                 ⤢
               </Link>
@@ -150,14 +157,14 @@ export function ChatWidget({ userId, initialUnread }: { userId: string; initialU
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t("widgetClose")}
-                className="rounded-lg px-2 py-1 text-lg text-zinc-400 transition hover:bg-zinc-900 hover:text-white"
+                className="rounded-full px-2.5 py-1 text-lg text-zinc-300 transition hover:bg-white/10 hover:text-white"
               >
                 ✕
               </button>
             </div>
           </div>
 
-          {openError && <p className="border-b border-zinc-800 px-4 py-2 text-xs text-red-400">{t("openError")}</p>}
+          {openError && <p className="border-b border-white/10 px-4 py-2 text-xs text-red-400">{t("openError")}</p>}
 
           <div className="min-h-0 flex-1">
             {view.type === "inbox" ? (
@@ -186,9 +193,9 @@ export function ChatWidget({ userId, initialUnread }: { userId: string; initialU
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? t("widgetClose") : unread > 0 ? `${t("widgetOpen")} (${unread})` : t("widgetOpen")}
-        className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[1050] h-14 w-14 items-center justify-center rounded-full bg-gradient-brand text-zinc-950 shadow-lg shadow-black/50 transition hover:scale-105 hover:brightness-110 ${
+        className={`chat-launcher bg-gradient-live fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[1050] h-14 w-14 items-center justify-center rounded-full text-zinc-950 transition duration-300 hover:scale-110 active:scale-95 ${
           open ? "hidden sm:flex" : "flex"
-        }`}
+        } ${!open && unread > 0 ? "chat-launcher-alert" : ""}`}
       >
         {open ? <span className="text-xl font-bold">✕</span> : <ChatIcon className="h-7 w-7" />}
         {!open && unread > 0 && (
@@ -306,7 +313,7 @@ function WidgetInbox({
                 <button
                   type="button"
                   onClick={() => onOpenEvent(event.id)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-left transition hover:border-amber-400/50"
+                  className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left transition hover:border-amber-400/40 hover:bg-white/[0.08]"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400/10" aria-hidden>
                     🛼
@@ -328,7 +335,7 @@ function WidgetInbox({
         {withMessages.length === 0 ? (
           <p className="text-sm text-zinc-400">{t("noConversations")}</p>
         ) : (
-          <ul className="divide-y divide-zinc-800 overflow-hidden rounded-xl border border-zinc-800">
+          <ul className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
             {withMessages.map((c) => {
               const name =
                 c.kind === "direct"
@@ -342,7 +349,7 @@ function WidgetInbox({
                   <button
                     type="button"
                     onClick={() => onOpenConversation(c.id)}
-                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-zinc-900"
+                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-white/[0.07]"
                   >
                     {c.kind === "direct" ? (
                       <Avatar username={c.other_username ?? "?"} avatarUrl={c.other_avatar_url} size={38} />
@@ -379,7 +386,7 @@ function WidgetInbox({
 function WidgetBadge({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
-    <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-zinc-950">
+    <span className="bg-gradient-live inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold text-zinc-950">
       {count > 99 ? "99+" : count}
     </span>
   );
