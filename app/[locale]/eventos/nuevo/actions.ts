@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createInvitations } from "@/lib/invitation-actions";
+import { notifyNewEvent } from "@/lib/notify-new-event";
 import {
   buildRule,
   serializeRule,
@@ -201,6 +202,17 @@ export async function createEvent(formData: FormData) {
   if (inviteBuddyIds.length > 0) {
     await createInvitations({ type: "event", targetId: event.id, targetTitle: title, inviteeIds: inviteBuddyIds });
   }
+
+  // Avisa a buddies y miembros del grupo (y, vía trigger, push al móvil).
+  // Los invitados ya recibieron su event_invite: se excluyen.
+  await notifyNewEvent({
+    eventId: event.id,
+    title,
+    startsAt: startsAtDate.toISOString(),
+    organizerId: user.id,
+    groupId: groupId || null,
+    excludeIds: inviteBuddyIds,
+  });
 
   redirect({ href: `/eventos/${event.id}`, locale });
 }

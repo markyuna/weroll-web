@@ -30,11 +30,43 @@ Leaflet · Resend.
    select id from public.profiles where username = 'tu_usuario';
    ```
 
-5. Arranca el servidor de desarrollo:
+5. (Opcional) Notificaciones push en el móvil: ver
+   [App instalable y notificaciones push](#app-instalable-y-notificaciones-push).
+
+6. Arranca el servidor de desarrollo:
 
    ```bash
    npm run dev
    ```
+
+## App instalable y notificaciones push
+
+WeRoll es una PWA: se puede añadir a la pantalla de inicio del móvil y abrir
+como una app (Android: botón "Instalar" del banner; iPhone/iPad: Compartir →
+"Añadir a pantalla de inicio"). Una vez instalada, cada usuario activa los
+avisos push desde el banner o desde `/notificaciones`. Toda fila nueva en
+`notifications` se envía también como push a sus dispositivos, incluidas las
+nuevas "randonnée creada por un buddy o en tu grupo" y "tu buddy está
+patinando ahora" (Roll with me).
+
+Cómo fluye: `insert into notifications` → trigger SQL → `pg_net` hace POST a
+`/api/push/dispatch` → `web-push` envía a cada suscripción (`push_subscriptions`)
+→ `public/sw.js` muestra la notificación y, al tocarla, abre la página y la
+marca como leída.
+
+Para activarlo en un entorno:
+
+1. Genera las claves VAPID una sola vez: `npx web-push generate-vapid-keys`.
+2. En el deploy (y en `.env.local`), define `NEXT_PUBLIC_VAPID_PUBLIC_KEY`,
+   `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` y `PUSH_DISPATCH_SECRET` (ver
+   `.env.local.example`).
+3. Aplica `supabase/migrations/20261219000000_push_notifications.sql` y guarda
+   en Vault la URL del webhook y el mismo secreto (instrucciones en
+   [`supabase/README.md`](supabase/README.md#pendientes-de-aplicar)).
+
+Notas: requiere HTTPS (en local, `next dev --experimental-https` con
+`NEXT_PUBLIC_ENABLE_SW_IN_DEV=1`). En iOS el push solo funciona con la app
+añadida a la pantalla de inicio (iOS 16.4 o posterior).
 
 ## Scripts
 
