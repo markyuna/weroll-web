@@ -513,7 +513,18 @@
     "empty": "You haven't logged any activities yet.",
     "featuredLabel": "Most recent",
     "publicLabel": "Public",
-    "feedLink": "View feed →"
+    "feedLink": "View feed →",
+    "privateLabel": "Private",
+    "statPace": "Pace",
+    "statDuration": "Duration",
+    "statSpeed": "Avg speed",
+    "intensity": {
+      "chill": "Chill",
+      "steady": "Steady",
+      "fast": "Fast",
+      "blazing": "Blazing"
+    },
+    "viewActivity": "View activity"
   },
   "ActivityTracker": {
     "title": "New <amber>activity</amber>",
