@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { GoogleSignInButton, AuthDivider } from "@/components/google-sign-in-button";
 
 export default function RegistroPage() {
   const t = useTranslations("Registro");
@@ -68,6 +69,9 @@ export default function RegistroPage() {
           <Image src="/icon_roll.png" alt="WeRoll" width={426} height={363} className="h-10 w-auto" />
         </h1>
         <p className="text-zinc-400 mb-8">{t("subtitle")}</p>
+
+        <GoogleSignInButton />
+        <AuthDivider />
 
         <form onSubmit={handleSignup} className="space-y-4">
           <div>
