@@ -14,7 +14,8 @@ import { useEffect } from "react";
  * `position: fixed` colgadas del <body>: no toca el árbol de React ni pisa
  * las utilidades `transition`/`hover:*` de cada elemento.
  * Con prefers-reduced-motion solo queda un pulso suave (sin escala).
- * Para excluir un elemento: data-no-press.
+ * Para excluir un elemento: data-no-press. Para que un enlace estirado anime
+ * su tarjeta: data-press-stretched en el enlace y data-press-root en la tarjeta.
  */
 
 const SELECTOR = 'a[href], button, [role="button"], summary, label[for]';
@@ -26,6 +27,20 @@ function isDisabled(el: Element) {
     el.getAttribute("aria-disabled") === "true" ||
     el.closest("[data-no-press]") !== null
   );
+}
+
+/**
+ * Elemento que se anima. Un enlace "estirado" (data-press-stretched, cuyo
+ * ::after cubre una tarjeta entera) anima su tarjeta: el ancestro con
+ * data-press-root.
+ */
+function pressTarget(target: EventTarget | null): HTMLElement | null {
+  const el = (target as Element | null)?.closest<HTMLElement>(SELECTOR);
+  if (!el || isDisabled(el)) return null;
+  if (el.hasAttribute("data-press-stretched")) {
+    return el.closest<HTMLElement>("[data-press-root]") ?? el;
+  }
+  return el;
 }
 
 function pressScale(el: HTMLElement) {
@@ -129,8 +144,8 @@ export function PressFeedback() {
       if (e.button !== 0) return;
       lastPointer = { x: e.clientX, y: e.clientY, t: e.timeStamp };
       if (motion.matches) return;
-      const el = (e.target as Element | null)?.closest<HTMLElement>(SELECTOR);
-      if (!el || isDisabled(el)) return;
+      const el = pressTarget(e.target);
+      if (!el) return;
       release();
       // Parte de la escala actual (p. ej. hover:scale-110) para no dar saltos.
       const current = parseFloat(getComputedStyle(el).scale);
@@ -145,8 +160,8 @@ export function PressFeedback() {
     };
 
     const onClick = (e: MouseEvent) => {
-      const el = (e.target as Element | null)?.closest<HTMLElement>(SELECTOR);
-      if (!el || isDisabled(el)) return;
+      const el = pressTarget(e.target);
+      if (!el) return;
       // Clicks de teclado (Enter/Espacio) llegan con detail 0: pulso centrado.
       const fromPointer = e.detail > 0 && lastPointer && e.timeStamp - lastPointer.t < 1500;
       pulse(el, fromPointer ? lastPointer!.x : null, fromPointer ? lastPointer!.y : null, motion.matches);
