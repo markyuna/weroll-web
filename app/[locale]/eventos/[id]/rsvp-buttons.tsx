@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { leaveEvent } from "./leave-actions";
+import { toast } from "@/lib/toast";
 
 type RsvpStatus = "asistire" | "tal_vez" | "no_asistire";
 
@@ -85,6 +86,8 @@ export function RsvpButtons({
         return;
       }
 
+      toast.success(t(`toast.${next}`));
+
       if (materializeOccurrence) {
         // La instancia ya es un evento real: seguimos allí.
         router.push(`/eventos/${targetEventId}`);
@@ -105,6 +108,7 @@ export function RsvpButtons({
         setError(t("error"));
         return;
       }
+      toast.info(t("toast.left"));
       setStatus(null);
       router.refresh();
     });

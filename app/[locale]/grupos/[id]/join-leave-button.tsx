@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { leaveGroup } from "./actions";
+import { toast } from "@/lib/toast";
 
 export function JoinLeaveButton({
   groupId,
@@ -44,6 +45,7 @@ export function JoinLeaveButton({
           setError(t("membershipError"));
           return;
         }
+        toast.info(t("toastLeft"));
       } else {
         const { error: upsertError } = await supabase
           .from("group_members")
@@ -56,6 +58,7 @@ export function JoinLeaveButton({
           setError(t("membershipError"));
           return;
         }
+        toast.success(t("toastJoined"));
       }
 
       setMember((v) => !v);

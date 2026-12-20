@@ -13,6 +13,7 @@ import { BadgesGrid } from "@/components/badges-grid";
 import { AvatarUploader } from "@/components/avatar-uploader";
 import { ProfileHero, ProfileRideRow, ProfileSectionTitle, ProfileStats } from "@/components/profile-hero";
 import { updateProfile } from "./actions";
+import { EmptyState } from "@/components/empty-state";
 
 const SKILL_LEVELS = ["principiante", "intermedio", "avanzado"] as const;
 
@@ -186,12 +187,17 @@ export default async function PerfilPage({
               ))}
             </ul>
           ) : (
-            <div className="rounded-xl border border-dashed border-zinc-800 px-4 py-6 text-center text-sm text-zinc-500">
-              {t("noRides")}{" "}
-              <Link href="/eventos" className="font-medium text-amber-400 hover:underline">
-                {t("noRidesCta")}
-              </Link>
-            </div>
+            <EmptyState
+              emoji="🗓️"
+              compact
+              cta={
+                <Link href="/eventos" className="btn-premium inline-block rounded-lg px-4 py-2 text-sm">
+                  {t("noRidesCta")}
+                </Link>
+              }
+            >
+              {t("noRides")}
+            </EmptyState>
           )}
         </section>
 

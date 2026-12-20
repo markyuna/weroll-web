@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { sendBuddyRequest, acceptBuddyRequest, declineBuddyRequest } from "@/app/[locale]/buddies/actions";
 import type { BuddyRelationship } from "@/lib/buddy-requests";
+import { toast } from "@/lib/toast";
 
 export function BuddyButton({
   otherUserId,
@@ -31,6 +32,7 @@ export function BuddyButton({
         setError(t("error"));
         return;
       }
+      toast.success(t("toastSent"));
       setRelationship({ state: "sent" });
       router.refresh();
     });
@@ -44,6 +46,7 @@ export function BuddyButton({
         setError(t("error"));
         return;
       }
+      toast.success(t("toastAccepted"));
       setRelationship({ state: "buddies" });
       router.refresh();
     });

@@ -144,7 +144,13 @@
     "loginPromptSuffix": "para confirmar tu asistencia.",
     "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
     "leaveEvent": "Salir del evento",
-    "leaveConfirm": "¿Seguro que quieres salir de este evento? Se avisará a los demás asistentes."
+    "leaveConfirm": "¿Seguro que quieres salir de este evento? Se avisará a los demás asistentes.",
+    "toast": {
+      "asistire": "¡Te apuntas! Nos vemos rodando.",
+      "tal_vez": "Anotado como «tal vez».",
+      "no_asistire": "Anotado: esta vez no vas.",
+      "left": "Has salido de la randonnée."
+    }
   },
   "EventoNuevo": {
     "back": "← Volver a eventos",
@@ -226,7 +232,9 @@
     "accept": "Aceptar solicitud",
     "decline": "Rechazar",
     "buddies": "Buddies ✓",
-    "error": "No se pudo completar la acción. Inténtalo de nuevo."
+    "error": "No se pudo completar la acción. Inténtalo de nuevo.",
+    "toastSent": "Solicitud de buddy enviada.",
+    "toastAccepted": "¡Ya sois buddies!"
   },
   "InviteBuddies": {
     "show": "Invitar buddies",
@@ -472,7 +480,9 @@
     "upcomingCount": "{count, plural, one {# randonnée} other {# randonnées}}",
     "noUpcoming": "Sin randonnées",
     "nextEvent": "Próxima: {date}",
-    "viewGroup": "Ver grupo"
+    "viewGroup": "Ver grupo",
+    "toastJoined": "¡Ya eres miembro del grupo!",
+    "toastLeft": "Has salido del grupo."
   },
   "RouteBuilder": {
     "sectionLabel": "Recorrido (opcional)",
@@ -1058,5 +1068,8 @@
     "activities": "Actividades",
     "pace": "Ritmo medio",
     "badges": "Insignias"
+  },
+  "Toast": {
+    "close": "Cerrar aviso"
   }
 }

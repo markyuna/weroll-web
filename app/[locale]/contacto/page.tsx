@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { submitContactForm, type ContactFormErrors } from "./actions";
-import { Toast } from "@/components/toast";
+import { toast } from "@/lib/toast";
 import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/lib/contact-form";
 
 export default function ContactPage() {
@@ -12,7 +12,6 @@ export default function ContactPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,19 +25,16 @@ export default function ContactPage() {
 
       if (result.success) {
         setSuccess(true);
-        setToast({ message: t("toastSuccess"), type: "success" });
+        toast.success(t("toastSuccess"));
         form.reset();
       } else {
         setErrors(result.errors);
-        setToast({
-          message: result.errors.submit || t("toastError"),
-          type: "error",
-        });
+        toast.error(result.errors.submit || t("toastError"));
       }
     } catch {
       // Fallo de red o del servidor: sin esto el botón se quedaba en
       // "Enviando..." para siempre.
-      setToast({ message: t("toastError"), type: "error" });
+      toast.error(t("toastError"));
     } finally {
       setIsLoading(false);
     }
@@ -203,10 +199,6 @@ export default function ContactPage() {
           </button>
         </form>
       </div>
-
-      {toast && (
-        <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
-      )}
     </div>
   );
 }

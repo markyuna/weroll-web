@@ -8,6 +8,7 @@
 import { useId, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { reportContent, type ReportErrorCode } from "@/lib/moderation-actions";
+import { toast } from "@/lib/toast";
 import { REPORT_DETAILS_MAX, REPORT_REASONS, type ReportReason, type ReportTargetType } from "@/lib/moderation";
 
 export function ReportContentButton({
@@ -58,6 +59,7 @@ export function ReportContentButton({
         setError(result.error);
         return;
       }
+      toast.success(t("thanks"));
       setDone(true);
     });
   }
