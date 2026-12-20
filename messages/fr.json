@@ -333,8 +333,6 @@
     "back": "← Retour aux événements",
     "upcomingTitle": "Prochaines randonnées",
     "noUpcoming": "Aucune randonnée à venir confirmée.",
-    "totalDistanceLabel": "Distance totale",
-    "avgPaceLabel": "Allure moyenne",
     "sendMessage": "Message"
   },
   "SkateType": {
@@ -373,7 +371,10 @@
     "errorSkateStyle": "Style de patinage invalide.",
     "errorSkillLevel": "Niveau invalide.",
     "errorSubmit": "Impossible d'enregistrer ton profil. Réessaie.",
-    "fieldHideFromRankings": "Masquer ma position dans les classements"
+    "fieldHideFromRankings": "Masquer ma position dans les classements",
+    "editTitle": "Modifier le profil",
+    "editSubtitle": "Ton compte : {email}. Toi seul vois cet e-mail.",
+    "viewPublic": "Voir le profil public"
   },
   "NotFound": {
     "message": "Page introuvable.",
@@ -383,7 +384,12 @@
     "level": "Niveau {level}",
     "xpTotal": "{xp} XP",
     "progressToNext": "{current} / {needed} XP pour le niveau suivant",
-    "badgesTitle": "Badges"
+    "badgesTitle": "Badges",
+    "levelShort": "Niv. {level}",
+    "levelWord": "Niveau",
+    "toNextLevel": "Encore {xp} XP pour le niveau {next}",
+    "progressTitle": "Progression",
+    "lockedBadge": "Badge verrouillé :"
   },
   "Retos": {
     "title": "Défi <amber>hebdomadaire</amber>",
@@ -1046,5 +1052,11 @@
     "sharingBuddiesTitle": "{count, plural, =0 {Aucun buddy ne partage} one {# buddy partage sa position} other {# buddies partagent leur position}}",
     "noBuddiesSharing": "Aucun de vos buddies ne partage sa position en ce moment.",
     "showOnMap": "Voir sur la carte"
+  },
+  "ProfileStats": {
+    "distance": "Distance",
+    "activities": "Activités",
+    "pace": "Allure moyenne",
+    "badges": "Badges"
   }
 }

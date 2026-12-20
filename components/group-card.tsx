@@ -7,22 +7,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { GroupCardData, GroupCardExtras } from "@/lib/groups";
 import { getEventDateParts } from "@/lib/events";
+import { bannerThemeFor } from "@/lib/banner-theme";
 import { Avatar } from "./avatar";
-
-/** Paletas del banner: degradado, halo y anillo del escudo. */
-const THEMES = [
-  { banner: "from-amber-500/50 via-orange-600/30 to-rose-700/30", ring: "from-amber-300 to-orange-500", glow: "bg-amber-400/30" },
-  { banner: "from-rose-500/45 via-fuchsia-600/30 to-violet-700/30", ring: "from-rose-300 to-fuchsia-500", glow: "bg-rose-400/30" },
-  { banner: "from-violet-500/45 via-indigo-600/30 to-sky-700/30", ring: "from-violet-300 to-indigo-500", glow: "bg-violet-400/30" },
-  { banner: "from-emerald-500/40 via-teal-600/30 to-cyan-700/30", ring: "from-emerald-300 to-teal-500", glow: "bg-emerald-400/30" },
-  { banner: "from-sky-500/45 via-cyan-600/30 to-blue-700/30", ring: "from-sky-300 to-blue-500", glow: "bg-sky-400/30" },
-] as const;
-
-function themeFor(id: string) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return THEMES[hash % THEMES.length];
-}
 
 function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -35,7 +21,7 @@ export async function GroupCard({ group, extras }: { group: GroupCardData; extra
   const locale = await getLocale();
   const memberCount = group.member_count?.[0]?.count ?? 0;
   const location = [group.city, group.country].filter(Boolean).join(", ");
-  const theme = themeFor(group.id);
+  const theme = bannerThemeFor(group.id);
   const monogram = initials(group.name);
   const members = extras?.members ?? [];
   const upcomingCount = extras?.upcomingCount ?? 0;

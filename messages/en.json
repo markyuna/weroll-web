@@ -333,8 +333,6 @@
     "back": "← Back to events",
     "upcomingTitle": "Upcoming rides",
     "noUpcoming": "No confirmed upcoming rides.",
-    "totalDistanceLabel": "Total distance",
-    "avgPaceLabel": "Average pace",
     "sendMessage": "Message"
   },
   "SkateType": {
@@ -373,7 +371,10 @@
     "errorSkateStyle": "Invalid skating style.",
     "errorSkillLevel": "Invalid level.",
     "errorSubmit": "Couldn't save your profile. Please try again.",
-    "fieldHideFromRankings": "Hide my position in rankings"
+    "fieldHideFromRankings": "Hide my position in rankings",
+    "editTitle": "Edit profile",
+    "editSubtitle": "Your account: {email}. Only you can see this email.",
+    "viewPublic": "View public profile"
   },
   "NotFound": {
     "message": "Page not found.",
@@ -383,7 +384,12 @@
     "level": "Level {level}",
     "xpTotal": "{xp} XP",
     "progressToNext": "{current} / {needed} XP to next level",
-    "badgesTitle": "Badges"
+    "badgesTitle": "Badges",
+    "levelShort": "Lv. {level}",
+    "levelWord": "Level",
+    "toNextLevel": "{xp} XP to level {next}",
+    "progressTitle": "Progress",
+    "lockedBadge": "Locked badge:"
   },
   "Retos": {
     "title": "Weekly <amber>challenge</amber>",
@@ -1046,5 +1052,11 @@
     "sharingBuddiesTitle": "{count, plural, =0 {No buddies sharing} one {# buddy sharing} other {# buddies sharing}}",
     "noBuddiesSharing": "None of your buddies is sharing their location right now.",
     "showOnMap": "Show on map"
+  },
+  "ProfileStats": {
+    "distance": "Distance",
+    "activities": "Activities",
+    "pace": "Avg pace",
+    "badges": "Badges"
   }
 }
