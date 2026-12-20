@@ -12,6 +12,7 @@ import { ProfileHero, ProfileRideRow, ProfileSectionTitle, ProfileStats } from "
 import { BuddyButton } from "@/components/buddy-button";
 import { getBuddyRelationship } from "@/lib/buddy-requests";
 import { ReportContentButton } from "@/components/report-content-button";
+import { EmptyState } from "@/components/empty-state";
 
 export default async function PerfilPublicoPage({
   params,
@@ -165,9 +166,9 @@ export default async function PerfilPublicoPage({
               ))}
             </ul>
           ) : (
-            <p className="rounded-xl border border-dashed border-zinc-800 px-4 py-6 text-center text-sm text-zinc-500">
+            <EmptyState emoji="🗓️" compact>
               {t("noUpcoming")}
-            </p>
+            </EmptyState>
           )}
         </section>
 

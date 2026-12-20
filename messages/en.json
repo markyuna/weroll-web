@@ -144,7 +144,13 @@
     "loginPromptSuffix": "to confirm your attendance.",
     "error": "Couldn't save your response. Please try again.",
     "leaveEvent": "Leave event",
-    "leaveConfirm": "Are you sure you want to leave this event? The other attendees will be notified."
+    "leaveConfirm": "Are you sure you want to leave this event? The other attendees will be notified.",
+    "toast": {
+      "asistire": "You're in! See you on the ride.",
+      "tal_vez": "Marked as “maybe”.",
+      "no_asistire": "Got it: you're skipping this one.",
+      "left": "You left the ride."
+    }
   },
   "EventoNuevo": {
     "back": "← Back to events",
@@ -226,7 +232,9 @@
     "accept": "Accept request",
     "decline": "Decline",
     "buddies": "Buddies ✓",
-    "error": "Couldn't complete the action. Please try again."
+    "error": "Couldn't complete the action. Please try again.",
+    "toastSent": "Buddy request sent.",
+    "toastAccepted": "You're buddies now!"
   },
   "InviteBuddies": {
     "show": "Invite buddies",
@@ -472,7 +480,9 @@
     "upcomingCount": "{count, plural, one {# ride} other {# rides}}",
     "noUpcoming": "No rides yet",
     "nextEvent": "Next: {date}",
-    "viewGroup": "View group"
+    "viewGroup": "View group",
+    "toastJoined": "You joined the group!",
+    "toastLeft": "You left the group."
   },
   "RouteBuilder": {
     "sectionLabel": "Route (optional)",
@@ -1058,5 +1068,8 @@
     "activities": "Activities",
     "pace": "Avg pace",
     "badges": "Badges"
+  },
+  "Toast": {
+    "close": "Dismiss"
   }
 }

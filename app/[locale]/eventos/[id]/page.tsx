@@ -27,6 +27,7 @@ import { ClockIcon, DIFFICULTY_THEME, NEUTRAL_THEME, PinIcon, RouteIcon } from "
 import { ReportContentButton } from "@/components/report-content-button";
 import { canOrganizerEditCheckins, getCheckinWindowState } from "@/lib/checkin";
 import { RsvpButtons } from "./rsvp-buttons";
+import { EmptyState } from "@/components/empty-state";
 
 // OG con el contador de RSVP en el título ("Friday Night Skate — 12 ruedan"):
 // es el número el que hace que el enlace convierta al compartirlo.
@@ -629,9 +630,9 @@ export default async function EventoDetallePage({
               )}
             </ul>
           ) : (
-            <p className="rounded-card border border-dashed border-zinc-800 px-4 py-6 text-center text-sm text-zinc-400">
+            <EmptyState emoji="🛼" compact>
               {t("noAttendees")}
-            </p>
+            </EmptyState>
           )}
         </section>
 

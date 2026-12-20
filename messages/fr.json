@@ -144,7 +144,13 @@
     "loginPromptSuffix": "pour confirmer ta présence.",
     "error": "Impossible d'enregistrer ta réponse. Réessaie.",
     "leaveEvent": "Quitter l'événement",
-    "leaveConfirm": "Tu es sûr de vouloir quitter cet événement ? Les autres participants seront prévenus."
+    "leaveConfirm": "Tu es sûr de vouloir quitter cet événement ? Les autres participants seront prévenus.",
+    "toast": {
+      "asistire": "C'est noté, on se voit à la rando !",
+      "tal_vez": "Noté comme « peut-être ».",
+      "no_asistire": "Noté : tu ne viens pas cette fois.",
+      "left": "Tu as quitté la randonnée."
+    }
   },
   "EventoNuevo": {
     "back": "← Retour aux événements",
@@ -226,7 +232,9 @@
     "accept": "Accepter la demande",
     "decline": "Refuser",
     "buddies": "Buddies ✓",
-    "error": "Impossible de terminer l'action. Réessaie."
+    "error": "Impossible de terminer l'action. Réessaie.",
+    "toastSent": "Demande de buddy envoyée.",
+    "toastAccepted": "Vous êtes buddies !"
   },
   "InviteBuddies": {
     "show": "Inviter des buddies",
@@ -472,7 +480,9 @@
     "upcomingCount": "{count, plural, one {# randonnée} other {# randonnées}}",
     "noUpcoming": "Aucune randonnée",
     "nextEvent": "Prochaine : {date}",
-    "viewGroup": "Voir le groupe"
+    "viewGroup": "Voir le groupe",
+    "toastJoined": "Tu as rejoint le groupe !",
+    "toastLeft": "Tu as quitté le groupe."
   },
   "RouteBuilder": {
     "sectionLabel": "Itinéraire (facultatif)",
@@ -1058,5 +1068,8 @@
     "activities": "Activités",
     "pace": "Allure moyenne",
     "badges": "Badges"
+  },
+  "Toast": {
+    "close": "Fermer"
   }
 }
