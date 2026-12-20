@@ -13,6 +13,15 @@ type RsvpStatus = "asistire" | "tal_vez" | "no_asistire";
 
 const OPTIONS: RsvpStatus[] = ["asistire", "tal_vez", "no_asistire"];
 
+const ICONS: Record<RsvpStatus, string> = { asistire: "✓", tal_vez: "?", no_asistire: "✕" };
+
+/** Estilo de la opción elegida: "Asistiré" es el CTA dorado; el resto, tonos suaves. */
+const ACTIVE_STYLES: Record<RsvpStatus, string> = {
+  asistire: "btn-premium",
+  tal_vez: "border border-amber-400/60 bg-amber-400/15 text-amber-200 shadow-[0_0_24px_-8px_rgb(251_191_36/0.6)]",
+  no_asistire: "border border-zinc-500 bg-zinc-800 text-zinc-100",
+};
+
 export function RsvpButtons({
   eventId,
   userId,
@@ -103,7 +112,7 @@ export function RsvpButtons({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-3 gap-2" role="group">
         {OPTIONS.map((opt) => {
           const active = status === opt;
           return (
@@ -111,14 +120,21 @@ export function RsvpButtons({
               key={opt}
               type="button"
               disabled={pending}
+              aria-pressed={active}
               onClick={() => handleRsvp(opt)}
-              className={
-                active
-                  ? "btn-premium rounded-lg px-4 py-2 disabled:opacity-50"
-                  : "btn-ghost rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 px-4 py-2 hover:border-amber-400 disabled:opacity-50"
-              }
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-3 text-sm font-semibold disabled:opacity-50 ${
+                active ? ACTIVE_STYLES[opt] : "btn-ghost border border-zinc-700 text-zinc-300 hover:border-amber-400 hover:text-amber-300"
+              }`}
             >
-              {t(opt)}
+              <span
+                aria-hidden
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold transition-transform duration-300 ${
+                  active ? "scale-110 bg-zinc-950/15" : "bg-zinc-800/80"
+                }`}
+              >
+                {ICONS[opt]}
+              </span>
+              <span className="truncate">{t(opt)}</span>
             </button>
           );
         })}
@@ -128,7 +144,7 @@ export function RsvpButtons({
           type="button"
           disabled={pending}
           onClick={handleLeave}
-          className="mt-3 text-sm text-red-400 hover:underline disabled:opacity-50"
+          className="mt-3 text-xs text-zinc-500 transition hover:text-red-400 hover:underline disabled:opacity-50"
         >
           {t("leaveEvent")}
         </button>

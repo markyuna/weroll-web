@@ -127,7 +127,9 @@
     "attendeesTitle": "Participants confirmés ({count})",
     "unknownUser": "utilisateur",
     "noAttendees": "Personne n'a encore confirmé. Sois le premier !",
-    "ogAttendeeSuffix": "roulent"
+    "ogAttendeeSuffix": "roulent",
+    "aboutTitle": "À propos de la randonnée",
+    "detailsLabel": "Détails"
   },
   "Rsvp": {
     "asistire": "J'y serai",
