@@ -287,6 +287,7 @@ export default async function EventoDetallePage({
       <div className="relative mx-auto max-w-2xl">
         <Link
           href="/eventos"
+          transitionTypes={["nav-back"]}
           className="btn-ghost inline-flex items-center rounded-full border border-zinc-700 px-3 py-1.5 text-sm font-medium text-zinc-300 hover:border-amber-400 hover:text-amber-300"
         >
           {t("back")}

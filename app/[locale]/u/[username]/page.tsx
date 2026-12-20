@@ -94,7 +94,7 @@ export default async function PerfilPublicoPage({
       </div>
 
       <div className="relative mx-auto max-w-2xl space-y-8">
-        <Link href="/eventos" className="inline-block text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href="/eventos" className="inline-block text-sm text-amber-400 hover:underline">
           {t("back")}
         </Link>
 

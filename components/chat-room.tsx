@@ -256,7 +256,7 @@ export function ChatRoom({
             ←
           </button>
         ) : (
-          <Link href={backHref ?? "/chat"} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-white/10">
+          <Link href={backHref ?? "/chat"} transitionTypes={["nav-back"]} aria-label={t("back")} className="rounded-lg px-2 py-1 text-xl text-amber-400 hover:bg-white/10">
             ←
           </Link>
         )}

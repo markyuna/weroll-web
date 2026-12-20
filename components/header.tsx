@@ -66,7 +66,10 @@ export async function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-zinc-800/70 bg-zinc-950/80 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-50 border-b border-zinc-800/70 bg-zinc-950/80 backdrop-blur-md"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="mx-auto max-w-3xl px-4 h-20 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center shrink-0">
           <Image

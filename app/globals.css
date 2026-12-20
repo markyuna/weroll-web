@@ -1156,3 +1156,119 @@ body[data-intensity="zero"] .empty-glow {
     animation: none;
   }
 }
+
+/* ============================================================
+   Transiciones entre páginas (View Transitions, vía el <ViewTransition>
+   del layout). Tipos:
+   - page-fade: navegación normal. La página saliente se desvanece rápido y
+     la nueva sube 12px con un leve desenfoque que se aclara.
+   - nav-forward / nav-back: pestañas y enlaces "Volver"; deslizamiento
+     horizontal corto con fundido, en la dirección de la navegación.
+   El header y la barra de pestañas quedan fijos (no se deslizan) para que
+   se lea que cambia el contenido, no toda la pantalla.
+   ============================================================ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: 140ms ease-in both vt-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation:
+    260ms var(--ease-out-expo) 90ms both vt-fade-in,
+    420ms var(--ease-out-expo) 90ms both vt-rise;
+}
+
+::view-transition-old(.nav-forward) {
+  --vt-offset: -48px;
+  animation:
+    150ms ease-in both vt-fade-out,
+    380ms var(--ease-out-expo) both vt-slide-out;
+}
+::view-transition-new(.nav-forward) {
+  --vt-offset: 48px;
+  animation:
+    240ms ease-out 110ms both vt-fade-in,
+    420ms var(--ease-out-expo) both vt-slide-in;
+}
+::view-transition-old(.nav-back) {
+  --vt-offset: 48px;
+  animation:
+    150ms ease-in both vt-fade-out,
+    380ms var(--ease-out-expo) both vt-slide-out;
+}
+::view-transition-new(.nav-back) {
+  --vt-offset: -48px;
+  animation:
+    240ms ease-out 110ms both vt-fade-in,
+    420ms var(--ease-out-expo) both vt-slide-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 12px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes vt-slide-in {
+  from {
+    translate: var(--vt-offset) 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes vt-slide-out {
+  to {
+    translate: var(--vt-offset) 0;
+  }
+}
+
+/* Anclas: header y barra de pestañas no se mueven durante la transición. */
+::view-transition-group(site-header),
+::view-transition-group(tab-bar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(tab-bar) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(tab-bar) {
+  animation: none;
+}
+
+/* Intensidad "zero" y reduced motion: cambio instantáneo, sin movimiento. */
+:root:has(body[data-intensity="zero"])::view-transition-old(*),
+:root:has(body[data-intensity="zero"])::view-transition-new(*),
+:root:has(body[data-intensity="zero"])::view-transition-group(*) {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

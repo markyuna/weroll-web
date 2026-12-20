@@ -79,7 +79,7 @@ export default async function EditarEventoPage({
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
       <div className="mx-auto max-w-lg">
-        <Link href={`/eventos/${id}`} className="text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href={`/eventos/${id}`} className="text-sm text-amber-400 hover:underline">
           {tEdit("back")}
         </Link>
 
