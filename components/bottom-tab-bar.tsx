@@ -33,19 +33,33 @@ export function BottomTabBar({
 
   const rideActive = isActive(pathname, "/actividades");
 
+  // Dirección del deslizamiento: hacia la izquierda si vas a una pestaña a la
+  // derecha de la actual, y al revés (ver .nav-forward/.nav-back).
+  const order = signedIn
+    ? ["/", "/eventos", "/actividades", "/spots", "/perfil"]
+    : ["/", "/eventos", "/spots", "/grupos", "/login"];
+  const current = order.findIndex((href) => isActive(pathname, href) || (href === "/login" && isActive(pathname, "/registro")));
+  const typesFor = (href: string): string[] => {
+    const target = order.indexOf(href);
+    if (current < 0 || target < 0 || target === current) return ["page"];
+    return [target > current ? "nav-forward" : "nav-back"];
+  };
+
   return (
     <nav
       aria-label={t("tabsLabel")}
       className="tabbar fixed inset-x-0 bottom-0 z-40 md:hidden"
+      style={{ viewTransitionName: "tab-bar" }}
     >
       <ul className="mx-auto grid h-16 max-w-md grid-cols-5 items-stretch px-1">
-        <Tab href="/" label={t("home")} active={isActive(pathname, "/")} Icon={HomeIcon} />
-        <Tab href="/eventos" label={t("eventos")} active={isActive(pathname, "/eventos")} Icon={CalendarIcon} />
+        <Tab href="/" types={typesFor("/")} label={t("home")} active={isActive(pathname, "/")} Icon={HomeIcon} />
+        <Tab href="/eventos" types={typesFor("/eventos")} label={t("eventos")} active={isActive(pathname, "/eventos")} Icon={CalendarIcon} />
 
         {signedIn ? (
           <li className="flex justify-center">
             <Link
               href="/actividades/nueva"
+              transitionTypes={typesFor("/actividades")}
               aria-current={rideActive ? "page" : undefined}
               className="group/ride flex flex-col items-center justify-end gap-0.5 pb-1.5"
             >
@@ -66,13 +80,14 @@ export function BottomTabBar({
             </Link>
           </li>
         ) : (
-          <Tab href="/spots" label={t("spots")} active={isActive(pathname, "/spots")} Icon={PinIcon} />
+          <Tab href="/spots" types={typesFor("/spots")} label={t("spots")} active={isActive(pathname, "/spots")} Icon={PinIcon} />
         )}
 
         {signedIn ? (
           <>
-            <Tab href="/spots" label={t("spots")} active={isActive(pathname, "/spots")} Icon={PinIcon} />
+            <Tab href="/spots" types={typesFor("/spots")} label={t("spots")} active={isActive(pathname, "/spots")} Icon={PinIcon} />
             <ProfileTab
+              types={typesFor("/perfil")}
               label={t("profileTab")}
               active={isActive(pathname, "/perfil")}
               username={username}
@@ -81,9 +96,10 @@ export function BottomTabBar({
           </>
         ) : (
           <>
-            <Tab href="/grupos" label={t("grupos")} active={isActive(pathname, "/grupos")} Icon={GroupIcon} />
+            <Tab href="/grupos" types={typesFor("/grupos")} label={t("grupos")} active={isActive(pathname, "/grupos")} Icon={GroupIcon} />
             <Tab
               href="/login"
+              types={typesFor("/login")}
               label={t("loginTab")}
               active={isActive(pathname, "/login") || isActive(pathname, "/registro")}
               Icon={UserIcon}
@@ -97,11 +113,13 @@ export function BottomTabBar({
 
 function Tab({
   href,
+  types,
   label,
   active,
   Icon,
 }: {
   href: string;
+  types: string[];
   label: string;
   active: boolean;
   Icon: (props: IconProps) => React.ReactNode;
@@ -110,6 +128,7 @@ function Tab({
     <li className="flex">
       <Link
         href={href}
+        transitionTypes={types}
         aria-current={active ? "page" : undefined}
         className={`tabbar-tab group/tab relative flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-300 ${
           active ? "text-amber-300" : "text-zinc-400 hover:text-zinc-100"
@@ -137,11 +156,13 @@ function Tab({
 }
 
 function ProfileTab({
+  types,
   label,
   active,
   username,
   avatarUrl,
 }: {
+  types: string[];
   label: string;
   active: boolean;
   username: string | null;
@@ -151,6 +172,7 @@ function ProfileTab({
     <li className="flex">
       <Link
         href="/perfil"
+        transitionTypes={types}
         aria-current={active ? "page" : undefined}
         className={`tabbar-tab relative flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-300 ${
           active ? "text-amber-300" : "text-zinc-400 hover:text-zinc-100"

@@ -109,7 +109,7 @@ export default async function EventCheckinPage({
         <div className="mt-10 rounded-card border border-zinc-800 bg-zinc-900/60 p-6">{body}</div>
         {!myAttendance?.checked_in && (
           <p className="mt-6 text-center">
-            <Link href={`/eventos/${event.id}`} className="text-sm text-zinc-400 hover:text-amber-400 transition">
+            <Link transitionTypes={["nav-back"]} href={`/eventos/${event.id}`} className="text-sm text-zinc-400 hover:text-amber-400 transition">
               {t("backToEvent")}
             </Link>
           </p>

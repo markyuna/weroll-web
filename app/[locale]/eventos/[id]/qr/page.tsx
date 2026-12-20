@@ -62,7 +62,7 @@ export default async function EventQrPage({ params }: { params: Promise<{ id: st
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-12">
       <div className="mx-auto max-w-md">
-        <Link href={`/eventos/${event.id}`} className="text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href={`/eventos/${event.id}`} className="text-sm text-amber-400 hover:underline">
           {t("backToEvent")}
         </Link>
         <h1 className="mt-4 font-display text-3xl sm:text-4xl uppercase leading-[0.95] text-white tracking-tight">

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
@@ -92,7 +93,16 @@ export default async function LocaleLayout({
           <PressFeedback />
           <Toaster />
           <Header />
-          <div className="flex-1">{children}</div>
+          {/* Transiciones entre páginas: el layout persiste, así que se anima
+              la actualización de su contenido según el tipo de navegación
+              (Link marca "page" por defecto; atrás/adelante, "nav-back"/
+              "nav-forward"). Sin tipo (router.refresh, acciones) no se anima. */}
+          <ViewTransition
+            update={{ page: "page-fade", "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+            default="none"
+          >
+            <div className="flex-1">{children}</div>
+          </ViewTransition>
           <Footer />
           {/* Hueco para que la barra de pestañas fija (móvil) no tape el final. */}
           <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0 bg-black md:hidden" />

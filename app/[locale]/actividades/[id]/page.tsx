@@ -71,7 +71,7 @@ export default async function ActividadDetallePage({
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
       <div className="mx-auto max-w-2xl">
-        <Link href="/actividades" className="text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href="/actividades" className="text-sm text-amber-400 hover:underline">
           {t("back")}
         </Link>
 

@@ -77,7 +77,7 @@ export default async function GrupoDetallePage({
       </div>
 
       <div className="relative mx-auto max-w-lg">
-        <Link href="/grupos" className="text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href="/grupos" className="text-sm text-amber-400 hover:underline">
           {t("back")}
         </Link>
 

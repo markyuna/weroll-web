@@ -45,7 +45,7 @@ export default async function FriendsMapPage() {
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16">
       <div className="mx-auto max-w-3xl">
-        <Link href="/buddies?tab=mis-buddies" className="text-sm text-amber-400 hover:underline">
+        <Link transitionTypes={["nav-back"]} href="/buddies?tab=mis-buddies" className="text-sm text-amber-400 hover:underline">
           {t("backToBuddies")}
         </Link>
         <PageHeader className="mt-4" title={t.rich("mapTitle", { amber: AmberChunk })} subtitle={t("mapSubtitle")} />
