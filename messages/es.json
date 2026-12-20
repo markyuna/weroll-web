@@ -127,7 +127,9 @@
     "attendeesTitle": "Asistentes confirmados ({count})",
     "unknownUser": "usuario",
     "noAttendees": "Aún nadie ha confirmado. ¡Sé el primero!",
-    "ogAttendeeSuffix": "ruedan"
+    "ogAttendeeSuffix": "ruedan",
+    "aboutTitle": "Sobre la randonnée",
+    "detailsLabel": "Detalles"
   },
   "Rsvp": {
     "asistire": "Asistiré",

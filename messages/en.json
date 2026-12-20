@@ -127,7 +127,9 @@
     "attendeesTitle": "Confirmed attendees ({count})",
     "unknownUser": "user",
     "noAttendees": "No one has confirmed yet. Be the first!",
-    "ogAttendeeSuffix": "rolling"
+    "ogAttendeeSuffix": "rolling",
+    "aboutTitle": "About this ride",
+    "detailsLabel": "Details"
   },
   "Rsvp": {
     "asistire": "Going",

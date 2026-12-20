@@ -11,7 +11,7 @@ import { getEventDateParts, type AttendeeAvatar, type EventCardData } from "@/li
 import { Avatar } from "./avatar";
 
 /** Color de acento por dificultad: halo, chip y barras de nivel. */
-const DIFFICULTY_THEME: Record<string, { level: number; chip: string; bar: string; glow: string }> = {
+export const DIFFICULTY_THEME: Record<string, { level: number; chip: string; bar: string; glow: string }> = {
   principiante: {
     level: 1,
     chip: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
@@ -31,7 +31,7 @@ const DIFFICULTY_THEME: Record<string, { level: number; chip: string; bar: strin
     glow: "from-rose-400/20",
   },
 };
-const NEUTRAL_THEME = { level: 0, chip: "border-zinc-700 bg-zinc-800/60 text-zinc-300", bar: "bg-zinc-500", glow: "from-amber-400/10" };
+export const NEUTRAL_THEME = { level: 0, chip: "border-zinc-700 bg-zinc-800/60 text-zinc-300", bar: "bg-zinc-500", glow: "from-amber-400/10" };
 
 /** Muesca del ticket: círculo del color del fondo de página que "corta" el borde. */
 function Notch({ position }: { position: "top" | "bottom" }) {
@@ -255,7 +255,7 @@ export async function EventCard({
   );
 }
 
-function ClockIcon() {
+export function ClockIcon() {
   return (
     <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3 text-amber-400" fill="none" stroke="currentColor" strokeWidth="1.8">
       <circle cx="8" cy="8" r="6.25" />
@@ -264,7 +264,7 @@ function ClockIcon() {
   );
 }
 
-function PinIcon() {
+export function PinIcon() {
   return (
     <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3 shrink-0 text-amber-400" fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M8 14.25s4.75-4.1 4.75-7.6a4.75 4.75 0 1 0-9.5 0c0 3.5 4.75 7.6 4.75 7.6Z" strokeLinejoin="round" />
@@ -273,7 +273,7 @@ function PinIcon() {
   );
 }
 
-function RouteIcon() {
+export function RouteIcon() {
   return (
     <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 text-amber-400" fill="none" stroke="currentColor" strokeWidth="1.8">
       <circle cx="3.5" cy="12.5" r="1.75" />
