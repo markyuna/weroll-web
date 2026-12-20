@@ -150,6 +150,11 @@ export function formatDistance(km: number | null): string {
   return km != null ? `${km.toFixed(2)} km` : "—";
 }
 
+/** Kilómetros sin unidad para cifras grandes: 1 decimal por debajo de 100. */
+export function formatKm(km: number): string {
+  return km >= 100 ? Math.round(km).toString() : km.toFixed(1);
+}
+
 export function formatPace(minPerKm: number | null): string {
   if (minPerKm == null || !Number.isFinite(minPerKm)) return "—";
   const minutes = Math.floor(minPerKm);
@@ -249,6 +254,8 @@ export async function getActivityRecords(
 
 export type ProfileActivityStats = {
   totalDistanceKm: number;
+  /** Actividades con distancia registrada. */
+  activityCount: number;
   avgPaceMinKm: number | null;
 };
 
@@ -275,5 +282,5 @@ export async function getProfileActivityStats(
   const avgPaceMinKm =
     paceRows.length > 0 ? paceRows.reduce((sum, r) => sum + r.avg_pace_min_km, 0) / paceRows.length : null;
 
-  return { totalDistanceKm, avgPaceMinKm };
+  return { totalDistanceKm, activityCount: rows.length, avgPaceMinKm };
 }

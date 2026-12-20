@@ -63,7 +63,7 @@ export function BuddyButton({
   }
 
   return (
-    <div className="mt-4">
+    <div>
       {relationship.state === "none" && (
         <button
           type="button"

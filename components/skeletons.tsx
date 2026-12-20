@@ -247,3 +247,49 @@ export function FormSkeleton({ fields = 5 }: { fields?: number }) {
     </>
   );
 }
+
+/** Perfil (/perfil y /u/[username]): cabecera con banner, estadísticas, XP e insignias. */
+export function ProfileSkeleton() {
+  return (
+    <div className="space-y-8">
+      <div className={FRAME}>
+        <div className="h-32 border-b border-zinc-800 bg-zinc-900/60 sm:h-40" />
+        <div className="px-5 pb-6 sm:px-6">
+          <Bone className="-mt-14 h-[106px] w-[106px] rounded-full ring-4 ring-zinc-950" />
+          <Bone className="mt-4 h-10 w-64 max-w-[80%] rounded-lg" />
+          <Bone className="mt-2 h-4 w-28 rounded" />
+          <div className="mt-4 flex gap-2">
+            <Bone className="h-7 w-28 rounded-full" />
+            <Bone className="h-7 w-20 rounded-full" />
+            <Bone className="h-7 w-24 rounded-full" />
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-zinc-800 bg-zinc-800 sm:grid-cols-4">
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="bg-zinc-900/95 px-4 py-4">
+            <Bone className="h-3 w-16 rounded" />
+            <Bone className="mt-2 h-7 w-14 rounded-lg" />
+          </div>
+        ))}
+      </div>
+      <div className={`${FRAME} flex items-center gap-5 p-5`}>
+        <Bone className="h-20 w-20 shrink-0 rounded-full" />
+        <div className="flex-1">
+          <Bone className="h-6 w-28 rounded-lg" />
+          <Bone className="mt-3 h-2.5 w-full rounded-full" />
+          <Bone className="mt-2 h-3 w-40 rounded" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className={`${FRAME} flex flex-col items-center px-3 py-4`}>
+            <Bone className="h-12 w-12 rounded-full" />
+            <Bone className="mt-2 h-4 w-20 rounded" />
+            <Bone className="mt-1.5 h-3 w-24 rounded" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
