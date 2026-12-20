@@ -134,7 +134,7 @@ export function ChatWidget({ userId, initialUnread }: { userId: string; initialU
         <div
           role="dialog"
           aria-label={t("metaTitle")}
-          className="chat-glass fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] top-[calc(0.5rem+env(safe-area-inset-top))] z-[1050] flex flex-col rounded-3xl sm:inset-auto sm:bottom-24 sm:right-4 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px]"
+          className="chat-glass fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] top-[calc(0.5rem+env(safe-area-inset-top))] z-[1050] flex flex-col rounded-3xl sm:inset-auto sm:bottom-[calc(10rem+env(safe-area-inset-bottom))] sm:right-4 sm:h-[min(640px,calc(100dvh-13rem))] sm:w-[400px] md:bottom-24 md:h-[min(640px,calc(100dvh-8rem))]"
         >
           <div className="chat-aurora" aria-hidden />
           <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
@@ -193,7 +193,7 @@ export function ChatWidget({ userId, initialUnread }: { userId: string; initialU
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? t("widgetClose") : unread > 0 ? `${t("widgetOpen")} (${unread})` : t("widgetOpen")}
-        className={`chat-launcher bg-gradient-live fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[1050] h-14 w-14 items-center justify-center rounded-full text-zinc-950 transition duration-300 hover:scale-110 active:scale-95 ${
+        className={`chat-launcher bg-gradient-live fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-[1050] md:bottom-4 h-14 w-14 items-center justify-center rounded-full text-zinc-950 transition duration-300 hover:scale-110 active:scale-95 ${
           open ? "hidden sm:flex" : "flex"
         } ${!open && unread > 0 ? "chat-launcher-alert" : ""}`}
       >

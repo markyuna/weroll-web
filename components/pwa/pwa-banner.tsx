@@ -137,7 +137,7 @@ export function PwaBanner({ userId, unreadCount }: { userId: string | null; unre
       role="dialog"
       aria-live="polite"
       aria-label={mode === "enable-push" ? t("pushTitle") : t("installTitle")}
-      className="fixed inset-x-3 bottom-3 z-[1060] mx-auto max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 shadow-xl shadow-black/50 backdrop-blur-md animate-fade-up"
+      className="fixed inset-x-3 bottom-[4.75rem] z-[1060] md:bottom-3 mx-auto max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 shadow-xl shadow-black/50 backdrop-blur-md animate-fade-up"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="flex items-start gap-3">
