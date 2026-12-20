@@ -86,7 +86,7 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <label htmlFor="name" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="name" className="field-label">
               {t("fieldName")} *
             </label>
             <input
@@ -94,17 +94,16 @@ export default function ContactPage() {
               id="name"
               name="name"
               maxLength={CONTACT_LIMITS.name}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
-                errors.name ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.name ? true : undefined}
+              className="field w-full px-4 py-3"
               placeholder={t("fieldNamePlaceholder")}
               required
             />
-            {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+            {errors.name && <p className="field-error-text">{errors.name}</p>}
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="email" className="field-label">
               {t("fieldEmail")} *
             </label>
             <input
@@ -112,17 +111,16 @@ export default function ContactPage() {
               id="email"
               name="email"
               maxLength={CONTACT_LIMITS.email}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
-                errors.email ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.email ? true : undefined}
+              className="field w-full px-4 py-3"
               placeholder={t("fieldEmailPlaceholder")}
               required
             />
-            {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+            {errors.email && <p className="field-error-text">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="phone" className="field-label">
               {t("fieldPhone")}
             </label>
             <input
@@ -130,16 +128,15 @@ export default function ContactPage() {
               id="phone"
               name="phone"
               maxLength={CONTACT_LIMITS.phone}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
-                errors.phone ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.phone ? true : undefined}
+              className="field w-full px-4 py-3"
               placeholder={t("fieldPhonePlaceholder")}
             />
-            {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
+            {errors.phone && <p className="field-error-text">{errors.phone}</p>}
           </div>
 
           <div>
-            <label htmlFor="weroll_nickname" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="weroll_nickname" className="field-label">
               {t("fieldNickname")} *
             </label>
             <input
@@ -147,19 +144,18 @@ export default function ContactPage() {
               id="weroll_nickname"
               name="weroll_nickname"
               maxLength={CONTACT_LIMITS.weroll_nickname}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
-                errors.weroll_nickname ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.weroll_nickname ? true : undefined}
+              className="field w-full px-4 py-3"
               placeholder={t("fieldNicknamePlaceholder")}
               required
             />
             {errors.weroll_nickname && (
-              <p className="text-red-500 text-sm mt-1">{errors.weroll_nickname}</p>
+              <p className="field-error-text">{errors.weroll_nickname}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="subject" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="subject" className="field-label">
               {t("fieldSubject")} *
             </label>
             <input
@@ -167,17 +163,16 @@ export default function ContactPage() {
               id="subject"
               name="subject"
               maxLength={CONTACT_LIMITS.subject}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition ${
-                errors.subject ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.subject ? true : undefined}
+              className="field w-full px-4 py-3"
               placeholder={t("fieldSubjectPlaceholder")}
               required
             />
-            {errors.subject && <p className="text-red-500 text-sm mt-1">{errors.subject}</p>}
+            {errors.subject && <p className="field-error-text">{errors.subject}</p>}
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-sm font-bold text-white mb-2">
+            <label htmlFor="message" className="field-label">
               {t("fieldMessage")} *
             </label>
             <textarea
@@ -185,13 +180,12 @@ export default function ContactPage() {
               name="message"
               maxLength={CONTACT_LIMITS.message}
               rows={6}
-              className={`w-full bg-zinc-900 border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition resize-none ${
-                errors.message ? "border-red-500" : "border-zinc-800"
-              }`}
+              aria-invalid={errors.message ? true : undefined}
+              className="field w-full px-4 py-3 resize-none"
               placeholder={t("fieldMessagePlaceholder")}
               required
             />
-            {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
+            {errors.message && <p className="field-error-text">{errors.message}</p>}
           </div>
 
           {errors.submit && (

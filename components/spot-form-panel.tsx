@@ -46,14 +46,14 @@ export function SpotFormPanel({
       </div>
 
       {draft.error && (
-        <p className="text-sm text-red-400 mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2">
+        <p className="form-alert mb-4">
           {draft.error}
         </p>
       )}
 
       <div className="space-y-4">
         <div>
-          <label htmlFor="draft-name" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="draft-name" className="field-label">
             {t("fieldName")}
           </label>
           <input
@@ -61,12 +61,12 @@ export function SpotFormPanel({
             type="text"
             value={draft.name}
             onChange={(e) => onChange({ name: e.target.value })}
-            className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field w-full"
           />
         </div>
 
         <div>
-          <label htmlFor="draft-description" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="draft-description" className="field-label">
             {t("fieldDescription")}
           </label>
           <textarea
@@ -74,13 +74,13 @@ export function SpotFormPanel({
             rows={3}
             value={draft.description}
             onChange={(e) => onChange({ description: e.target.value })}
-            className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field w-full"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="draft-city" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="draft-city" className="field-label">
               {t("fieldCity")} {draft.geocoding && <span className="text-zinc-500">{t("searching")}</span>}
             </label>
             <input
@@ -88,11 +88,11 @@ export function SpotFormPanel({
               type="text"
               value={draft.city}
               onChange={(e) => onChange({ city: e.target.value })}
-              className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
           <div>
-            <label htmlFor="draft-country" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="draft-country" className="field-label">
               {t("fieldCountry")} {draft.geocoding && <span className="text-zinc-500">{t("searching")}</span>}
             </label>
             <input
@@ -100,7 +100,7 @@ export function SpotFormPanel({
               type="text"
               value={draft.country}
               onChange={(e) => onChange({ country: e.target.value })}
-              className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
         </div>
@@ -108,14 +108,14 @@ export function SpotFormPanel({
         <p className="text-xs text-zinc-500 -mt-2">{t("geocodeHint")}</p>
 
         <div>
-          <label htmlFor="draft-type" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="draft-type" className="field-label">
             {t("fieldType")}
           </label>
           <select
             id="draft-type"
             value={draft.spot_type}
             onChange={(e) => onChange({ spot_type: e.target.value as SpotType })}
-            className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field w-full"
           >
             {SPOT_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -126,7 +126,7 @@ export function SpotFormPanel({
         </div>
 
         <div>
-          <p className="block text-sm text-zinc-300 mb-1">{t("fieldQuality")}</p>
+          <p className="field-label">{t("fieldQuality")}</p>
           <StarPicker
             value={draft.surface_quality}
             onChange={(next) => onChange({ surface_quality: next })}

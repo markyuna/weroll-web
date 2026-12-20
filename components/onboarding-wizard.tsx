@@ -150,7 +150,7 @@ export function OnboardingWizard({
           </h1>
           <p className="text-zinc-400 mb-6">{t("step1Subtitle")}</p>
 
-          <label htmlFor="onboarding-city" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="onboarding-city" className="field-label">
             {t("cityLabel")}
           </label>
           <input
@@ -160,7 +160,7 @@ export function OnboardingWizard({
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder={t("cityPlaceholder")}
-            className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field w-full"
           />
           <datalist id="onboarding-city-suggestions">
             {citySuggestions.map((c) => (
@@ -168,7 +168,7 @@ export function OnboardingWizard({
             ))}
           </datalist>
 
-          {error && <p className="text-sm text-red-400 mt-3">{error}</p>}
+          {error && <p role="alert" className="form-alert mt-3">{error}</p>}
 
           <div className="flex items-center justify-between mt-8">
             <button
@@ -233,7 +233,7 @@ export function OnboardingWizard({
             ))}
           </div>
 
-          {error && <p className="text-sm text-red-400 mt-3">{error}</p>}
+          {error && <p role="alert" className="form-alert mt-3">{error}</p>}
 
           <div className="flex items-center justify-between mt-8">
             <button

@@ -63,14 +63,14 @@ export default async function NuevoEventoPage({
         <p className="text-zinc-400 mb-8">{t("subtitle")}</p>
 
         {error && (
-          <p className="text-sm text-red-400 mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2">
+          <p className="form-alert mb-4">
             {error}
           </p>
         )}
 
         <form action={createEvent} className="space-y-4">
           <div>
-            <label htmlFor="title" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="title" className="field-label">
               {t("fieldTitle")}
             </label>
             <input
@@ -79,12 +79,12 @@ export default async function NuevoEventoPage({
               type="text"
               required
               defaultValue={field("title")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="description" className="field-label">
               {t("fieldDescription")}
             </label>
             <textarea
@@ -93,7 +93,7 @@ export default async function NuevoEventoPage({
               required
               rows={4}
               defaultValue={field("description")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
@@ -110,14 +110,14 @@ export default async function NuevoEventoPage({
           )}
 
           <div>
-            <label htmlFor="spot_id" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="spot_id" className="field-label">
               {t("fieldSpot")}
             </label>
             <select
               id="spot_id"
               name="spot_id"
               defaultValue={field("spot_id")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             >
               <option value="">{t("fieldSpotPlaceholder")}</option>
               {spots?.map((spot) => (
@@ -138,14 +138,14 @@ export default async function NuevoEventoPage({
 
           {myGroups && myGroups.length > 0 && (
             <div>
-              <label htmlFor="group_id" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="group_id" className="field-label">
                 {t("fieldGroup")}
               </label>
               <select
                 id="group_id"
                 name="group_id"
                 defaultValue={field("group_id")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               >
                 <option value="">{t("fieldGroupNone")}</option>
                 {myGroups.map(
@@ -169,7 +169,7 @@ export default async function NuevoEventoPage({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="distance_km" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="distance_km" className="field-label">
                 {t("fieldDistance")}
               </label>
               <input
@@ -180,12 +180,12 @@ export default async function NuevoEventoPage({
                 step="0.01"
                 placeholder={t("fieldDistancePlaceholder")}
                 defaultValue={field("distance_km")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
 
             <div>
-              <label htmlFor="max_participants" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="max_participants" className="field-label">
                 {t("fieldMaxParticipants")}
               </label>
               <input
@@ -196,13 +196,13 @@ export default async function NuevoEventoPage({
                 step="1"
                 placeholder={t("fieldMaxParticipantsPlaceholder")}
                 defaultValue={field("max_participants")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="difficulty" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="difficulty" className="field-label">
               {t("fieldDifficulty")}
             </label>
             <select
@@ -210,7 +210,7 @@ export default async function NuevoEventoPage({
               name="difficulty"
               required
               defaultValue={field("difficulty")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             >
               <option value="" disabled>
                 {t("fieldDifficultyPlaceholder")}

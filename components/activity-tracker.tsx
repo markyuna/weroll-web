@@ -115,7 +115,7 @@ export function ActivityTracker({ spots }: { spots: SpotOption[] }) {
   }
 
   const inputClass =
-    "w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400";
+    "field w-full";
 
   return (
     <form ref={formRef} action={createActivity} className="space-y-5">
@@ -123,7 +123,7 @@ export function ActivityTracker({ spots }: { spots: SpotOption[] }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="skate_type" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="skate_type" className="field-label">
             {t("skateTypeLabel")}
           </label>
           <select id="skate_type" name="skate_type" defaultValue="inline" className={inputClass}>
@@ -136,7 +136,7 @@ export function ActivityTracker({ spots }: { spots: SpotOption[] }) {
         </div>
 
         <div>
-          <label htmlFor="visibility" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="visibility" className="field-label">
             {t("visibilityLabel")}
           </label>
           <select id="visibility" name="visibility" defaultValue="private" className={inputClass}>
@@ -147,7 +147,7 @@ export function ActivityTracker({ spots }: { spots: SpotOption[] }) {
 
         {spots.length > 0 && (
           <div className="sm:col-span-2">
-            <label htmlFor="spot_id" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="spot_id" className="field-label">
               {t("spotLabel")}
             </label>
             <select id="spot_id" name="spot_id" className={inputClass}>

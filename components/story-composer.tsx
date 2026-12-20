@@ -147,7 +147,7 @@ export function StoryComposer({ eventId, userId }: { eventId: string; userId: st
             value={instagramUrl}
             onChange={(e) => setInstagramUrl(e.target.value)}
             placeholder={t("instagramPlaceholder")}
-            className="min-w-0 flex-1 rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field min-w-0 flex-1 text-sm"
           />
           <button
             type="button"

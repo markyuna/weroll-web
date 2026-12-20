@@ -91,14 +91,14 @@ export default async function EditarEventoPage({
         <p className="text-zinc-400 mb-8">{tEdit("subtitle")}</p>
 
         {error && (
-          <p className="text-sm text-red-400 mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2">
+          <p className="form-alert mb-4">
             {error}
           </p>
         )}
 
         <form action={updateEvent.bind(null, id)} className="space-y-4">
           <div>
-            <label htmlFor="title" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="title" className="field-label">
               {t("fieldTitle")}
             </label>
             <input
@@ -107,12 +107,12 @@ export default async function EditarEventoPage({
               type="text"
               required
               defaultValue={field("title", event.title)}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="description" className="field-label">
               {t("fieldDescription")}
             </label>
             <textarea
@@ -121,19 +121,19 @@ export default async function EditarEventoPage({
               required
               rows={4}
               defaultValue={field("description", event.description ?? "")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="spot_id" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="spot_id" className="field-label">
               {t("fieldSpot")}
             </label>
             <select
               id="spot_id"
               name="spot_id"
               defaultValue={field("spot_id", event.spot_id ?? "")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             >
               <option value="">{t("fieldSpotPlaceholder")}</option>
               {spots?.map((spot) => (
@@ -157,7 +157,7 @@ export default async function EditarEventoPage({
           </div>
 
           <div>
-            <label htmlFor="starts_at" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="starts_at" className="field-label">
               {t("fieldStartsAt")}
             </label>
             <input
@@ -166,13 +166,13 @@ export default async function EditarEventoPage({
               type="datetime-local"
               required
               defaultValue={field("starts_at", toLocalInputValue(event.starts_at))}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="distance_km" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="distance_km" className="field-label">
                 {t("fieldDistance")}
               </label>
               <input
@@ -183,12 +183,12 @@ export default async function EditarEventoPage({
                 step="0.01"
                 placeholder={t("fieldDistancePlaceholder")}
                 defaultValue={field("distance_km", event.distance_km != null ? String(event.distance_km) : "")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
 
             <div>
-              <label htmlFor="max_participants" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="max_participants" className="field-label">
                 {t("fieldMaxParticipants")}
               </label>
               <input
@@ -202,13 +202,13 @@ export default async function EditarEventoPage({
                   "max_participants",
                   event.max_participants != null ? String(event.max_participants) : ""
                 )}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="difficulty" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="difficulty" className="field-label">
               {t("fieldDifficulty")}
             </label>
             <select
@@ -216,7 +216,7 @@ export default async function EditarEventoPage({
               name="difficulty"
               required
               defaultValue={field("difficulty", event.difficulty ?? "")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             >
               <option value="" disabled>
                 {t("fieldDifficultyPlaceholder")}

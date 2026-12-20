@@ -82,7 +82,7 @@ export function ReportButton({ spotId, userId }: { spotId: string; userId: strin
         onChange={(e) => setComment(e.target.value)}
         placeholder={t("commentPlaceholder")}
         rows={2}
-        className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-xs text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+        className="field w-full rounded-lg px-2.5 py-1.5 text-xs"
       />
       {error && <p className="text-xs text-red-400">{error}</p>}
       <button

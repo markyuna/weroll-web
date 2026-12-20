@@ -44,14 +44,14 @@ export default async function NuevoGrupoPage({
         <p className="text-zinc-400 mb-8">{t("subtitle")}</p>
 
         {error && (
-          <p className="text-sm text-red-400 mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2">
+          <p className="form-alert mb-4">
             {error}
           </p>
         )}
 
         <form action={createGroup} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="name" className="field-label">
               {t("fieldName")}
             </label>
             <input
@@ -60,12 +60,12 @@ export default async function NuevoGrupoPage({
               type="text"
               required
               defaultValue={field("name")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="description" className="field-label">
               {t("fieldDescription")}
             </label>
             <textarea
@@ -73,13 +73,13 @@ export default async function NuevoGrupoPage({
               name="description"
               rows={3}
               defaultValue={field("description")}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="city" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="city" className="field-label">
                 {t("fieldCity")}
               </label>
               <input
@@ -88,11 +88,11 @@ export default async function NuevoGrupoPage({
                 type="text"
                 required
                 defaultValue={field("city")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
             <div>
-              <label htmlFor="country" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="country" className="field-label">
                 {t("fieldCountry")}
               </label>
               <input
@@ -101,7 +101,7 @@ export default async function NuevoGrupoPage({
                 type="text"
                 required
                 defaultValue={field("country")}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
           </div>

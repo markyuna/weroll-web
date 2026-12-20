@@ -75,7 +75,7 @@ export default function RegistroPage() {
 
         <form onSubmit={handleSignup} className="space-y-4">
           <div>
-            <label htmlFor="username" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="username" className="field-label">
               {t("username")}
             </label>
             <input
@@ -85,12 +85,12 @@ export default function RegistroPage() {
               minLength={3}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="email" className="field-label">
               {t("email")}
             </label>
             <input
@@ -99,12 +99,12 @@ export default function RegistroPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="password" className="field-label">
               {t("password")}
             </label>
             <input
@@ -114,11 +114,11 @@ export default function RegistroPage() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p role="alert" className="form-alert">{error}</p>}
 
           <button
             type="submit"

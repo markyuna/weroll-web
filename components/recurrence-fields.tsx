@@ -10,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { WEEKDAY_CODES, formatRuleWeekday } from "@/lib/recurrence";
 
 const INPUT_CLASS =
-  "w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400";
+  "field w-full";
 
 export function RecurrenceFields({
   defaultRecurrence,
@@ -32,7 +32,7 @@ export function RecurrenceFields({
   return (
     <>
       <div>
-        <label htmlFor="recurrence" className="block text-sm text-zinc-300 mb-1">
+        <label htmlFor="recurrence" className="field-label">
           {t("fieldLabel")}
         </label>
         <select
@@ -53,7 +53,7 @@ export function RecurrenceFields({
         <div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="recurrence_day" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="recurrence_day" className="field-label">
                 {t("fieldDay")}
               </label>
               <select
@@ -74,7 +74,7 @@ export function RecurrenceFields({
               </select>
             </div>
             <div>
-              <label htmlFor="recurrence_time" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="recurrence_time" className="field-label">
                 {t("fieldTime")}
               </label>
               <input
@@ -87,11 +87,11 @@ export function RecurrenceFields({
               />
             </div>
           </div>
-          <p className="text-xs text-zinc-500 mt-1">{t("firstHint")}</p>
+          <p className="field-hint">{t("firstHint")}</p>
         </div>
       ) : (
         <div>
-          <label htmlFor="starts_at" className="block text-sm text-zinc-300 mb-1">
+          <label htmlFor="starts_at" className="field-label">
             {tNuevo("fieldStartsAt")}
           </label>
           <input

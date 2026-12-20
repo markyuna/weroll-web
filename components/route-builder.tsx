@@ -108,7 +108,7 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
 
   return (
     <div>
-      <p className="block text-sm text-zinc-300 mb-1">{t("sectionLabel")}</p>
+      <p className="field-label">{t("sectionLabel")}</p>
       <input type="hidden" name="route_polyline" value={points.length > 1 ? JSON.stringify(points) : ""} readOnly />
 
       <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
@@ -191,7 +191,7 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
 
           {spots.length > 0 && (
             <div>
-              <label htmlFor="pause_spot_id" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="pause_spot_id" className="field-label">
                 {t("pauseSpot")}
               </label>
               <select
@@ -203,7 +203,7 @@ export function RouteBuilder({ spots }: { spots: SpotOption[] }) {
                   const spot = spots.find((s) => s.id === e.target.value) ?? null;
                   if (spot) setFlyTarget(spot);
                 }}
-                className="w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               >
                 <option value="">{t("pauseSpotNone")}</option>
                 {spots.map((spot) => (
