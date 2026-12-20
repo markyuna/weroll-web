@@ -55,7 +55,7 @@ export function BuddyInvitePicker({ buddies }: { buddies: BuddyProfile[] }) {
                 value={buddy.id}
                 checked={selected.has(buddy.id)}
                 onChange={() => toggleOne(buddy.id)}
-                className="h-4 w-4 rounded border-zinc-700 bg-zinc-950 accent-amber-400"
+                className="field-check"
               />
               <Avatar username={buddy.username} avatarUrl={buddy.avatar_url} size={28} />
               <span className="text-sm text-zinc-200 truncate">{buddy.display_name || buddy.username}</span>

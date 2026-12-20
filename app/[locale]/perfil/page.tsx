@@ -123,19 +123,19 @@ export default async function PerfilPage({
         </div>
 
         {error && (
-          <p className="text-sm text-red-400 mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2">
+          <p className="form-alert mb-4">
             {error}
           </p>
         )}
         {success && (
-          <p className="text-sm text-emerald-400 mb-4 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2">
+          <p className="form-alert form-alert-success mb-4">
             {t("updated")}
           </p>
         )}
 
         <form action={updateProfile} className="space-y-4">
           <div>
-            <label htmlFor="display_name" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="display_name" className="field-label">
               {t("fieldDisplayName")}
             </label>
             <input
@@ -143,13 +143,13 @@ export default async function PerfilPage({
               name="display_name"
               type="text"
               defaultValue={defaults.display_name}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="city" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="city" className="field-label">
                 {t("fieldCity")}
               </label>
               <input
@@ -157,11 +157,11 @@ export default async function PerfilPage({
                 name="city"
                 type="text"
                 defaultValue={defaults.city}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
             <div>
-              <label htmlFor="country" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="country" className="field-label">
                 {t("fieldCountry")}
               </label>
               <input
@@ -169,21 +169,21 @@ export default async function PerfilPage({
                 name="country"
                 type="text"
                 defaultValue={defaults.country}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="skate_type" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="skate_type" className="field-label">
                 {t("fieldSkateType")}
               </label>
               <select
                 id="skate_type"
                 name="skate_type"
                 defaultValue={defaults.skate_type}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               >
                 <option value="">{t("unspecified")}</option>
                 {SKATE_TYPES.map((type) => (
@@ -194,14 +194,14 @@ export default async function PerfilPage({
               </select>
             </div>
             <div>
-              <label htmlFor="skill_level" className="block text-sm text-zinc-300 mb-1">
+              <label htmlFor="skill_level" className="field-label">
                 {t("fieldSkillLevel")}
               </label>
               <select
                 id="skill_level"
                 name="skill_level"
                 defaultValue={defaults.skill_level}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                className="field w-full"
               >
                 <option value="">{t("unspecified")}</option>
                 {SKILL_LEVELS.map((level) => (
@@ -214,14 +214,14 @@ export default async function PerfilPage({
           </div>
 
           <div>
-            <label htmlFor="skate_style" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="skate_style" className="field-label">
               {t("fieldSkateStyle")}
             </label>
             <select
               id="skate_style"
               name="skate_style"
               defaultValue={defaults.skate_style}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             >
               <option value="">{t("unspecified")}</option>
               {SKATE_STYLES.map((style) => (
@@ -233,7 +233,7 @@ export default async function PerfilPage({
           </div>
 
           <div>
-            <label htmlFor="bio" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="bio" className="field-label">
               {t("fieldBio")}
             </label>
             <textarea
@@ -241,12 +241,12 @@ export default async function PerfilPage({
               name="bio"
               rows={4}
               defaultValue={defaults.bio}
-              className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="field w-full"
             />
           </div>
 
           <div>
-            <label htmlFor="instagram_handle" className="block text-sm text-zinc-300 mb-1">
+            <label htmlFor="instagram_handle" className="field-label">
               {t("fieldInstagram")}
             </label>
             <div className="flex items-center rounded-lg bg-zinc-900 border border-zinc-700 px-3 focus-within:ring-2 focus-within:ring-amber-400">
@@ -267,7 +267,7 @@ export default async function PerfilPage({
                 className="w-full bg-transparent py-2 pl-1 text-white focus:outline-none"
               />
             </div>
-            <p className="text-xs text-zinc-500 mt-1">{t("instagramHelp")}</p>
+            <p className="field-hint">{t("instagramHelp")}</p>
           </div>
 
           <label htmlFor="hide_from_rankings" className="flex items-center gap-2 text-sm text-zinc-300">
@@ -276,7 +276,7 @@ export default async function PerfilPage({
               name="hide_from_rankings"
               type="checkbox"
               defaultChecked={defaults.hide_from_rankings === "on"}
-              className="h-4 w-4 rounded border-zinc-700 bg-zinc-900 accent-amber-400"
+              className="field-check"
             />
             {t("fieldHideFromRankings")}
           </label>

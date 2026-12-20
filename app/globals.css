@@ -764,3 +764,239 @@ body[data-intensity="zero"] .tabbar-fab {
 .leaflet-container {
   isolation: isolate;
 }
+
+/* ============================================================
+   Formularios unificados
+   - .field: input, textarea y select. Cristal oscuro con relieve interior,
+     borde que se aclara al pasar el ratón y, al enfocar, borde y halo del
+     color de acento (--field-accent, ámbar por defecto; .field-emerald
+     para los formularios "en directo"). .field-error / aria-invalid lo
+     pintan de rojo. Los select llevan su propio chevron.
+   - .field-label: etiqueta; se enciende en ámbar mientras su campo
+     (hermano dentro del mismo contenedor) tiene el foco.
+   - .field-hint / .field-error-text: ayuda y error bajo el campo.
+   - .field-check: checkbox y radio a medida.
+   - .form-alert / .form-alert-success: avisos arriba del formulario.
+   En @layer components: utilidades como w-full, px-2 o text-xs ganan.
+   ============================================================ */
+@layer components {
+  .field {
+    --field-accent: 251 191 36;
+    display: block;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(63 63 70 / 0.85);
+    background: linear-gradient(180deg, rgb(24 24 27 / 0.92), rgb(15 15 17 / 0.92));
+    padding: 0.625rem 0.875rem;
+    color: #fff;
+    line-height: 1.4;
+    color-scheme: dark;
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 0.45),
+      inset 0 -1px 0 rgb(255 255 255 / 0.03);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.25s var(--ease-out-expo),
+      background-color 0.2s ease;
+  }
+  .field::placeholder {
+    color: rgb(113 113 122);
+  }
+  .field:hover:not(:disabled):not(:focus) {
+    border-color: rgb(82 82 91);
+  }
+  .field:focus,
+  .field:focus-visible {
+    outline: none;
+    border-color: rgb(var(--field-accent) / 0.9);
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 0.35),
+      0 0 0 4px rgb(var(--field-accent) / 0.14),
+      0 6px 22px -8px rgb(var(--field-accent) / 0.45);
+  }
+  .field:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .field-emerald {
+    --field-accent: 52 211 153;
+  }
+  .field-error,
+  .field[aria-invalid="true"] {
+    --field-accent: 248 113 113;
+    border-color: rgb(248 113 113 / 0.75);
+  }
+  textarea.field {
+    min-height: 6rem;
+    resize: vertical;
+  }
+  select.field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.5rem;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23a1a1aa'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, rgb(24 24 27 / 0.92), rgb(15 15 17 / 0.92));
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 0.75rem center, 0 0;
+    background-size: 1.1rem, 100% 100%;
+    cursor: pointer;
+  }
+  select.field option {
+    background: #18181b;
+    color: #fff;
+  }
+  .field::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    filter: invert(0.8) sepia(1) saturate(4) hue-rotate(5deg);
+    transition: opacity 0.2s ease;
+  }
+  .field::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(212 212 216);
+    transition: color 0.2s ease;
+  }
+  .field-label:has(~ .field:focus),
+  .field-label:has(~ * .field:focus) {
+    color: rgb(252 211 77);
+  }
+
+  .field-hint {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: rgb(113 113 122);
+  }
+  .field-error-text {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: rgb(248 113 113);
+  }
+
+  .field-check {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px solid rgb(82 82 91);
+    border-radius: 0.375rem;
+    background: rgb(15 15 17);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.25s var(--ease-out-expo);
+  }
+  .field-check[type="radio"] {
+    border-radius: 9999px;
+  }
+  .field-check::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    transform: scale(0);
+    transition: transform 0.25s var(--ease-out-expo);
+    background: #18181b;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+  .field-check[type="radio"]::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    clip-path: none;
+  }
+  .field-check:hover {
+    border-color: rgb(251 191 36 / 0.7);
+  }
+  .field-check:checked {
+    border-color: transparent;
+    background: linear-gradient(135deg, #fcd34d, #f97316);
+    box-shadow: 0 4px 14px -4px rgb(249 115 22 / 0.6);
+  }
+  .field-check:checked::before {
+    transform: scale(1);
+  }
+  .field-check:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(251 191 36 / 0.2);
+  }
+
+  .form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(248 113 113 / 0.3);
+    background: linear-gradient(135deg, rgb(248 113 113 / 0.12), rgb(248 113 113 / 0.05));
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: rgb(252 165 165);
+    animation: field-shake 0.45s var(--ease-out-expo) both;
+  }
+  .form-alert::before {
+    content: "!";
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.0625rem;
+    border-radius: 9999px;
+    background: rgb(248 113 113 / 0.2);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .form-alert-success {
+    border-color: rgb(52 211 153 / 0.3);
+    background: linear-gradient(135deg, rgb(52 211 153 / 0.12), rgb(52 211 153 / 0.05));
+    color: rgb(110 231 183);
+    animation: none;
+  }
+  .form-alert-success::before {
+    content: "✓";
+    background: rgb(52 211 153 / 0.2);
+  }
+}
+
+@keyframes field-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+body[data-intensity="zero"] .field:focus {
+  box-shadow: 0 0 0 3px rgb(var(--field-accent) / 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .field-check,
+  .field-check::before,
+  .field-label {
+    transition: none;
+  }
+  .form-alert {
+    animation: none;
+  }
+}

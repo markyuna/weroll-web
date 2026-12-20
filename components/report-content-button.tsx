@@ -83,7 +83,7 @@ export function ReportContentButton({
               value={r}
               checked={reason === r}
               onChange={() => setReason(r)}
-              className="accent-amber-400"
+              className="field-check"
             />
             {t(`reasons.${r}`)}
           </label>
@@ -97,7 +97,7 @@ export function ReportContentButton({
           onChange={(e) => setDetails(e.target.value)}
           maxLength={REPORT_DETAILS_MAX}
           rows={3}
-          className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-amber-400 focus:outline-none"
+          className="field mt-1 w-full text-sm"
           placeholder={t("detailsPlaceholder")}
         />
       </label>

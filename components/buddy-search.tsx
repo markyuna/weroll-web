@@ -67,7 +67,7 @@ export function BuddySearch() {
 
   return (
     <div className="mb-10">
-      <label htmlFor="buddy-search" className="block text-sm font-medium text-zinc-300 mb-2">
+      <label htmlFor="buddy-search" className="field-label">
         {t("searchLabel")}
       </label>
       <div className="relative">
@@ -83,7 +83,7 @@ export function BuddySearch() {
           value={query}
           onChange={handleChange}
           placeholder={t("searchPlaceholder")}
-          className="w-full rounded-lg bg-zinc-900 border border-zinc-700 pl-10 pr-3 py-2.5 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          className="field w-full pl-10"
         />
       </div>
 

@@ -49,7 +49,7 @@ export default async function GruposPage({
             name="city"
             defaultValue={city}
             placeholder={t("searchPlaceholder")}
-            className="flex-1 rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="field min-w-0 flex-1"
           />
           <button
             type="submit"

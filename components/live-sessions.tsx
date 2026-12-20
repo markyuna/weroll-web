@@ -244,7 +244,7 @@ export function LiveSessionControls({
   }
 
   const inputClass =
-    "w-full rounded-lg bg-zinc-950 border border-zinc-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400";
+    "field field-emerald w-full";
 
   return (
     <div className="mb-3">
@@ -275,7 +275,7 @@ export function LiveSessionControls({
             <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="live_duration" className="block text-sm text-zinc-300 mb-1">
+                  <label htmlFor="live_duration" className="field-label">
                     {t("durationLabel")}
                   </label>
                   <select
@@ -292,7 +292,7 @@ export function LiveSessionControls({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="live_message" className="block text-sm text-zinc-300 mb-1">
+                  <label htmlFor="live_message" className="field-label">
                     {t("messageLabel")}
                   </label>
                   <input
