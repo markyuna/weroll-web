@@ -92,6 +92,8 @@ export default async function LocaleLayout({
           <Header />
           <div className="flex-1">{children}</div>
           <Footer />
+          {/* Hueco para que la barra de pestañas fija (móvil) no tape el final. */}
+          <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0 bg-black md:hidden" />
         </NextIntlClientProvider>
       </body>
     </html>

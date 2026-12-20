@@ -16,6 +16,7 @@ import { MobileNav } from "./mobile-nav";
 import { PwaBanner } from "./pwa/pwa-banner";
 import { ChatWidget } from "./chat-widget";
 import { SocialPresence } from "./social-presence";
+import { BottomTabBar } from "./bottom-tab-bar";
 
 export async function Header() {
   const t = await getTranslations("Header");
@@ -122,6 +123,7 @@ export async function Header() {
     {/* Fuera del <header>: su backdrop-blur haría de contenedor del "fixed". */}
     <PwaBanner userId={user?.id ?? null} unreadCount={unreadCount} />
     {user && <ChatWidget userId={user.id} initialUnread={unreadChats} />}
+    <BottomTabBar signedIn={!!user} username={username} avatarUrl={avatarUrl} />
     </>
   );
 }

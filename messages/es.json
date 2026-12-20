@@ -22,7 +22,12 @@
     "activityFeed": "Feed de actividades",
     "moderation": "Moderación",
     "chat": "Chat",
-    "friendsMap": "Mapa de amigos"
+    "friendsMap": "Mapa de amigos",
+    "home": "Inicio",
+    "ride": "Rodar",
+    "profileTab": "Perfil",
+    "loginTab": "Entrar",
+    "tabsLabel": "Navegación principal"
   },
   "Home": {
     "heroTitle": "Encuentra tu próxima <amber>randonnée</amber>",
