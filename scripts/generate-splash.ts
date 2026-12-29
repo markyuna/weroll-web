@@ -9,6 +9,7 @@ import sharp from "sharp";
 const BACKGROUND = "#09090b";
 const ICON_SIZE = 128; // en puntos CSS, igual en las imágenes y en el HTML
 const ICON_RADIUS = 28;
+const MIN_DURATION_MS = 3000; // tiempo mínimo que se ve la pantalla animada
 
 // [ancho, alto, densidad, alto de la barra de estado], en puntos.
 const IPHONES = [
@@ -142,9 +143,13 @@ async function main() {
       document.getElementById("label").textContent =
         { en: "Loading…", fr: "Chargement…" }[lang] || "Cargando…";
       // Dos frames para que la pantalla esté pintada antes de pedir la app;
-      // sigue visible y animada hasta que la página nueva está lista.
+      // sigue visible y animada hasta que la página nueva está lista. En
+      // móvil se indica hasta cuándo debe verse como mínimo: el service
+      // worker retiene la respuesta mientras la app carga en paralelo.
+      var mobile = document.documentElement.className === "mobile";
+      var target = mobile ? "/?splash=" + (Date.now() + ${MIN_DURATION_MS}) : "/";
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () { location.replace("/"); });
+        requestAnimationFrame(function () { location.replace(target); });
       });
     </script>
   </body>

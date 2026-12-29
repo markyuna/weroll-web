@@ -1,7 +1,7 @@
 // WeRoll service worker: notificaciones push, pantalla de carga y página offline.
 // Se sirve sin caché (ver headers en next.config.ts) para que las versiones
 // nuevas se activen en cuanto se despliegan.
-const OFFLINE_CACHE = "weroll-offline-v2";
+const OFFLINE_CACHE = "weroll-offline-v3";
 const OFFLINE_URL = "/offline.html";
 const SPLASH_URL = "/splash.html";
 
@@ -29,11 +29,22 @@ self.addEventListener("fetch", (event) => {
   if (event.request.mode !== "navigate") return;
 
   const offline = () => caches.match(OFFLINE_URL).then((r) => r || Response.error());
-  const network = () => fetch(event.request).catch(offline);
+  const url = new URL(event.request.url);
+
+  // Tras la pantalla de carga, la página se entrega cuando ha llegado y ha
+  // pasado el tiempo mínimo. Las redirecciones (/ → /es) pasan sin esperar,
+  // para que la espera no se sume a la carga.
+  const network = async () => {
+    const response = await fetch(event.request).catch(offline);
+    const wait = Math.min(Number(url.searchParams.get("splash")) - Date.now(), 5000);
+    if (wait > 0 && response.type !== "opaqueredirect") {
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+    return response;
+  };
 
   // Arranque desde el icono (start_url del manifest): se muestra al instante
   // la pantalla de carga guardada, que después pide la app.
-  const url = new URL(event.request.url);
   const isLaunch = url.pathname === "/" && url.searchParams.get("source") === "pwa";
 
   event.respondWith(isLaunch ? caches.match(SPLASH_URL).then((r) => r || network()) : network());

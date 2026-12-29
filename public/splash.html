@@ -44,9 +44,13 @@
       document.getElementById("label").textContent =
         { en: "Loading…", fr: "Chargement…" }[lang] || "Cargando…";
       // Dos frames para que la pantalla esté pintada antes de pedir la app;
-      // sigue visible y animada hasta que la página nueva está lista.
+      // sigue visible y animada hasta que la página nueva está lista. En
+      // móvil se indica hasta cuándo debe verse como mínimo: el service
+      // worker retiene la respuesta mientras la app carga en paralelo.
+      var mobile = document.documentElement.className === "mobile";
+      var target = mobile ? "/?splash=" + (Date.now() + 3000) : "/";
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () { location.replace("/"); });
+        requestAnimationFrame(function () { location.replace(target); });
       });
     </script>
   </body>
