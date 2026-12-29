@@ -1,14 +1,15 @@
-// WeRoll service worker: notificaciones push + página offline.
+// WeRoll service worker: notificaciones push, pantalla de carga y página offline.
 // Se sirve sin caché (ver headers en next.config.ts) para que las versiones
 // nuevas se activen en cuanto se despliegan.
-const OFFLINE_CACHE = "weroll-offline-v1";
+const OFFLINE_CACHE = "weroll-offline-v2";
 const OFFLINE_URL = "/offline.html";
+const SPLASH_URL = "/splash.html";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(OFFLINE_CACHE)
-      .then((cache) => cache.addAll([OFFLINE_URL, "/icons/icon-192.png"]))
+      .then((cache) => cache.addAll([OFFLINE_URL, SPLASH_URL, "/icons/icon-192.png"]))
       .then(() => self.skipWaiting())
   );
 });
@@ -22,13 +23,20 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Solo navegaciones: si no hay red, se muestra la página offline. El resto
-// de peticiones (datos, imágenes, Supabase) van directas a la red.
+// Solo navegaciones. El resto de peticiones (datos, imágenes, Supabase) van
+// directas a la red.
 self.addEventListener("fetch", (event) => {
   if (event.request.mode !== "navigate") return;
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(OFFLINE_URL).then((r) => r || Response.error()))
-  );
+
+  const offline = () => caches.match(OFFLINE_URL).then((r) => r || Response.error());
+  const network = () => fetch(event.request).catch(offline);
+
+  // Arranque desde el icono (start_url del manifest): se muestra al instante
+  // la pantalla de carga guardada, que después pide la app.
+  const url = new URL(event.request.url);
+  const isLaunch = url.pathname === "/" && url.searchParams.get("source") === "pwa";
+
+  event.respondWith(isLaunch ? caches.match(SPLASH_URL).then((r) => r || network()) : network());
 });
 
 self.addEventListener("push", (event) => {
