@@ -12,6 +12,7 @@ import { IntensityShell } from "@/components/intensity-shell";
 import { PressFeedback } from "@/components/press-feedback";
 import { Toaster } from "@/components/toaster";
 import { routing } from "@/i18n/routing";
+import { SPLASH_IMAGES } from "@/lib/splash-images";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -58,7 +59,15 @@ export async function generateMetadata({
     // PWA: el manifest lo genera app/manifest.ts; iOS además necesita
     // estas etiquetas para abrirse a pantalla completa desde el icono.
     icons: { apple: "/icons/apple-touch-icon.png" },
-    appleWebApp: { capable: true, title: "WeRoll", statusBarStyle: "black" },
+    appleWebApp: {
+      capable: true,
+      title: "WeRoll",
+      statusBarStyle: "black",
+      startupImage: SPLASH_IMAGES,
+    },
+    // Next solo emite "mobile-web-app-capable"; iOS necesita también la
+    // etiqueta de Apple para mostrar las imágenes de arranque.
+    other: { "apple-mobile-web-app-capable": "yes" },
   };
 }
 
